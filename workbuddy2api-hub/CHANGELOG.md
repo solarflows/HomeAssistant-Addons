@@ -1,3 +1,32 @@
+### 2.3.1 (2026-11-29)
+
+- **总览出口卡片布局修复**：恢复 `v2.2.3` 的宽屏横排布局。`v2.3.0` 的 Tailwind 样式收口删掉了 `.realm-cards-grid` 的 `display:grid`，只留下间距，导致国际版、国内版和「网关默认出口」三张卡片纵向堆叠；现在宽屏重新三列横排，中屏两列、窄屏单列，并保留默认出口卡片与一键切换按钮。
+- 新增 `tests/_test_overview_realm_cards_layout.js`，锁定容器网格、响应式列数与切换按钮，避免后续样式整理再次误删布局。
+- 全量测试：**326 个套件：246 个 Python + 80 个 JS，326 passed, 0 failed, 0 skipped**。
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `workbuddy2api-hub-v2.3.1.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.3.1-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.3.1-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.2.9 (2026-11-28)
 
 - **媒体页结构修复**：修复 `pageMedia` 提前闭合导致「图片去水印」「文本嵌入」「MCP 服务」三块落入「用量」页的问题；三块重新只属于媒体页，并新增容器闭合回归测试。
