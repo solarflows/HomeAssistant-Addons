@@ -1,3 +1,39 @@
+### 2.3.4 (2026-11-30)
+
+- **用量与请求列表加载提速**：
+  - [`wb_pricing.py`](../wb_pricing.py) 的 `runtime_overrides()`、`markup_for()` 改走已有 1s TTL `_file_key(path)` 缓存并纳入 `_data_paths()`，`save_runtime_override()` 写入后即时失效，消除用量全量折叠期间每行一次 `nt.stat` 与路径拼接开销（真实 5 万条数据冷扫描从 ~10.9s 降至 ~2.5s）。
+  - [`wb_proxy.py`](../wb_proxy.py) 的 `Handler._send_json_bytes()` 对 ≥ 2 KB 且客户端支持 `Accept-Encoding: gzip` 的面板 JSON 响应自动做 deterministic gzip 压缩（附 `Vary: Accept-Encoding` 与 `-gzip` ETag 304 协商），`_json_cached()` / `_json_cached_panel()` 复用 `(etag, redacted)` 字节缓存。
+  - 强化 `/usage/recent` `_recent_cached_entry()` 指纹缓存（移除日志未变时的 15s 硬过期、扩大至 32 槽并复用给非 `watch=1` 与 `watch=1` 请求）。
+  - [`dashboard.html`](../dashboard.html) 的 `startDashboard()` 并行发起 `loadSettings()` 与 `initRealm()`，`loadAnalytics()` 并行发起趋势/剩余用量/积分获取请求；服务启动后通过守护线程 `_start_usage_warmup()`（可通过 `WB_USAGE_WARMUP=0` 关闭）后台静默预热统计与常用请求列表缓存。
+- **控制台可观测性与运维增强**：
+  - 首页 `Handler._dashboard()` 在命中 `_dashboard_gzip_cached(etag)` 时直接返回缓存压缩字节，跳过多余磁盘读取。
+  - 设置页展示 `11-128` 抢救记忆统计并提供「清空抢救记忆」按钮（`POST /settings/rescue/reset`）；请求列表、搜索筛选与失败详情弹窗新增 `降级自 <原模型>`（`fallback_from`）徽章；「模型 6004 逐级降级链」增加可视化下拉快捷填表；账号列表筛选新增 `不可续期 / 凭证失效`（`non_renewable`）。
+- **NAS Docker 部署指南**：新增 [`docs/NAS-DOCKER.md`](NAS-DOCKER.md) 并在 `README.md` 与 `release/portable.txt` 收录。
+- **全量测试**：**335 个套件：253 个 Python + 82 个 JS，335 passed, 0 failed, 0 skipped**。
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `workbuddy2api-hub-v2.3.4.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.3.4-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.3.4-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.3.2 (2026-11-29)
 
 - **CodeArts 细粒度可用性与登录/缓存优化（PR #50 / #51 / #52 / #53）**：按「账号 × 模型」追踪可用性，单模型异常不再连坐整号；冷却时长与错误阈值改为可配置，连接层错误不再冷却账号、流内首包异常归入 `CodeArtsUnavailable`；修复浏览器 OAuth 登录链路问题；仅在目录相关开关变化时才清理模型缓存。
