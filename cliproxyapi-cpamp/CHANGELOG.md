@@ -1,3 +1,22 @@
+### 8.1.10-1.14.10 (2026-12-01)
+
+#### Changelog
+
+- fix(openai): recognize codex client headers for responses terminal events (e427d6be)
+- fix(management): apply per-credential model aliases immediately on field patch (4fba8f1a)
+- feat(management): add v8 endpoint to release session affinity bindings (73bd198b)
+- test(claude): isolate stream usage capture plugins by auth ID (6ec39992)
+- feat(gemini): add allow-vertex-signatures option for Vertex-backed relays (fcf3cfc2)
+- fix(codex): preserve pre-send classification for definite file claim failures (dee47b32)
+- fix(codex): restore assistant message phases when replaying Claude text history (3d444a02)
+- Align Antigravity protocol validation and session ownership (d41b2b83)
+- test(antigravity): align unit tests with updated Antigravity validation and session ownership (1d2fcdb6)
+- fix(session,auth): preserve LCP session lineage on retryable failure and stabilize compaction IDs (4d5d054b)
+- fix(claude): stream tool call arguments incrementally in OpenAI chat completions (6101a906)
+- fix(pluginhost): propagate cancellation during model stream bootstrap (5a7bc062)
+
+---
+
 ### 8.1.8-1.14.10 (2026-11-28)
 
 #### Changelog
