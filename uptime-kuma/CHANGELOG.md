@@ -1,3 +1,14 @@
+### 2.5.13 (2026-12-01)
+
+### 🐞 Bug Fixes
+- #8070 fix: correct SNMPv3 session and username persistence (Thanks @PSBsrl)
+
+### ⬆️ Security Fixes
+- #8293 #8226 #8201 chore: Update dependencies 
+- [Docker] Update Chromium to reject the eMudhra cert (Mainly affected real browser monitors)
+
+---
+
 ### 2.5.12-build.3 (2026-11-27)
 
 底包更新至 9.6.0，无功能变更
