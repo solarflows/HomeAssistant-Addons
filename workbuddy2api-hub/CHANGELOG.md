@@ -1,3 +1,34 @@
+### 2.3.7 (2026-12-01)
+
+- **实时 `/v3/config` 成为模型倍率唯一真相**：
+  - [`wb_proxy.py`](../wb_proxy.py) 的 `merge_catalog()` 新增 `source` 参数并在 `fetch_models()` 与 `refresh_catalog()` 中透传；当目录来自实时上游 API（`source == "remote"`）时，直接采信上游返回的实时 `credits`（例如国际版限免期间 `deepseek-v4.1-flash` 自动显示 `x0.00`，活动结束后上游改回 `x0.11` 也会自动同步，无需修改静态表再次发版）。
+  - 保留本地桌面旧缓存 / 兜底路径（`source != "remote"`）的 `#774` 防降级保护，离线或旧缓存仍维持静态表中的已付费价格兜底。
+  - 更新 [`tests/_test_remote_catalog.py`](../tests/_test_remote_catalog.py) 覆盖实时限免同步、活动恢复及本地缓存 `#774` 防降级场景。
+- **全量测试**：**338 个套件：255 个 Python + 83 个 JS，338 passed, 0 failed, 0 skipped**。
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `workbuddy2api-hub-v2.3.7.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.3.7-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.3.7-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.3.4 (2026-11-30)
 
 - **用量与请求列表加载提速**：
