@@ -1,3 +1,67 @@
+### 1.3.3 (2026-12-01)
+
+#### Summary
+
+MCPHub v1.3.3 adds reversible user suspension and lets groups expose skills through native skills, MCP tools, or both. It improves recovery from upstream MCP capability discovery failures, expands MCP Apps compatibility, and fixes social sign-in callbacks for deployments under a base path.
+
+#### Features
+
+- Add reversible user suspension by @samanhappy in https://github.com/samanhappy/mcphub/pull/1588
+- Serve group skills as MCP tools with native/tools/both switch (BIAN-27) by @samanhappy in https://github.com/samanhappy/mcphub/pull/1587
+
+#### Fixes
+
+- Keep runtime logs single-line and structured by @samanhappy in https://github.com/samanhappy/mcphub/pull/1605
+- Allow unauthenticated specification downloads by @samanhappy in https://github.com/samanhappy/mcphub/pull/1604
+- Allow removing disabled servers from groups by @samanhappy in https://github.com/samanhappy/mcphub/pull/1603
+- Recover from failed upstream MCP capability discovery by @samanhappy in https://github.com/samanhappy/mcphub/pull/1602
+- Advertise MCP Apps capability under both extensions and experimental by @joseimsss in https://github.com/samanhappy/mcphub/pull/1600
+- Avoid reconnecting idle personal servers on dashboard load by @samanhappy in https://github.com/samanhappy/mcphub/pull/1599
+- Keep BASE_PATH in the default social sign-in callback URL by @sniwas in https://github.com/samanhappy/mcphub/pull/1591
+- Tolerate empty-string JSON columns on servers by @rasanderoland in https://github.com/samanhappy/mcphub/pull/1586
+
+#### 摘要
+
+MCPHub v1.3.3 支持停用并恢复用户账号，并允许分组以原生技能、MCP 工具或两种方式同时提供技能。本版本还改进了上游 MCP 能力发现失败后的恢复，增强了 MCP Apps 兼容性，并修复了部署在子路径时的第三方登录回调问题。
+
+#### 功能
+
+- 支持停用并恢复用户账号 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1588
+- 支持将分组技能作为 MCP 工具提供，并可选择 `native`、`tools` 或 `both` 模式（BIAN-27） by @samanhappy in https://github.com/samanhappy/mcphub/pull/1587
+
+#### 修复
+
+- 保持运行时日志为单行结构化格式 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1605
+- 允许未登录用户下载 OpenAPI 规范 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1604
+- 允许从分组移除已禁用的服务器 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1603
+- 在上游 MCP 能力发现失败后恢复 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1602
+- 同时在 `extensions` 和 `experimental` 中声明 MCP Apps 能力 by @joseimsss in https://github.com/samanhappy/mcphub/pull/1600
+- 避免打开控制台时重新连接空闲的个人服务器 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1599
+- 在默认第三方登录回调 URL 中保留 `BASE_PATH` by @sniwas in https://github.com/samanhappy/mcphub/pull/1591
+- 兼容服务器记录中以空字符串存储的 JSON 字段 by @rasanderoland in https://github.com/samanhappy/mcphub/pull/1586
+
+#### New Contributors
+
+- @rasanderoland made their first contribution in #1586
+- @sniwas made their first contribution in #1591
+- @joseimsss made their first contribution in #1600
+
+#### References
+
+- Keep runtime logs single-line and structured by @samanhappy in https://github.com/samanhappy/mcphub/pull/1605
+- fix(openapi): allow unauthenticated specification downloads by @samanhappy in https://github.com/samanhappy/mcphub/pull/1604
+- fix: allow removing disabled servers from groups by @samanhappy in https://github.com/samanhappy/mcphub/pull/1603
+- fix: recover from failed upstream MCP capability discovery by @samanhappy in https://github.com/samanhappy/mcphub/pull/1602
+- fix: advertise MCP Apps capability under both extensions and experimental by @joseimsss in https://github.com/samanhappy/mcphub/pull/1600
+- fix: avoid reconnecting idle personal servers on dashboard load by @samanhappy in https://github.com/samanhappy/mcphub/pull/1599
+- fix(auth): keep BASE_PATH in the default social sign-in callback URL by @sniwas in https://github.com/samanhappy/mcphub/pull/1591
+- feat: add reversible user suspension by @samanhappy in https://github.com/samanhappy/mcphub/pull/1588
+- feat(skills): serve group skills as MCP tools with native/tools/both switch (BIAN-27) by @samanhappy in https://github.com/samanhappy/mcphub/pull/1587
+- fix(db): tolerate empty-string JSON columns on servers by @rasanderoland in https://github.com/samanhappy/mcphub/pull/1586
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.3.2...v1.3.3
+
+---
+
 ### 1.3.2 (2026-11-28)
 
 #### Summary
