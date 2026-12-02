@@ -1,3 +1,34 @@
+### 2.3.9 (2026-12-02)
+
+- **修复面板修改密码触发 401 踢出登录的竞态与错误提示吞没问题**：
+  - [`wb_settings.py`](../wb_settings.py) 的 `PanelSessions` 新增 `revoke_others(keep_token)`，[`wb_proxy.py`](../wb_proxy.py) 的 `POST /panel/password` 改密为非默认密码时只吊销其他浏览器会话、保留当前标签页会话，消除 5 秒定时轮询带着旧 token 在飞晚到触发 401 踢下线的竞态（此前仅改成 `admin` 时未吊销旧 token 才不触发）。
+  - [`dashboard.html`](../dashboard.html) 的 `postJSON()` 新增 `keepSessionOn401` 选项，`savePanelPassword()` 与 `saveIdentityVersions()` 遇到「当前密码不正确」等业务校验 401 时留在当前页弹出明确错误提示，不再被通用 401 拦截器清会话踢出；`getJSON()` 与 `postJSON()` 同时校验 `sentToken === PANEL_TOKEN`，避免过期旧 token 的延迟响应误杀新会话。
+- **修复纯文本入口编辑 API Key 误退出登录**：`loadKeyExtraModelCatalog()` 改用普通 `fetch`，`/v1/media/models` 在纯文本号池入口返回 `403 pool_boundary` 时静默降级，不再触发 `panelSessionLost()`。
+- **回归测试**：扩展 [`tests/_test_panel_password.py`](../tests/_test_panel_password.py) 并新增 [`tests/_test_panel_password_ui.js`](../tests/_test_panel_password_ui.js)；全量测试 **341 个套件：256 个 Python + 85 个 JS，341 passed, 0 failed, 0 skipped**。
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `workbuddy2api-hub-v2.3.9.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.3.9-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.3.9-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.3.7 (2026-12-01)
 
 - **实时 `/v3/config` 成为模型倍率唯一真相**：
