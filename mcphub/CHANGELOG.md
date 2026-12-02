@@ -1,3 +1,58 @@
+### 1.3.4 (2026-12-02)
+
+#### Summary
+
+MCPHub v1.3.4 lets non-admin users own and share Skills and lets users view their own tool calls. This release also adds directory reading for Skills, provides guidance for file staging and SSH pinning, caches Smart Routing query embeddings, and improves upstream OAuth compatibility for shared and personal servers.
+
+#### Features
+
+- Cache Smart Routing query embeddings by @wuning159 in https://github.com/samanhappy/mcphub/pull/1619
+- Add file staging setup guidance and SSH pinning hints by @wuning159 in https://github.com/samanhappy/mcphub/pull/1618
+- Let non-admin users own and share Skills by @samanhappy in https://github.com/samanhappy/mcphub/pull/1608
+- Let users view their own tool calls by @samanhappy in https://github.com/samanhappy/mcphub/pull/1607
+- Support SEP-2640 `resources/directory/read` for Skills by @seedfunded in https://github.com/samanhappy/mcphub/pull/1606
+
+#### Fixes
+
+- Improve upstream OAuth compatibility for shared and personal servers by @samanhappy in https://github.com/samanhappy/mcphub/pull/1612
+- Enforce workflow labels in the triage queue by @samanhappy in https://github.com/samanhappy/mcphub/pull/1611
+
+#### 摘要
+
+MCPHub v1.3.4 让非管理员用户也能拥有和共享 Skills，并允许用户查看自己的工具调用记录。此版本还为 Skills 增加目录读取支持，提供文件暂存配置和 SSH 固定提示，缓存 Smart Routing 查询的向量表示，并改善共享与个人服务器的上游 OAuth 兼容性。
+
+#### 功能
+
+- 缓存 Smart Routing 查询的向量表示 by @wuning159 in https://github.com/samanhappy/mcphub/pull/1619
+- 添加文件暂存配置指引和 SSH 固定提示 by @wuning159 in https://github.com/samanhappy/mcphub/pull/1618
+- 允许非管理员用户拥有和共享 Skills by @samanhappy in https://github.com/samanhappy/mcphub/pull/1608
+- 允许用户查看自己的工具调用记录 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1607
+- 为 Skills 支持 SEP-2640 的 `resources/directory/read` 操作 by @seedfunded in https://github.com/samanhappy/mcphub/pull/1606
+
+#### 修复
+
+- 改善共享与个人服务器的上游 OAuth 兼容性 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1612
+- 强制执行分诊队列的工作流标签规则 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1611
+
+#### New Contributors
+
+- @seedfunded made their first contribution in #1606
+- @wuning159 made their first contribution in #1618
+
+#### References
+
+- feat(search): cache Smart Routing query embeddings by @wuning159 in https://github.com/samanhappy/mcphub/pull/1619
+- feat(ui): add file staging setup guidance and SSH pin hints by @wuning159 in https://github.com/samanhappy/mcphub/pull/1618
+- docs: reuse ship for MCPHub PR follow-up by @samanhappy in https://github.com/samanhappy/mcphub/pull/1616
+- Improve upstream OAuth compatibility for shared and personal servers by @samanhappy in https://github.com/samanhappy/mcphub/pull/1612
+- fix: enforce workflow labels in the triage queue by @samanhappy in https://github.com/samanhappy/mcphub/pull/1611
+- feat(skills): let non-admin users own and share Skills by @samanhappy in https://github.com/samanhappy/mcphub/pull/1608
+- feat(activity): let users view their own tool calls by @samanhappy in https://github.com/samanhappy/mcphub/pull/1607
+- feat(skills): implement SEP-2640 resources/directory/read by @seedfunded in https://github.com/samanhappy/mcphub/pull/1606
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.3.3...v1.3.4
+
+---
+
 ### 1.3.3 (2026-12-01)
 
 #### Summary
