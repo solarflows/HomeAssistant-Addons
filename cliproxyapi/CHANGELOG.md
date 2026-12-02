@@ -1,3 +1,24 @@
+### 8.1.11 (2026-12-02)
+
+#### Changelog
+
+- feat(copilot): add debug logging for plan lookups (522f29be)
+- feat(pluginhost): add debug log for static plugin selection (0da49b77)
+- Merge pull request #8643 from router-for-me/log (61b06323)
+- fix(antigravity): preserve tool parity and read-only reasoning replay on compaction turns (4ddebdd4)
+- fix(antigravity): scrub unverified thought signatures and add configurable thought-signature-ttl (26f5bf0f)
+- feat(claude): support configurable cloak entrypoint and system-prompt prefix (63eb891f)
+- feat(routing): support per-model session-affinity-rebind-on-models (e4c08be1)
+- feat(copilot): support non-streaming Decisions requests (309a4a38)
+- test(copilot): align decisions fixtures with upstream (c79b3ece)
+- refactor(copilot): simplify decisions route confirmation (52532d8f)
+
+
+#### What's Changed
+* feat(logging): add debug logs for Copilot plans and static plugins by @hkfires in https://github.com/router-for-me/CLIProxyAPI/pull/8643
+
+---
+
 ### 8.1.10 (2026-12-01)
 
 #### Changelog
