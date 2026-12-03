@@ -1,3 +1,71 @@
+### 1.3.5 (2026-12-03)
+
+#### Summary
+
+MCPHub v1.3.5 gives operators finer-grained control: individual tools can opt out of result compression, trusted non-admin users can install their own stdio servers through a per-user permission, and Better Auth deployments can configure OIDC logout redirects. It also hardens upstream MCP 2026-07-28 discovery, makes fail-closed file staging errors actionable, attests official Docker release images with SBOMs, and adds a Japanese README.
+
+#### Features
+
+- Allow opting out of result compression per tool by @samanhappy in https://github.com/samanhappy/mcphub/pull/1627
+- Let trusted non-admin users install their own stdio servers through a per-user permission by @samanhappy in https://github.com/samanhappy/mcphub/pull/1628
+- Attest official Docker release images and publish SBOMs by @samanhappy in https://github.com/samanhappy/mcphub/pull/1632
+- Add a Japanese README translation by @dgtlchika in https://github.com/samanhappy/mcphub/pull/1644
+
+#### Fixes
+
+- Support configurable OIDC logout redirects by @samanhappy in https://github.com/samanhappy/mcphub/pull/1626
+- Tolerate omitted 2026-07-28 cache hints and isolate secondary discovery errors by @samanhappy in https://github.com/samanhappy/mcphub/pull/1631
+- Make fail-closed file staging errors actionable without leaking secrets by @wuning159 in https://github.com/samanhappy/mcphub/pull/1621
+- Bump codecov/codecov-action from 4 to 7 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1633
+- Bump docker/setup-buildx-action from 3.12.0 to 4.4.1 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1634
+- Bump actions/setup-node from 4 to 6 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1637
+- Bump actions/checkout from 4 to 7 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1635
+- Bump actions/cache from 4 to 6 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1636
+
+#### 摘要
+
+MCPHub v1.3.5 为运维者带来更细粒度的控制：单个工具可关闭结果压缩，受信任的非管理员用户可通过按用户授予的权限安装自己的 stdio 服务器，Better Auth 部署可配置 OIDC 登出重定向。本版本还加固了上游 MCP 2026-07-28 发现兼容性，让文件暂存的失败即拒绝（fail-closed）错误更具可操作性，为官方 Docker 镜像提供构建证明与 SBOM，并新增日文 README。
+
+#### 功能
+
+- 允许按工具关闭结果压缩 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1627
+- 通过按用户授予的权限，允许受信任的非管理员用户安装自己的 stdio 服务器 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1628
+- 为官方 Docker 发布镜像提供构建证明并发布 SBOM by @samanhappy in https://github.com/samanhappy/mcphub/pull/1632
+- 新增日文 README 翻译 by @dgtlchika in https://github.com/samanhappy/mcphub/pull/1644
+
+#### 修复
+
+- 支持可配置的 OIDC 登出重定向 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1626
+- 容忍省略的 2026-07-28 缓存提示，并隔离次要能力发现错误 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1631
+- 让文件暂存的失败即拒绝（fail-closed）错误更具可操作性，同时避免泄露密钥 by @wuning159 in https://github.com/samanhappy/mcphub/pull/1621
+- 将 codecov/codecov-action 从 4 更新至 7 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1633
+- 将 docker/setup-buildx-action 从 3.12.0 更新至 4.4.1 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1634
+- 将 actions/setup-node 从 4 更新至 6 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1637
+- 将 actions/checkout 从 4 更新至 7 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1635
+- 将 actions/cache 从 4 更新至 6 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1636
+
+#### New Contributors
+
+- @dgtlchika made their first contribution in #1644
+
+#### References
+
+- docs: add Japanese README (README.ja.md) by @dgtlchika in https://github.com/samanhappy/mcphub/pull/1644
+- chore(deps): bump actions/setup-node from 4 to 6 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1637
+- chore(deps): bump actions/cache from 4 to 6 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1636
+- chore(deps): bump actions/checkout from 4 to 7 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1635
+- chore(deps): bump docker/setup-buildx-action from 3.12.0 to 4.4.1 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1634
+- chore(deps): bump codecov/codecov-action from 4 to 7 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1633
+- feat(ci): attest official Docker releases and publish SBOMs by @samanhappy in https://github.com/samanhappy/mcphub/pull/1632
+- fix: tolerate omitted 2026-07-28 cache hints and isolate secondary discovery errors by @samanhappy in https://github.com/samanhappy/mcphub/pull/1631
+- feat(auth): add per-user allowStdioInstall permission decoupled from admin by @samanhappy in https://github.com/samanhappy/mcphub/pull/1628
+- feat: allow per-tool result compression opt-out by @samanhappy in https://github.com/samanhappy/mcphub/pull/1627
+- fix: support configurable OIDC logout redirects by @samanhappy in https://github.com/samanhappy/mcphub/pull/1626
+- fix(staging): clarify fail-closed config errors and docs by @wuning159 in https://github.com/samanhappy/mcphub/pull/1621
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.3.4...v1.3.5
+
+---
+
 ### 1.3.4 (2026-12-02)
 
 #### Summary

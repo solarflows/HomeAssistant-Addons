@@ -1,5 +1,5 @@
 # mcphub 版本检查配置
-version: "1.3.4"
+version: "1.3.5"
 source: github
 repo: samanhappy/mcphub
 build_args:
@@ -9,5 +9,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: ""
-  file_sha: "ee65a328faea53e9dd33357579f511500a3186a3"
+  file_sha: "69a97a7a01b2eee4172b231c23d801a637072469"
   build_num: 0
