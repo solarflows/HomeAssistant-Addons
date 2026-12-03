@@ -1,3 +1,35 @@
+### 2.4.0 (2026-12-03)
+
+- **新增 CodeArts 账号积分明细弹窗（[PR #66](https://github.com/niyouqianma/workbuddy2api-hub/pull/66)，感谢 [@Charlesmingquan](https://github.com/Charlesmingquan)）**：
+  - [`wb_codearts.py`](../wb_codearts.py) 与 [`wb_proxy.py`](../wb_proxy.py) 新增只读端点 `POST /codearts/accounts/credits`，聚合并展示 `snap-manager/v1/statistics/plugin`（套餐名、状态、有效期 `start_date`/`end_date`、规格与四类积分构成：合计/基础套餐/按需/赠送）与 `/v1/ops/delivery?channel=IDE`（活动积分及到期时间），附 [`tests/_test_codearts_credit_detail.py`](../tests/_test_codearts_credit_detail.py)。
+  - [`dashboard.html`](../dashboard.html) 「CodeArts 账号」新增「明细积分」按钮与弹窗（按 `seq` 序号丢弃快速切换导致的过期响应），并在后端统一校验空 `uid` 返回 HTTP 400。
+- **修复 CodeArts 请求列表记录真实推理强度（[PR #65](https://github.com/niyouqianma/workbuddy2api-hub/pull/65)，感谢 [@Charlesmingquan](https://github.com/Charlesmingquan)）**：
+  - [`wb_proxy.py`](../wb_proxy.py) `_open_codearts_chat()` 改为返回 4 元组 `(stream, account, model, effort)`，取 `wb_codearts.build_chat_body()` 归一化后的 `reasoning_effort`；统一 `/v1/chat/completions`、`/v1/responses` 与 Anthropic `/v1/messages` 三条 CodeArts 分支透传真实 `effort`，修复此前 `/v1/responses` 与 `/v1/messages` 将 `model` 误当成 `effort`、`/v1/chat/completions` 未传 `effort` 的问题；新增 [`tests/_test_codearts_reasoning_effort.py`](../tests/_test_codearts_reasoning_effort.py)。
+- **全量测试**：**348 个套件：263 个 Python + 85 个 JS，348 passed, 0 failed, 0 skipped**。
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `workbuddy2api-hub-v2.4.0.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.4.0-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.4.0-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.3.9 (2026-12-02)
 
 - **修复面板修改密码触发 401 踢出登录的竞态与错误提示吞没问题**：
