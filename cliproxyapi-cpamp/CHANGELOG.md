@@ -1,3 +1,48 @@
+### 8.1.13-1.14.10 (2026-12-03)
+
+#### Changelog
+
+- fix(codex): use a modern token estimate for gpt-6 models (fff7817b)
+- fix(antigravity): scope license probes to the selected catalog route (4c66c37e)
+- fix(kimi): handle expanded SSE terminal frames correctly (e4188d4d)
+- fix(translator): keep JSON string tool outputs as text in Responses to Chat conversion (7e251896)
+- fix(antigravity): restore failover and credits fallback on 402 and quota 429 (a5e27d3b)
+- fix(claude): complete first-party headers, betas, and billing turn fields (704d76b3)
+- Fix Antigravity OAuth refresh failure persistence and zero-backoff retry loop (79299573)
+- fix(antigravity): update AICode caches on fetchQuotaStatus auth, scope, and location refusals (90a1b2f7)
+- fix(antigravity): preserve zero-output EOF detection when early stream usage is enabled (8a913832)
+- fix(antigravity): skip cooled and tried accounts during lazy catalog discovery (ecf210ae)
+- fix(antigravity): match claude-fable-* models for structured output conversion (c016622a)
+- fix(auth): admit non-forced 503 capacity cooldowns for switched Antigravity variants (cefb5a66)
+- fix(antigravity): support native continuation passthrough and replay handoff in executeClaudeNonStream (8999634a)
+- fix(translator): ensure Interactions functionResponse payloads are valid JSON objects (e70e4442)
+- fix(antigravity): preserve valid non-paid credit types in aicode framing (0abfcc5f)
+- feat(models): propagate Decisions model capabilities (40e57c5e)
+- feat(decisions): route requests by model capability (ef723ed2)
+- feat(home): negotiate Decisions dispatch support (d0706c2f)
+- feat(models): advertise Decisions support to Pi (20b2dc35)
+- Merge pull request #8709 from router-for-me/decisions (28d3f2af)
+- fix(openai): normalize non-string error.code in responses websocket error frames (63ae1fdc)
+- fix(auth): preserve active cooldowns in execution-time auth refresh (5d20d810)
+- fix(auth): preserve active credential cooldowns and clone merged model states (609c7e80)
+- fix(auth): persist OAuth scope and omit free-tier paid_tier in BuildAntigravityAuthWithTier (37bb1f91)
+- fix(antigravity): honor snake_case retry_delay and quota_reset_delay in retry helpers (251c401d)
+- fix(antigravity): parse status-aware TOS_VIOLATION envelopes on HTTP 403 (5cbb1255)
+- fix(antigravity): treat transient HTTP 429 probe rate limits as transient errors (c85d7f31)
+- fix(antigravity): refresh AICode token and retry on 401 from FetchAICodeLicenses (b71cba5b)
+- fix(antigravity): remove snake_case tool_config when disabling compaction tools (7b852ae1)
+- fix(antigravity): strip outer contents and continuation token fields on compact continuation payloads (0ba62cda)
+- fix(antigravity): normalize thinkingLevel on all v1internal routes (07dea1d0)
+- fix(antigravity): preserve SuppressedInitialPaidCredits across continuation leg 2+ requests (e6a2d559)
+- fix(antigravity): retry pre-first-byte in-band 401 SSE frames after token refresh (0a9e8414)
+- fix(antigravity): add HTTP 401 refresh retry and error annotation in CountTokens (2609fdf2)
+
+
+#### What's Changed
+* feat(decisions)!: route and advertise support by model capability by @hkfires in https://github.com/router-for-me/CLIProxyAPI/pull/8709
+
+---
+
 ### 8.1.11-1.14.10 (2026-12-02)
 
 #### Changelog
