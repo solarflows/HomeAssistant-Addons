@@ -1,3 +1,27 @@
+### 1.13.0 (2026-12-04)
+
+#### Highlights
+
+- **Updated browser:** official Camoufox 159.0-beta.43 with bundled uBlock Origin. The reporter confirmed that this resolves the product-page rejection in #317.
+- **Optional hCaptcha vision:** image challenges can use your OpenAI-compatible vision endpoint. Checkbox and audio handling remain available without one.
+- **More reliable requests:** preserve MITM redirects, prevent repeated writes, reuse sessions after waiting for a browser and release cancelled native response reads promptly.
+
+#### Major changes
+
+- 6115a59, fed0936: migrate to the official Camoufox launcher and retain its bundled uBlock Origin (#319, #320).
+- b135116: add optional hCaptcha vision handling with bounded screenshots, cancellation and rendered-image checks (#318).
+- 5c76eb3, b2bb048: preserve proxy redirect semantics, prevent write replay and recheck sessions after browser acquisition (#314, #316).
+- 2ed8f50, 4946f52: accept dotted session IDs, reject false successes, distinguish origin failures and stop stale DataDome answers (#312, #313).
+- bb1c0cb: refresh compatible dependencies and build images, including node-wreq 3.2.2, Nuxt 4.7.1, Node.js 26.14.0, Rust 1.100.1, Redis 8.12.0 and Nginx 1.31.10.
+
+No configuration or data migration is required. Recreate the container and retain existing Redis data, dashboard volumes and MITM CA files. Vision is opt-in through `VISION_URL` and `VISION_MODEL`; screenshots are sent to that configured endpoint. The client remains at 0.1.0 and is not published to npm by this release.
+
+Thanks to @opastorello for hCaptcha vision, @DuLerWeil for the proxy work, and @Tip-Tutaki (#310), @MrRobotoGit (#315) and @Deterrence89 (#317) for the reports and verification.
+
+**Full changelog:** https://github.com/germondai/trawl/compare/v1.12.0...v1.13.0
+
+---
+
 ### 1.12.0 (2026-11-23)
 
 #### Highlights
