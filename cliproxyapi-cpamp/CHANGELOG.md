@@ -1,3 +1,42 @@
+### 8.1.16-1.14.11 (2026-12-05)
+
+#### Changelog
+
+- fix(translator): check IsObject across all Gemini sendable part fields (a15c8f243)
+- fix(auth): auto-disable Claude credentials on account_on_hold OAuth refresh errors (e171b9ec8)
+- fix(claude): strip trailing User-Agent fields in passthrough entrypoint fallback (a48831a90)
+- feat(kvstore): add configurable sync mode and ttl refresh threshold (1d16ee482)
+- fix(antigravity): preserve local signature ownership on canceled ctx and tighten bound request scan (fbee96576)
+- fix(antigravity): ignore inbound X-Goog-User-Project in AICode quota project resolution (198229833)
+- fix(antigravity): use status-aware TOS parsing in credits probes and support flat details on 429 capacity checks (a9eeb938c)
+- fix(antigravity): remap prompt_id on failover and preserve scoped cross-account marking (9194754d2)
+- fix(antigravity): harden thought signature scrubbing and ownership validation (99eb4a3bd)
+- fix(antigravity): normalize v1internal message hashing, empty-auth session IDs, and proxy pool token scopes (6c779d14a)
+- fix(antigravity): handle 401 token expiry, aicode scope failover, and canceled stream terminal errors (1d5b73899)
+- fix(antigravity): harden reasoning replay cache validation, tombstone TTL, and signature writeback (94b066ba1)
+- fix(auth): record transient refresh failures and harden block and stream checks (4957c31ca)
+- fix(antigravity): handle snake_case aliases and numeric tool mode (424368255)
+- fix(session): handle ProtoJSON null fields, extraContent signatures, and omitted Gemini roles (957ac8f34)
+- fix(signature): normalize Gemini sanitizer role/tool checks and Claude thinking fallback (fb08bedfe)
+- fix(antigravity): retain request-scoped config on token refresh and harden SSE usage filtering (cc281aab4)
+- fix(antigravity): guard grounding rewriteUri against AICode hosts and cache HEAD fallback (59d61d024)
+- test(util): record reviewed local UUID copies in no-copy invariant guard (f0f914fea)
+- fix(antigravity): convert OpenAI chat tool image_url data URLs to functionResponse parts (9bc279ef4)
+- fix(openai): expose terminal Antigravity 403 TOS_VIOLATION frames on responses websocket (7d3e9b880)
+- feat(plugin): allow executors to report upstream-metered usage (bc842e5ef)
+- feat(copilot): persist Fusion continuations to Home KV (97135176d)
+- fix(copilot): rebuild function_call item ids from call_id (39c7e9f3e)
+- fix(copilot): hold response terminals until bindings published (c67be0cac)
+- Merge pull request #8841 from router-for-me/copilot (6f32924de)
+- fix(openai): reconcile nested error.headers retry-after on responses websocket (187dc5e6f)
+- fix(management): include discovered Antigravity models in v8 model definitions (925a45fef)
+
+
+#### What's Changed
+* feat(copilot): persist Fusion continuations to Home KV by @hkfires in https://github.com/router-for-me/CLIProxyAPI/pull/8841
+
+---
+
 ### 8.1.15-1.14.11 (2026-12-04)
 
 #### Changelog
