@@ -1,3 +1,34 @@
+### 2.4.4 (2026-12-05)
+
+- **修复 `python -m wb_proxy` / `python wb_proxy.py` 启动下所有对话接口报 `503 no usable account` 的严重回归（[#79](https://github.com/niyouqianma/workbuddy2api-hub/issues/79)，感谢 [@xiaobai-Lethe](https://github.com/xiaobai-Lethe)、[@dw2286](https://github.com/dw2286)、[@Eswink](https://github.com/Eswink)）**：
+  - [`wb_proxy.py`](../wb_proxy.py) 在 `__name__ == "__main__"` 时立即执行 `sys.modules.setdefault("wb_proxy", sys.modules[__name__])`，避免 `python -m wb_proxy`（Docker 默认入口）或 `python wb_proxy.py`（脚本/便携版启动）触发辅助模块二次导入空副本（`POOL = None`）。
+  - [`wb_realm_fallback.py`](../wb_realm_fallback.py) 与 [`wb_stats_alias.py`](../wb_stats_alias.py) 新增 `_existing_proxy()` 优先识别 `sys.modules["__main__"]`，防止 `_proxy()`、`log()` 与 `_accounts_dir()` 回退到未初始化模块。
+  - 新增离线回归测试 [`tests/_test_main_module_identity.py`](../tests/_test_main_module_identity.py)（真实子进程验证 `python -m wb_proxy --help` 与 `python wb_proxy.py --help` 以及无 `wb_proxy` 别名时的回落行为）。
+- **全量测试**：**358 个套件：271 个 Python + 87 个 JS，358 passed, 0 failed, 0 skipped**。
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `workbuddy2api-hub-v2.4.4.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.4.4-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.4.4-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.4.3 (2026-12-05)
 
 - **识别带引号的 TOML 表头（[PR #75](https://github.com/niyouqianma/workbuddy2api-hub/pull/75)，感谢 [@answer6141](https://github.com/answer6141)）**：
