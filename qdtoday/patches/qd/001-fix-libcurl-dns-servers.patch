@@ -1,8 +1,8 @@
 diff --git a/libs/fetcher.py b/libs/fetcher.py
-index ead1162..5ea7ea5 100644
+index 81b7efa..9aec63c 100644
 --- a/libs/fetcher.py
 +++ b/libs/fetcher.py
-@@ -155,7 +155,10 @@ class Fetcher(object):
+@@ -240,7 +240,10 @@ class Fetcher:
                              "unsetopt pycurl.CONTENT_LENGTH failed: %s", e
                          )
                  if config.dns_server:
@@ -11,6 +11,6 @@ index ead1162..5ea7ea5 100644
 +                        curl.setopt(pycurl.DNS_SERVERS, config.dns_server)
 +                    except Exception as e:
 +                        logger_fetcher.warning("setopt pycurl.DNS_SERVERS failed: %s", e)
-                 curl.setopt(pycurl.NOPROGRESS, 0)
-                 curl.setopt(pycurl.PROGRESSFUNCTION, size_limit)
-                 curl.setopt(pycurl.CONNECTTIMEOUT, int(connect_timeout))
+                 if decision is not None and decision.proxy_dns == "remote":
+                     # 代理侧解析目标域名：RESOLVE 钉不住目标 host，改钉代理端点，
+                     # 避免"以为已 pin"的假象。
