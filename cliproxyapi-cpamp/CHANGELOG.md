@@ -1,3 +1,37 @@
+### 8.1.17-1.14.11 (2026-12-06)
+
+#### Changelog
+
+- fix(translator): extract multimodal Interactions function_result media into functionResponse.parts (032fa3857)
+- fix(auth): fix TOS refresh disablement, lock ordering, and bulk refresh status filter (5aafdb448)
+- fix(claude): align x-claude-code header casing, order, and tool-provenance beta slot (53e6d28df)
+- fix(antigravity): rotate non-agent failover request IDs and preserve existing declaration parameters (1e9aa8e86)
+- fix(antigravity): refresh expiring tokens before direct loadCodeAssist credits probes (63a45ee18)
+- fix(registry): deduplicate per-client model registrations in ModelRegistry (cd81979d0)
+- fix(antigravity): hoist compact continuation snake_case envelope fields and normalize max-tokens candidates (b6594dd17)
+- fix(util): handle type-array nulls, numeric array types, and mixed required arrays in Gemini schema cleaner (3390e40c6)
+- fix(copilot): filter codex_app automation_update on grok responses route (c1e6bf4ee)
+- fix(routing): prefer explicitly registered auto model aliases (086f20f9f)
+- fix(copilot): preserve number tool schemas for OpenAI Responses models (a72e72b38)
+- fix(antigravity): reuse verified pre-binding credentials on management v8 re-login (3a2656d66)
+- fix(antigravity): preserve terminal finishReason and model role during non-stream aggregation (3ef605182)
+- fix(antigravity): guard EOF shell flush, synthetic max tokens, and compaction validation (c8cc2abdb)
+- fix(antigravity): propagate project discovery upstream attempts and error metadata (64e7647d4)
+- fix(antigravity): normalize CountTokens payload and guard request-only policy errors (0d88003c7)
+- feat(compaction): allow plugins to take over compaction summaries (089e8a9d6)
+- fix(antigravity): require object checks and snake_case support in function response normalization (c444c5926)
+- fix(antigravity): preserve thinking_config flags before canonical cleanup (69a298973)
+- fix(antigravity): handle numeric and whitespace forced tool modes in Claude 5.5 structured output (51bc9b0d2)
+- fix(auth): sync post-refresh stream auth and avoid empty_stream cooldown on canceled bootstrap (0956c97c7)
+- fix(auth): preserve credential lockouts on reconcile and canonicalize provider keys (bb6c99c3d)
+- fix(antigravity): isolate per-ID hierarchy ownership, deterministic cold keepalive remaps, and progress counting (bb6d38a84)
+- fix(auth): clone existing model states and quota before update reconciliation (fa0442307)
+- fix(cliproxy): skip warm registry replacement and stop cold auto discovery in lazy Antigravity catalog (3422c3f6d)
+- fix(auth): project registry states for all cooldown updates (0cf8a35ff)
+- fix(codex): complete request header passthrough for HTTP and WebSocket (b2e9927fc)
+
+---
+
 ### 8.1.16-1.14.11 (2026-12-05)
 
 #### Changelog
