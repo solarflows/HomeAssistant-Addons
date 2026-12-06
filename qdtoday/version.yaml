@@ -1,5 +1,5 @@
 # qdtoday 版本检查配置
-version: "20261108"
+version: "20261206"
 source: github
 repo: qd-today/qd
 build_args:
@@ -9,5 +9,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: ""
-  file_sha: "0d52cd90bcc52ee9f556eda0528ea8f4c0eecddf"
-  build_num: 16
+  file_sha: "b1db704186a8e0507d67a88e092b97f26b4e64ac"
+  build_num: 0
