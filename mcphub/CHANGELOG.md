@@ -1,3 +1,57 @@
+### 1.3.7 (2026-12-06)
+
+#### Summary
+
+MCPHub v1.3.7 adds a pluggable dashboard role provider, management permission checks, and personal bearer keys scoped to selected servers. It also fixes OAuth consent and reconnection flows, improves compatibility with legacy MCP clients, and tightens Code Mode execution safeguards.
+
+#### Features
+
+- Support pluggable role providers for dashboard users by @samanhappy in https://github.com/samanhappy/mcphub/pull/1677
+- Enforce management permissions and report available capabilities by @samanhappy in https://github.com/samanhappy/mcphub/pull/1670
+- Restrict personal bearer keys to selected servers by @samanhappy in https://github.com/samanhappy/mcphub/pull/1662
+
+#### Fixes
+
+- Authorize confidential OAuth clients at the consent step by @raman325 in https://github.com/samanhappy/mcphub/pull/1675
+- Start shared OAuth authorization after disconnect when the upstream connects without authentication by @samanhappy in https://github.com/samanhappy/mcphub/pull/1674
+- Relay elicitation requests from modern upstream servers to legacy MCP clients by @samanhappy in https://github.com/samanhappy/mcphub/pull/1669
+- Add per-call deadlines in Code Mode and require explicit read-only metadata for read-only execution by @raman325 in https://github.com/samanhappy/mcphub/pull/1613
+
+#### 摘要
+
+MCPHub v1.3.7 支持为控制台接入可插拔的角色提供方，新增管理操作权限检查，并允许将个人 Bearer Key 的访问权限限定在指定服务器。本版本还修复了 OAuth 同意和重连流程，改善了旧版 MCP 客户端的兼容性，并加强了 Code Mode 的执行保护。
+
+#### 功能
+
+- 支持通过可插拔的角色提供方为控制台用户分配角色 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1677
+- 检查管理操作权限并报告可用能力 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1670
+- 支持将个人 Bearer Key 的访问权限限定在指定服务器 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1662
+
+#### 修复
+
+- 在 OAuth 同意环节完成机密客户端的授权 by @raman325 in https://github.com/samanhappy/mcphub/pull/1675
+- 断开连接后，若上游以未认证状态连接，则启动共享 OAuth 授权 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1674
+- 将新版上游服务器的交互请求（elicitation）转发给旧版 MCP 客户端 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1669
+- 为 Code Mode 的每次调用设置执行时限，并要求只读执行必须有明确的只读元数据 by @raman325 in https://github.com/samanhappy/mcphub/pull/1613
+
+#### New Contributors
+
+- @raman325 made their first contribution in #1613
+
+#### References
+
+- feat(users): drive dashboard roles from a pluggable role provider by @samanhappy in https://github.com/samanhappy/mcphub/pull/1677
+- docs(readme): add Code Mode to features and documentation table by @raman325 in https://github.com/samanhappy/mcphub/pull/1676
+- fix(oauth): authorize confidential clients at the consent step by @raman325 in https://github.com/samanhappy/mcphub/pull/1675
+- fix: start shared OAuth authorization after disconnect when upstream connects unauthenticated by @samanhappy in https://github.com/samanhappy/mcphub/pull/1674
+- feat(authz): add management permission gates and capability reporting by @samanhappy in https://github.com/samanhappy/mcphub/pull/1670
+- fix(mcp): relay modern upstream elicitation to legacy clients by @samanhappy in https://github.com/samanhappy/mcphub/pull/1669
+- feat(auth): scope personal bearer keys to selected servers by @samanhappy in https://github.com/samanhappy/mcphub/pull/1662
+- fix(code-mode): add per-call deadlines and fail closed on read-only metadata by @raman325 in https://github.com/samanhappy/mcphub/pull/1613
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.3.6...v1.3.7
+
+---
+
 ### 1.3.6 (2026-12-05)
 
 #### Summary
