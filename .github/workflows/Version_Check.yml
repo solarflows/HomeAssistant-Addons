@@ -114,12 +114,24 @@ jobs:
           }
 
           # ============================================================
-          # 1. 获取 debian-base 最新 tag
+          # 1. 获取多类型 HA 官方基础镜像最新 tag (debian-base / base / base-python)
           # ============================================================
-          REMOTE_BASE_TAG=$(curl -fsSL             -H "Authorization: Bearer $GH_TOKEN"             -H "Accept: application/vnd.github+json"             "https://api.github.com/repos/hassio-addons/addon-debian-base/releases/latest"             | jq -r '.tag_name // empty')
-          [ -z "$REMOTE_BASE_TAG" ] && REMOTE_BASE_TAG="unknown"
-          REMOTE_BASE_TAG=$(echo "$REMOTE_BASE_TAG" | sed 's/^[vV]//')
-          echo "debian-base remote: $REMOTE_BASE_TAG"
+          fetch_base_tag() {
+            local base_repo="$1"
+            local tag
+            tag=$(curl -fsSL \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${base_repo}/releases/latest" \
+              | jq -r '.tag_name // empty' 2>/dev/null || echo "")
+            [ -z "$tag" ] && tag="unknown"
+            echo "$tag" | sed 's/^[vV]//'
+          }
+
+          REMOTE_DEBIAN_BASE_TAG=$(fetch_base_tag "hassio-addons/app-debian-base")
+          REMOTE_ALPINE_BASE_TAG=$(fetch_base_tag "hassio-addons/app-base")
+          REMOTE_PYTHON_BASE_TAG=$(fetch_base_tag "hassio-addons/app-base-python")
+          echo "Base tags -> debian-base: $REMOTE_DEBIAN_BASE_TAG | base (alpine): $REMOTE_ALPINE_BASE_TAG | base-python: $REMOTE_PYTHON_BASE_TAG"
 
           # ============================================================
           # 2. 捕获 push 事件的变更文件与跳过标记
@@ -251,9 +263,23 @@ jobs:
               echo "  Dependency version change detected!"
             else
               ADDON_BASE_TAG=$(yq eval '.tracking.base_tag // ""' "$version_file")
-              if [ -n "$ADDON_BASE_TAG" ] && [ "$ADDON_BASE_TAG" != "$REMOTE_BASE_TAG" ] && [ "$REMOTE_BASE_TAG" != "unknown" ]; then
+              ADDON_BASE_TYPE=""
+              TARGET_REMOTE_BASE_TAG=""
+              if [ -f "${ADDON_DIR}/Dockerfile" ]; then
+                if grep -qE 'hassio-addons/(addon-)?debian-base' "${ADDON_DIR}/Dockerfile"; then
+                  ADDON_BASE_TYPE="debian-base"
+                  TARGET_REMOTE_BASE_TAG="$REMOTE_DEBIAN_BASE_TAG"
+                elif grep -qE 'hassio-addons/(addon-)?base-python' "${ADDON_DIR}/Dockerfile"; then
+                  ADDON_BASE_TYPE="base-python"
+                  TARGET_REMOTE_BASE_TAG="$REMOTE_PYTHON_BASE_TAG"
+                elif grep -qE 'hassio-addons/(addon-)?base(:|$|[[:space:]])' "${ADDON_DIR}/Dockerfile"; then
+                  ADDON_BASE_TYPE="base"
+                  TARGET_REMOTE_BASE_TAG="$REMOTE_ALPINE_BASE_TAG"
+                fi
+              fi
+              if [ -n "$ADDON_BASE_TAG" ] && [ -n "$TARGET_REMOTE_BASE_TAG" ] && [ "$ADDON_BASE_TAG" != "$TARGET_REMOTE_BASE_TAG" ] && [ "$TARGET_REMOTE_BASE_TAG" != "unknown" ]; then
                 REASON="base_updated"
-                echo "  Base image: $ADDON_BASE_TAG -> $REMOTE_BASE_TAG"
+                echo "  Base image (${ADDON_BASE_TYPE}): $ADDON_BASE_TAG -> $TARGET_REMOTE_BASE_TAG"
               fi
             fi
 

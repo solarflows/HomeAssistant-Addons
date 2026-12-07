@@ -1,11 +1,12 @@
 # syntax=docker/dockerfile:1
 # ==============================================================================
 # ADDON_SLUG HA Addon - 多阶段源码构建型
-# 适用场景: 开源项目需源码编译 (如 Baihu Panel, Qinglong, WorkBuddy2API, QD-Today)
-# 架构特性: Stage 1 编译工具链与统一补丁 -> Stage 2 纯净 debian-base 运行时 + S6 Overlay v3
+# 适用场景: 开源项目需源码编译 (如 Baihu Panel, Qinglong, QD-Today)
+# 架构特性: Stage 1 编译工具链与统一补丁 -> Stage 2 优先使用最轻量 Alpine base + S6 Overlay v3
+#          仅当强绑定 glibc (如 BoringCrypto CGO) 或缺失 musllinux 轮子时，才换用 debian-base
 # ==============================================================================
 
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.3.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1
 
 # ==============================================================================
 # [Stage 1/2] Build & Dependencies Compilation (构建阶段)
@@ -44,12 +45,10 @@ LABEL org.opencontainers.image.authors="solarflows"
 LABEL org.opencontainers.image.source="https://github.com/solarflows/HomeAssistant-Addons"
 
 # --- 2.1 Runtime Dependencies ---
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
+RUN apk add --no-cache \
         ca-certificates \
         curl \
-        procps \
-    && rm -rf /var/lib/apt/lists/*
+        procps
 
 # --- 2.2 Application Artifacts ---
 COPY --from=builder /app-bin /usr/local/bin/app

@@ -154,17 +154,39 @@ jobs:
           fi
           BUILD_VERSION="$ADDON_VERSION"
 
-          # ---- 获取 debian-base 最新 tag（全局共享，Release 自己 curl） ----
-          BASE_TAG=$(curl -fsSL \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/hassio-addons/addon-debian-base/releases/latest" \
-            | jq -r '.tag_name // "9.3.0"' | sed 's/^v//')
-
           # ---- 其余参数从 filesystem 推导 ----
           IMAGE=$(yq eval '.image // ""' "$CONFIG_FILE")
           [ -z "$IMAGE" ] || [ "$IMAGE" = "null" ] && IMAGE="ghcr.io/${REPO_OWNER}/${ADDON}"
 
           DOCKERFILE="${ADDON}/Dockerfile"
+
+          # ---- 按 Dockerfile 自动识别并获取对应 HA 基础镜像最新 tag ----
+          BASE_TYPE=""
+          BASE_REPO=""
+          BASE_FALLBACK=""
+          if [ -f "$DOCKERFILE" ]; then
+            if grep -qE 'hassio-addons/(addon-)?debian-base' "$DOCKERFILE"; then
+              BASE_TYPE="debian-base"
+              BASE_REPO="hassio-addons/app-debian-base"
+              BASE_FALLBACK="9.6.0"
+            elif grep -qE 'hassio-addons/(addon-)?base-python' "$DOCKERFILE"; then
+              BASE_TYPE="base-python"
+              BASE_REPO="hassio-addons/app-base-python"
+              BASE_FALLBACK="20.0.1"
+            elif grep -qE 'hassio-addons/(addon-)?base(:|$|[[:space:]])' "$DOCKERFILE"; then
+              BASE_TYPE="base"
+              BASE_REPO="hassio-addons/app-base"
+              BASE_FALLBACK="21.1.1"
+            fi
+          fi
+          BASE_TAG=""
+          if [ -n "$BASE_REPO" ]; then
+            BASE_TAG=$(curl -fsSL \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${BASE_REPO}/releases/latest" \
+              | jq -r ".tag_name // \"${BASE_FALLBACK}\"" 2>/dev/null | sed 's/^[vV]//')
+            [ -z "$BASE_TAG" ] && BASE_TAG="$BASE_FALLBACK"
+          fi
 
           ARCHS=$(yq eval '.arch | join(",")' "$CONFIG_FILE")
           [ -z "$ARCHS" ] || [ "$ARCHS" = "null" ] && ARCHS="aarch64,amd64"
@@ -206,6 +228,7 @@ jobs:
           echo "changelog_mode=$CHANGELOG_MODE" >> $GITHUB_OUTPUT
           echo "changelog_file_url=$CHANGELOG_FILE_URL" >> $GITHUB_OUTPUT
           echo "changelog_file_path=$CHANGELOG_FILE_PATH" >> $GITHUB_OUTPUT
+          echo "base_type=$BASE_TYPE" >> $GITHUB_OUTPUT
           echo "base_tag=$BASE_TAG" >> $GITHUB_OUTPUT
           echo "build_num=$BUILD_NUM" >> $GITHUB_OUTPUT
           # commit_msg 可能是多行，用 heredoc 语法
@@ -301,6 +324,7 @@ jobs:
           CHANGELOG_FILE_URL: ${{ steps.prep.outputs.changelog_file_url }}
           CHANGELOG_FILE_PATH: ${{ steps.prep.outputs.changelog_file_path }}
           COMMIT_MSG: ${{ steps.prep.outputs.commit_msg }}
+          BASE_TYPE: ${{ steps.prep.outputs.base_type }}
           BASE_TAG: ${{ steps.prep.outputs.base_tag }}
           BUILD_NUM: ${{ steps.prep.outputs.build_num }}
           IS_FILE_TRIGGER: ${{ steps.prep.outputs.is_file_trigger || 'false' }}
@@ -485,9 +509,9 @@ jobs:
               echo "Updated dependency $dep_k in $VERSION_FILE to $dep_v"
             done
           fi
-          # 仅 debian-base 系 addon 更新 base_tag
-          ADDON_BASE_TAG=$(yq eval '.tracking.base_tag // "null"' "$VERSION_FILE")
-          if [ "$ADDON_BASE_TAG" != "null" ] && [ "$ADDON_BASE_TAG" != "" ]; then
+          # 追踪 HA base 系 addon 的 base_tag 更新（并保留旧值供 commit message 展示）
+          ADDON_OLD_BASE=$(yq eval '.tracking.base_tag // "null"' "$VERSION_FILE")
+          if [ "$ADDON_OLD_BASE" != "null" ] && [ "$ADDON_OLD_BASE" != "" ] && [ -n "$BASE_TAG" ]; then
             yq eval ".tracking.base_tag = \"${BASE_TAG}\"" -i "$VERSION_FILE"
           fi
           echo "Updated tracking in $VERSION_FILE"
@@ -518,9 +542,8 @@ jobs:
               git commit -m "build(${ADDON}): ${COMMIT_LABEL} 变更 → ${BUILD_VERSION}" \
                          -m "${COMMIT_MSG:-${COMMIT_LABEL} updated}"
             elif [ "$REASON" = "base_updated" ]; then
-              ADDON_OLD_BASE=$(yq eval '.tracking.base_tag // "?"' "$VERSION_FILE")
-              git commit -m "build(${ADDON}): debian-base ${ADDON_OLD_BASE} → ${BASE_TAG}，${BUILD_VERSION}" \
-                         -m "底包 ${ADDON_OLD_BASE} → ${BASE_TAG}，重建以适配新系统层"
+              git commit -m "build(${ADDON}): ${BASE_TYPE:-base} ${ADDON_OLD_BASE} → ${BASE_TAG}，${BUILD_VERSION}" \
+                         -m "底包 (${BASE_TYPE:-base}) ${ADDON_OLD_BASE} → ${BASE_TAG}，重建以适配新系统层"
             elif [ "$REASON" = "force_rebuild" ]; then
               git commit -m "build(${ADDON}): 手动强制重建 → ${BUILD_VERSION}" \
                          -m "force_rebuild by ${ACTOR} on ${TIMESTAMP}"
