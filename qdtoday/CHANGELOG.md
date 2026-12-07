@@ -1,3 +1,11 @@
+### 20261206-build.1 (2026-12-07)
+
+Dockerfile 维护
+- fix(qdtoday): drop redundant openssl-dev/curl-dev to avoid Alpine libcrypto3 world pin conflict
+- refactor: document base boundaries, restore baihu-panel to debian-base, and migrate qdtoday to homogeneous Alpine wheelhouse build
+
+---
+
 ### 20261206 (2026-12-06)
 
 ### Features
