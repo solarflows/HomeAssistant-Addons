@@ -1,3 +1,11 @@
+### 1.7.0-build.8 (2026-12-07)
+
+Dockerfile 维护
+- refactor: document base boundaries, restore baihu-panel to debian-base, and migrate qdtoday to homogeneous Alpine wheelhouse build
+- refactor: migrate lucky, filebrowser-quantum, workbuddy2api-hub, and baihu-panel to Alpine base:21.1.1
+
+---
+
 ### 1.7.0-build.7 (2026-11-27)
 
 底包更新至 9.6.0，无功能变更

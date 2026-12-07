@@ -9,5 +9,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: "9.6.0"
-  file_sha: "c5f6bdbb8bbfcbfc4e4198e82704e9cf749a0423"
-  build_num: 7
+  file_sha: "81b4895a1a8adf26664359c9d2bb81ed241d98d6"
+  build_num: 8
