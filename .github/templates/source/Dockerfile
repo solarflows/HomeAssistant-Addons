@@ -3,7 +3,10 @@
 # ADDON_SLUG HA Addon - 多阶段源码构建型
 # 适用场景: 开源项目需源码编译 (如 Baihu Panel, Qinglong, QD-Today)
 # 架构特性: Stage 1 编译工具链与统一补丁 -> Stage 2 优先使用最轻量 Alpine base + S6 Overlay v3
-#          仅当强绑定 glibc (如 BoringCrypto CGO) 或缺失 musllinux 轮子时，才换用 debian-base
+#          【同源与边界准则】
+#            1. 纯静态 (CGO_ENABLED=0): Stage 1 可用任意构建镜像，Stage 2 直接用 Alpine base
+#            2. 普通 CGO / Python C扩展: Stage 1 与 Stage 2 需同源使用 Alpine 编译安装，再分层丢弃编译链
+#            3. 例外留守 debian-base: BoringCrypto CGO、闭源 glibc ELF、mise 动态运行时、Chromium/JVM
 # ==============================================================================
 
 ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1

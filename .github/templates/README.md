@@ -24,6 +24,21 @@ flowchart TD
 
 ---
 
+## 一（补）、 基础镜像选型与同源编译边界准则
+
+为在保持镜像极致瘦身的同时杜绝 `musl` vs `glibc` 兼容性踩坑，新建或重构加载项时遵循以下裁决边界：
+
+1. **纯静态编译 (`CGO_ENABLED=0`)**：
+   - Stage 1 可使用任意快速平台编译器（如 `golang:1.24`），Stage 2 运行时 **必须使用 `ghcr.io/hassio-addons/base:21.1.1` (Alpine)**。
+2. **需要 C 扩展 / 普通 CGO (`CGO_ENABLED=1`) 的源码构建（同源对齐原则）**：
+   - Stage 1 与 Stage 2 **必须保持同源系统对齐**（例如均使用 Alpine `base:21.1.1` 或 `alpine:3.24` 编译并拷贝运行库至 `base:21.1.1`），通过多阶段分层将 `build-base` / `*-dev` 工具链留在 Stage 1 丢弃，实现产物瘦身且 100% ABI 兼容。
+3. **必须留守 `debian-base` (`glibc`) 的三类硬性例外**：
+   - **预编译 `glibc` 对象**：如 Go 开启 `GOEXPERIMENT=boringcrypto`（内置 glibc `.syso`）、上游仅提供闭源/动态链接 `glibc` ELF（如动态插件）；
+   - **运行时动态多语言生态**：容器内集成 `mise` 或需要在运行期频繁 `pip`/`npm` 安装含 C 扩展的第三方用户脚本（避免 ARM64 缺少 `musl` 轮子而现场编译失败）；
+   - **重型桌面/浏览器运行时**：如内嵌 Chromium 无头浏览器、字体族、JVM 等在 `glibc` 下更稳定的组件。
+
+---
+
 ## 二、 快速上手命令
 
 ### 步骤 1：复制目标模板

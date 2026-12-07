@@ -1,10 +1,15 @@
 # syntax=docker/dockerfile:1
 # ==============================================================================
-# QD-Today HA Addon - debian-base 同源多阶段构建 (全量版: 包含 OCR 套件)
-# 两个阶段共享 debian-base (Trixie)，libc/libcurl/Python ABI 天然一致
+# QD-Today HA Addon - Alpine 同源多阶段构建 (全量版: 包含 OCR 套件)
+# 编译与运行时均基于 hassio-addons/base:21.1.1 (Alpine 3.24 musl)，
+# 挂载上游 3 个 musllinux wheelhouse 预编译轮子库，Stage 2 仅保留纯净运行时。
 # ==============================================================================
 
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.3.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1
+
+FROM a76yyyy/onnxruntime:1.24.4-wheelhouse AS wh-onnx
+FROM a76yyyy/ddddocr:1.6.1-wheelhouse AS wh-ddddocr
+FROM a76yyyy/pycurl:2.0.6-wheelhouse AS wh-pycurl
 
 # ==============================================================================
 # [Stage 1/2] Build & Dependencies Compilation (同源构建阶段)
@@ -12,15 +17,11 @@ ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.3.0
 FROM ${BUILD_FROM} AS builder
 
 # --- 1.1 Toolchain & Package Manager ---
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        python3 python3-pip python-is-python3 python3-dev \
-        python3-setuptools python3-wheel \
-        build-essential pkg-config \
-        libcurl4-openssl-dev libssl-dev libffi-dev \
-        git curl ca-certificates \
-    && rm -rf /var/lib/apt/lists/* \
-    && pip install --no-cache-dir --break-system-packages uv
+RUN apk add --no-cache \
+        python3 py3-pip python3-dev \
+        build-base linux-headers libffi-dev \
+        curl-dev openssl-dev \
+        git curl ca-certificates uv
 
 # --- 1.2 Upstream Source Fetch ---
 ARG QD_VERSION
@@ -35,11 +36,18 @@ RUN --mount=type=bind,from=common,source=apply-patches.sh,target=/tmp/apply-patc
     --mount=type=bind,source=patches,target=/patches \
     sh /tmp/apply-patches.sh
 
-# --- 1.4 Dependencies Compilation ---
-# 使用 uv 严格从官方 uv.lock 导出包含全量 OCR 栈的依赖清单，全量安装到 /opt/qd-deps
-# pycurl 强制以源码编译（--no-binary pycurl），确保与系统 libcurl4 严格同源对齐，杜绝 ABI 漂移
-RUN uv export --frozen --no-hashes --no-emit-project --extra ocr -o /tmp/requirements.txt \
-    && PYCURL_SSL_LIBRARY=openssl pip install --no-cache-dir --target /opt/qd-deps --no-binary pycurl -r /tmp/requirements.txt
+# --- 1.4 Dependencies Installation via Wheelhouses ---
+# 挂载上游 musllinux wheelhouse 索引，避免 ARM64 漫长的 C++ 源码编译，同时保持同源对齐
+RUN --mount=type=bind,from=wh-onnx,source=/wheels,target=/w1 \
+    --mount=type=bind,from=wh-ddddocr,source=/wheels,target=/w2 \
+    --mount=type=bind,from=wh-pycurl,source=/wheels,target=/w3 \
+    cat /w1/system-packages.txt /w2/system-packages.txt /w3/system-packages.txt | sort -u > /tmp/sys_pkgs.txt \
+    && uv export --frozen --no-hashes --no-emit-project --extra ocr -o /tmp/requirements.txt \
+    && pip install --no-cache-dir --break-system-packages --target /opt/qd-deps \
+        --extra-index-url file:///w1/simple \
+        --extra-index-url file:///w2/simple \
+        --extra-index-url file:///w3/simple \
+        -r /tmp/requirements.txt
 
 # ==============================================================================
 # [Stage 2/2] Runtime Environment (生产运行环境)
@@ -52,12 +60,13 @@ LABEL org.opencontainers.image.source="https://github.com/solarflows/HomeAssista
 # --- 2.1 Artifacts & Runtime Libraries ---
 COPY --from=builder /opt/qd-deps /opt/qd-deps
 COPY --from=builder /src/qd /usr/src/app
+COPY --from=builder /tmp/sys_pkgs.txt /tmp/sys_pkgs.txt
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        python3 libcurl4 libssl3 \
-        curl git openssh-client \
-    && rm -rf /var/lib/apt/lists/*
+RUN apk add --no-cache \
+        python3 libcurl libssl3 \
+        curl git openssh-client icu-data-en tzdata \
+        $(cat /tmp/sys_pkgs.txt) \
+    && rm -f /tmp/sys_pkgs.txt
 
 # --- 2.2 HA Rootfs & Permissions ---
 COPY rootfs /
