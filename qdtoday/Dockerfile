@@ -20,7 +20,6 @@ FROM ${BUILD_FROM} AS builder
 RUN apk add --no-cache \
         python3 py3-pip python3-dev \
         build-base linux-headers libffi-dev \
-        curl-dev openssl-dev \
         git curl ca-certificates uv
 
 # --- 1.2 Upstream Source Fetch ---
@@ -63,7 +62,7 @@ COPY --from=builder /src/qd /usr/src/app
 COPY --from=builder /tmp/sys_pkgs.txt /tmp/sys_pkgs.txt
 
 RUN apk add --no-cache \
-        python3 libcurl libssl3 \
+        python3 \
         curl git openssh-client icu-data-en tzdata \
         $(cat /tmp/sys_pkgs.txt) \
     && rm -f /tmp/sys_pkgs.txt
