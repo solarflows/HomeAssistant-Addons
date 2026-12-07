@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
 # ==============================================================================
-# WorkBuddy2API Hub HA Addon - debian-base 多阶段源码构建 (S6 overlay)
+# WorkBuddy2API Hub HA Addon - Alpine 多阶段源码构建 (S6 overlay)
 # Stage 1: 拉取上游源码并应用统一补丁，静态编译 Go uTLS ClientHello 桥
-# Stage 2: ghcr.io/hassio-addons/debian-base:9.3.0 运行时 + S6 进程监督与热更新协同
+# Stage 2: ghcr.io/hassio-addons/base:21.1.1 运行时 + S6 进程监督与热更新协同
 # ==============================================================================
 
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.3.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1
 
 # ==============================================================================
 # [Stage 1/2] Source Fetch, Hot Patching & Cross-compile (构建阶段)
@@ -48,18 +48,16 @@ LABEL org.opencontainers.image.authors="solarflows"
 LABEL org.opencontainers.image.source="https://github.com/solarflows/HomeAssistant-Addons"
 
 # --- 2.1 Runtime Dependencies ---
-# python3 / python3-yaml: 网关主程序及可选 Mihomo 订阅桥依赖
+# python3 / py3-yaml: 网关主程序及可选 Mihomo 订阅桥依赖
 # jq / curl / tzdata / ca-certificates / procps: 选项回填、探针、时区与进程管理
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
+RUN apk add --no-cache \
         python3 \
-        python3-yaml \
+        py3-yaml \
         jq \
         curl \
         tzdata \
         ca-certificates \
-        procps \
-    && rm -rf /var/lib/apt/lists/*
+        procps
 
 # --- 2.2 Application Artifacts ---
 COPY --from=builder /src/workbuddy2api-hub /app

@@ -9,6 +9,6 @@ changelog:
   file_url: "https://github.com/gtsteffaniak/filebrowser/raw/refs/heads/main/CHANGELOG.md"
   mode: prepend
 tracking:
-  base_tag: ""
+  base_tag: "21.1.1"
   file_sha: "013a0c8bac7fa014a6e8bc5ee53355dd738273f7"
   build_num: 0

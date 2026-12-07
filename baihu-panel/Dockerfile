@@ -5,7 +5,7 @@
 # Stage 2: HA debian-base:9.3.0 运行时 + mise 多环境管理
 # ==============================================================================
 
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.3.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1
 
 # ==============================================================================
 # [Stage 1/2] Build & Dependencies Compilation (构建阶段)
@@ -67,14 +67,12 @@ LABEL org.opencontainers.image.authors="solarflows"
 LABEL org.opencontainers.image.source="https://github.com/solarflows/HomeAssistant-Addons"
 
 # --- 2.1 Runtime Tools & mise Manager ---
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
+RUN apk add --no-cache \
         curl \
         wget \
         git \
         ca-certificates \
         rsync \
-    && rm -rf /var/lib/apt/lists/* \
     && curl -fsSL https://mise.run | sh \
     && mv /root/.local/bin/mise /usr/local/bin/mise
 

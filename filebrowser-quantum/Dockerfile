@@ -1,11 +1,11 @@
 #=============================================================================
-# FileBrowser Quantum HA Addon - debian-base + S6 overlay
+# FileBrowser Quantum HA Addon - Alpine base + S6 overlay
 #=============================================================================
 # 上游: https://github.com/gtsteffaniak/filebrowser
 # 参考: alexbelgium/hassio-addons/filebrowser_quantum
 #=============================================================================
 
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.3.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1
 FROM ${BUILD_FROM}
 
 LABEL org.opencontainers.image.authors="solarflows"
@@ -15,10 +15,10 @@ ARG TARGETARCH
 ARG FILEBROWSER_VERSION
 RUN test -n "${FILEBROWSER_VERSION}" || { echo "FILEBROWSER_VERSION is required"; exit 1; }
 
-# 安装依赖 (curl=健康检查, yq=配置读写)
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends curl \
-    && rm -rf /var/lib/apt/lists/*
+# 安装依赖 (curl=健康检查, ca-certificates=HTTPS)
+RUN apk add --no-cache \
+        ca-certificates \
+        curl
 
 # 架构映射
 RUN ARCH=$(case "${TARGETARCH}" in \

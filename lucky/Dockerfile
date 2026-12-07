@@ -1,11 +1,11 @@
 #=============================================================================
-# Lucky HA Addon - 闭源二进制
+# Lucky HA Addon - 闭源二进制 (Alpine base)
 #=============================================================================
 # 优先从 release.66666.host 下载完整版本，回退到 GitHub release
 # 使用 -c 指定配置文件，需要 host 网络模式
 #=============================================================================
 
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.3.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1
 FROM ${BUILD_FROM}
 
 LABEL org.opencontainers.image.authors="solarflows"
@@ -16,11 +16,10 @@ ARG LUCKY_VERSION
 RUN test -n "${LUCKY_VERSION}" || { echo "LUCKY_VERSION is required"; exit 1; }
 
 # 安装依赖
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
+RUN apk add --no-cache \
+        ca-certificates \
         curl \
-        wget \
-    && rm -rf /var/lib/apt/lists/*
+        wget
 
 # 下载 Lucky 二进制
 # 优先从 release.66666.host 下载完整版本（wanji_docker）
