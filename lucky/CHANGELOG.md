@@ -1,3 +1,10 @@
+### 3.5.0-build.15 (2026-12-07)
+
+Dockerfile 维护
+- refactor: migrate lucky, filebrowser-quantum, workbuddy2api-hub, and baihu-panel to Alpine base:21.1.1
+
+---
+
 ### 3.5.0-build.14 (2026-11-27)
 
 底包更新至 9.6.0，无功能变更
