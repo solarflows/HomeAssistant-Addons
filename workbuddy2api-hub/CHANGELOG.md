@@ -1,3 +1,10 @@
+### 2.4.4-build.1 (2026-12-07)
+
+Dockerfile 维护
+- refactor: migrate lucky, filebrowser-quantum, workbuddy2api-hub, and baihu-panel to Alpine base:21.1.1
+
+---
+
 ### 2.4.4 (2026-12-05)
 
 - **修复 `python -m wb_proxy` / `python wb_proxy.py` 启动下所有对话接口报 `503 no usable account` 的严重回归（[#79](https://github.com/niyouqianma/workbuddy2api-hub/issues/79)，感谢 [@xiaobai-Lethe](https://github.com/xiaobai-Lethe)、[@dw2286](https://github.com/dw2286)、[@Eswink](https://github.com/Eswink)）**：
