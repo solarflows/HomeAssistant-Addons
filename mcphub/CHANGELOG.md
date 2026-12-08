@@ -1,3 +1,85 @@
+### 1.3.9 (2026-12-08)
+
+#### Summary
+
+MCPHub v1.3.9 tightens authentication and connection resilience across the hub. OAuth bearer tokens are now bound to their resource audience, expired OAuth links report a clear error, authorization redirects keep the configured base path, and upgrades gain a migration for the new resource column. Skills can be imported from a zip archive, and an opt-in multi-strategy `InboundIdentityStrategy` SPI lets external identity providers plug into the auth pipeline. The release also fixes dashboard auth middleware hangs, adds timeouts for cloud catalog and Azure OpenAI embedding requests, corrects activity date filtering, and resolves a set of smaller API correctness issues.
+
+#### Features
+
+- Import a Skill from a zip archive by @adembilge in https://github.com/samanhappy/mcphub/pull/1664
+- Add a pluggable multi-strategy `InboundIdentityStrategy` SPI for external identity providers by @samanhappy in https://github.com/samanhappy/mcphub/pull/1724
+
+#### Fixes
+
+- Enforce the dedicated `audit.export` permission on the export route and UI by @samanhappy in https://github.com/samanhappy/mcphub/pull/1726
+- Add an upgrade migration for the `oauth_tokens.resource` column by @samanhappy in https://github.com/samanhappy/mcphub/pull/1725
+- Fall back to the legacy handshake when the automatic negotiation probe fails by @samanhappy in https://github.com/samanhappy/mcphub/pull/1723
+- Time out MCPRouter catalog requests by @pacocartones in https://github.com/samanhappy/mcphub/pull/1715
+- Stop decoding prompt names a second time by @pacocartones in https://github.com/samanhappy/mcphub/pull/1713
+- Ignore a `lang` query parameter that is not a string by @pacocartones in https://github.com/samanhappy/mcphub/pull/1712
+- Time out Azure OpenAI embedding requests by @pacocartones in https://github.com/samanhappy/mcphub/pull/1709
+- Apply `startDate` or `endDate` when only one is given by @pacocartones in https://github.com/samanhappy/mcphub/pull/1708
+- Answer 400 for an unparseable `startDate` or `endDate` by @pacocartones in https://github.com/samanhappy/mcphub/pull/1706
+- Await the dashboard auth middleware so failures answer 500 instead of hanging by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1702
+- Keep `BASE_PATH` in the `/oauth/authorize` login redirect by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1701
+- Report an expired OAuth link instead of Server Not Found by @yztutu in https://github.com/samanhappy/mcphub/pull/1695
+- Bind OAuth bearer tokens to the resource audience by @n0namer in https://github.com/samanhappy/mcphub/pull/1667
+- Don't request `openid` when no scopes are configured or discovered by @sniwas in https://github.com/samanhappy/mcphub/pull/1625
+
+#### 摘要
+
+MCPHub v1.3.9 重点收紧认证并提升连接稳定性：OAuth Bearer Token 现在绑定到资源受众，过期的 OAuth 链接会返回明确错误，授权重定向会保留配置的 BASE_PATH，升级时也会为新的 resource 列执行迁移。本版本支持通过 zip 压缩包导入 Skill，并新增可选的多策略 `InboundIdentityStrategy` SPI，让外部身份提供方接入认证流程。同时修复了仪表盘认证中间件挂起、云目录与 Azure OpenAI 嵌入请求缺少超时、活动记录日期过滤等问题，并解决了一批较小的 API 正确性缺陷。
+
+#### 功能
+
+- 支持通过 zip 压缩包导入 Skill by @adembilge in https://github.com/samanhappy/mcphub/pull/1664
+- 新增可插拔的多策略 `InboundIdentityStrategy` SPI，用于接入外部身份提供方 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1724
+
+#### 修复
+
+- 审计日志导出路由与界面改用独立的 `audit.export` 权限 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1726
+- 为 `oauth_tokens.resource` 列补充升级迁移 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1725
+- 自动协商探测失败时回退到旧版握手 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1723
+- 为 MCPRouter 目录请求增加超时 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1715
+- 不再对提示词名称重复解码 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1713
+- 忽略非字符串类型的 `lang` 查询参数 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1712
+- 为 Azure OpenAI 嵌入请求增加超时 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1709
+- 仅提供 `startDate` 或 `endDate` 时也能正确过滤活动记录 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1708
+- `startDate` 或 `endDate` 无法解析时返回 400 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1706
+- 等待仪表盘认证中间件完成，失败时返回 500 而非挂起 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1702
+- `/oauth/authorize` 登录重定向保留 `BASE_PATH` by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1701
+- OAuth 链接过期时明确提示，而不是显示 Server Not Found by @yztutu in https://github.com/samanhappy/mcphub/pull/1695
+- 将 OAuth Bearer Token 绑定到资源受众 by @n0namer in https://github.com/samanhappy/mcphub/pull/1667
+- 未配置或未发现 scope 时不再请求 `openid` by @sniwas in https://github.com/samanhappy/mcphub/pull/1625
+
+#### New Contributors
+
+- @adembilge made their first contribution in #1664
+- @yztutu made their first contribution in #1695
+- @n0namer made their first contribution in #1667
+
+#### References
+
+- fix(audit): enforce dedicated audit.export permission on export route and UI by @samanhappy in https://github.com/samanhappy/mcphub/pull/1726
+- fix(oauth): add upgrade migration for oauth_tokens.resource column by @samanhappy in https://github.com/samanhappy/mcphub/pull/1725
+- feat(auth): add multi-strategy InboundIdentityStrategy SPI by @samanhappy in https://github.com/samanhappy/mcphub/pull/1724
+- fix(negotiation): fall back to the legacy handshake when the auto probe fails by @samanhappy in https://github.com/samanhappy/mcphub/pull/1723
+- fix(cloud): time out the MCPRouter catalog requests by @pacocartones in https://github.com/samanhappy/mcphub/pull/1715
+- fix(prompts): stop decoding prompt names a second time by @pacocartones in https://github.com/samanhappy/mcphub/pull/1713
+- fix(i18n): ignore a lang query parameter that is not a string by @pacocartones in https://github.com/samanhappy/mcphub/pull/1712
+- fix(smart-routing): time out Azure OpenAI embedding requests by @pacocartones in https://github.com/samanhappy/mcphub/pull/1709
+- fix(activity): apply startDate or endDate when only one is given by @pacocartones in https://github.com/samanhappy/mcphub/pull/1708
+- fix(activity): answer 400 for an unparseable startDate or endDate by @pacocartones in https://github.com/samanhappy/mcphub/pull/1706
+- fix(auth): await the dashboard auth middleware so its failures answer 500 instead of hanging by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1702
+- fix(oauth): keep BASE_PATH in the /oauth/authorize login redirect by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1701
+- fix: report an expired OAuth link instead of Server Not Found by @yztutu in https://github.com/samanhappy/mcphub/pull/1695
+- fix(oauth): bind bearer tokens to resource audience by @n0namer in https://github.com/samanhappy/mcphub/pull/1667
+- feat(skills): import a Skill from a zip archive by @adembilge in https://github.com/samanhappy/mcphub/pull/1664
+- fix(oauth): don't request openid when no scopes are configured or discovered by @sniwas in https://github.com/samanhappy/mcphub/pull/1625
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.3.8...v1.3.9
+
+---
+
 ### 1.3.8 (2026-12-08)
 
 #### Summary
