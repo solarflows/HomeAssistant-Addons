@@ -1,3 +1,76 @@
+### 1.3.8 (2026-12-08)
+
+#### Summary
+
+MCPHub v1.3.8 makes groups a real authorization boundary: content published to a group is now readable by exactly the callers authorized for that group, and a key must hold a grant on the group itself to consume its publications. It also adds audit log export in JSONL and CSV, hides dashboard entries the caller's capabilities do not allow, and tells models on `initialize` when to reach for search and Code Mode. A long list of robustness fixes covers CLI flag handling, client config permissions, malformed and oversized JSON bodies, upstream registry timeouts, and embedding retry pacing.
+
+#### Features
+
+- Treat publication to a group as the grant for that group's Skills, prompts, and resources by @samanhappy in https://github.com/samanhappy/mcphub/pull/1688
+- Export audit logs as JSONL or CSV from the API and the dashboard by @samanhappy in https://github.com/samanhappy/mcphub/pull/1687
+- Hide dashboard directory entries and routes the caller's capability report does not allow by @samanhappy in https://github.com/samanhappy/mcphub/pull/1678
+- Tell models on `initialize` when to use search and Code Mode on Smart Routing routes by @raman325 in https://github.com/samanhappy/mcphub/pull/1648
+
+#### Fixes
+
+- Stop decoding resource URIs a second time so resource toggles and custom descriptions apply by @pacocartones in https://github.com/samanhappy/mcphub/pull/1700
+- Keep the existing file permissions when `install --to file` rewrites a client config by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1699
+- Let `servers add --url` and `config set-token --bearer` reach their subcommand by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1698
+- Answer 400 and 413 instead of 500 for malformed or oversized JSON bodies by @pacocartones in https://github.com/samanhappy/mcphub/pull/1696
+- Accept every ASCII punctuation character in the password strength check by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1693
+- Decode upstream stdio stderr as one UTF-8 stream so diagnostics keep non-ASCII text intact by @pacocartones in https://github.com/samanhappy/mcphub/pull/1692
+- Honor `Retry-After` from OpenAI-compatible embedding providers by @pacocartones in https://github.com/samanhappy/mcphub/pull/1691
+- Time out upstream MCP Registry requests after 8 seconds by @pacocartones in https://github.com/samanhappy/mcphub/pull/1690
+- Honor delegated `audit.read` permission in the audit controller and dashboard by @samanhappy in https://github.com/samanhappy/mcphub/pull/1684
+
+#### 摘要
+
+MCPHub v1.3.8 让分组成为真正的授权边界：发布到某个分组的内容，现在只有被授权访问该分组的调用方才能读取，且 Bearer Key 必须持有该分组本身的授权才能消费其发布内容。本版本还新增了 JSONL 与 CSV 格式的审计日志导出，按能力报告隐藏当前调用方无权访问的控制台入口，并在 `initialize` 阶段告知模型何时该使用搜索与 Code Mode。此外还修复了一批稳定性问题，涵盖 CLI 参数处理、客户端配置文件权限、格式错误或超大的 JSON 请求体、上游 Registry 超时以及嵌入请求的重试节奏。
+
+#### 功能
+
+- 将"发布到分组"作为该分组 Skills、提示词与资源的授权依据 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1688
+- 支持通过 API 与控制台将审计日志导出为 JSONL 或 CSV by @samanhappy in https://github.com/samanhappy/mcphub/pull/1687
+- 根据能力报告隐藏当前调用方无权访问的控制台导航入口与路由 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1678
+- 在 Smart Routing 路由的 `initialize` 阶段告知模型何时使用搜索与 Code Mode by @raman325 in https://github.com/samanhappy/mcphub/pull/1648
+
+#### 修复
+
+- 不再对资源 URI 重复解码，使资源开关与自定义描述设置生效 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1700
+- `install --to file` 重写客户端配置时保留原文件权限 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1699
+- 让 `servers add --url` 与 `config set-token --bearer` 正确传递到子命令 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1698
+- 对格式错误或超大的 JSON 请求体返回 400/413 而非 500 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1696
+- 密码强度校验接受全部 ASCII 标点字符 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1693
+- 将上游 stdio 的 stderr 作为单个 UTF-8 流解码，避免诊断信息中的非 ASCII 字符损坏 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1692
+- 遵循 OpenAI 兼容嵌入服务返回的 `Retry-After` by @pacocartones in https://github.com/samanhappy/mcphub/pull/1691
+- 上游 MCP Registry 请求在 8 秒后超时 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1690
+- 审计控制器与控制台遵循委派的 `audit.read` 权限 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1684
+
+#### New Contributors
+
+- @Manoj7ar made their first contribution in #1694
+
+#### References
+
+- fix(servers): stop decoding resource URIs a second time by @pacocartones in https://github.com/samanhappy/mcphub/pull/1700
+- fix(cli): keep the target file's permissions in `install --to file` by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1699
+- fix(cli): let `servers add --url` and `config set-token --bearer` reach the subcommand by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1698
+- fix(middlewares): answer 400/413 for malformed or oversized JSON bodies by @pacocartones in https://github.com/samanhappy/mcphub/pull/1696
+- docs(config): document ALLOWED_ORIGINS and the update-check variables by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1694
+- fix(auth): accept every ASCII punctuation character as a password special character by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1693
+- fix(stdio): decode upstream stderr as one UTF-8 stream by @pacocartones in https://github.com/samanhappy/mcphub/pull/1692
+- fix(smart-routing): honor Retry-After from OpenAI-compatible embedding errors by @pacocartones in https://github.com/samanhappy/mcphub/pull/1691
+- fix(registry): time out upstream registry requests by @pacocartones in https://github.com/samanhappy/mcphub/pull/1690
+- feat(authz): make group publication the grant for group routes by @samanhappy in https://github.com/samanhappy/mcphub/pull/1688
+- feat(audit): add JSONL and CSV audit log export API and dashboard buttons by @samanhappy in https://github.com/samanhappy/mcphub/pull/1687
+- fix(audit): honor delegated audit.read permission in audit controller and UI by @samanhappy in https://github.com/samanhappy/mcphub/pull/1684
+- ci: run static checks and sharded Jest jobs in parallel by @samanhappy in https://github.com/samanhappy/mcphub/pull/1680
+- feat(nav): drive directory menus and routes from the capability report by @samanhappy in https://github.com/samanhappy/mcphub/pull/1678
+- feat(smart-routing): advertise when to use search and Code Mode on initialize by @raman325 in https://github.com/samanhappy/mcphub/pull/1648
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.3.7...v1.3.8
+
+---
+
 ### 1.3.7 (2026-12-06)
 
 #### Summary
