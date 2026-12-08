@@ -1,3 +1,58 @@
+### 2.0.0 (2026-12-08)
+
+#### Highlights
+
+**TRAWL v2 brings native apps for macOS, Windows, Linux and Android.** Send requests, inspect responses, review history and manage instances from one workspace. Desktop can manage a local Camoufox engine or connect to a remote server; Android provides its own HTTP/System WebView runtime.
+
+- **Request workspace:** request tabs, headers and bodies, response views, request history, browser sessions and diagnostics.
+- **App controls:** six interface languages, System/Light/Dark appearance, interface zoom, editable desktop shortcuts, command palette, tray controls and navigation gestures.
+- **Managed browsers:** select supported Camoufox builds, download in the background, repair installations and control activation from a shared verified catalog.
+- **CLI and SDK 1.0.0:** named server profiles and native runtime management in `@trawltools/cli`; typed requests, session actions, detailed errors and streaming subscriptions in `@trawltools/client`.
+- **Instance controls:** searchable settings, resource profiles, request diagnostics, bounded captures and instance-scoped DNS configuration.
+
+### Native apps
+
+**macOS: Request activity**
+
+![TRAWL macOS app showing request activity with demo data](https://raw.githubusercontent.com/germondai/trawl/154a09c99c00a305fb7cd628188980566d19ca86/apps/web/public/screenshots/macos-overview.webp)
+
+<details>
+<summary>Windows, Linux and Android screenshots</summary>
+
+**Windows: Request workbench**
+
+![TRAWL Windows app showing the request editor and response status](https://raw.githubusercontent.com/germondai/trawl/154a09c99c00a305fb7cd628188980566d19ca86/apps/web/public/screenshots/windows-workbench.webp)
+
+**Linux: Local instance overview**
+
+![TRAWL Linux app showing local instance activity with demo data](https://raw.githubusercontent.com/germondai/trawl/154a09c99c00a305fb7cd628188980566d19ca86/apps/web/public/screenshots/linux-overview.webp)
+
+**Android: Response inspection**
+
+<img src="https://raw.githubusercontent.com/germondai/trawl/154a09c99c00a305fb7cd628188980566d19ca86/apps/web/public/screenshots/android-response.webp" alt="TRAWL Android app showing a JSON response" width="270">
+
+</details>
+
+Screenshots use demo data from the app gallery.
+
+#### Major changes
+
+- 53da2a8, 8b6b8e6: introduce the native application platform and headless runtime distributions while retaining the Docker deployment workflow.
+- 324597b: complete SDK session methods, validate response metadata and bound cancellation, response handling and stream cleanup; add a runnable SDK walkthrough.
+- 9d22b0d: distinguish upstream proxy authentication challenges, rejected credentials and subsequent navigation failures (#324).
+- cfe5bee, 154a09c: support private Android release signing profiles and preserve Windows installer identity for upgrades from earlier desktop builds.
+- d619db8: refresh compatible desktop dependencies and Vue tooling. PR checks follow affected workspaces; release verification retains the full gate.
+
+Android's local runtime exposes a documented subset of desktop capabilities. A remote connection uses the capabilities of its selected server.
+
+App updates use signed packages. Android APKs use the persistent release signing identity. macOS packages use ad-hoc signing without Developer ID/notarization; Windows packages do not have an Authenticode certificate. Follow the platform installation instructions when a system publisher warning appears.
+
+The native application ID is `com.trawltools.trawl`. Android previews using a different application ID install separately. Back up existing configuration and retained data before upgrading.
+
+**Full changelog:** https://github.com/germondai/trawl/compare/v1.13.0...v2.0.0
+
+---
+
 ### 1.13.0 (2026-12-04)
 
 #### Highlights
