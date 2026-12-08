@@ -1,3 +1,22 @@
+### 8.1.18 (2026-12-08)
+
+#### Changelog
+
+- fix(claude): emit empty tools array for cloaked sdk-cli requests (4264d35a8)
+- fix(interactions): hoist leading system/developer responses items and scope Devin sanitizer (012b0eb04)
+- fix(translator): handle codex message phase and separate visible messages (93ee0b484)
+- feat(codex): support per-credential disable-image-generation override (a44702efb)
+- fix(codex): preserve explicit pending tool calls across intervening messages (c8c22496b)
+- feat(pluginhost): support Responses compaction for non-Responses plugin executors (5780455b2)
+- fix(antigravity): recognize all credits balance exhaustion reasons (c06193870)
+- fix(antigravity): parse resets-in durations and LocalizedMessage retry hints on 429 (60be7d9ea)
+- fix(devin): stream Claude messages content once thinking signature completes (78d0f22f4)
+- fix(util): reconcile shared property constraints across anyOf and oneOf branches (5bb82b203)
+- fix(store): preserve pre-send classification for object refresh probes and add unconditional mode (0a553ae08)
+- fix(codex): treat subscription sharing usage limit as account quota 429 (4b6f627dd)
+
+---
+
 ### 8.1.17 (2026-12-06)
 
 #### Changelog
