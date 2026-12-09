@@ -1,3 +1,54 @@
+### 1.3.10 (2026-12-09)
+
+#### Summary
+
+MCPHub v1.3.10 expands integration options with predefined GraphQL queries exposed as MCP tools, upstream OAuth Client ID Metadata Document (CIMD) support for eligible HTTPS installations, and the Floo MCP server in the market catalog. It also adds best-effort auditing of local password sign-in attempts in PostgreSQL mode, a bilingual Enterprise RBAC guide, and a CLI routing fix that prevents cache commands and commands with leading global flags from starting the server unexpectedly.
+
+#### Features
+
+- Add a GraphQL server type that exposes predefined named queries as MCP tools, with dashboard configuration. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1663
+- Identify MCPHub to supporting upstream OAuth authorization servers using a Client ID Metadata Document (CIMD) for eligible HTTPS installations. by @albertorizzi in https://github.com/samanhappy/mcphub/pull/1729
+- Add the Floo MCP server to the market catalog. by @pdonohoe02 in https://github.com/samanhappy/mcphub/pull/1719
+- Add best-effort audit logging for local password sign-in attempts in PostgreSQL mode without failing sign-in when audit writes fail. by @wuning159 in https://github.com/samanhappy/mcphub/pull/1685
+- Add a bilingual Enterprise RBAC guide and an Enterprise navigation link. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1730
+
+#### Fixes
+
+- Route `mcphub cache` and commands with leading global flags to the CLI instead of unexpectedly starting the server. by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1710
+
+#### 摘要
+
+MCPHub v1.3.10 扩展了集成能力：可将预定义 GraphQL 查询暴露为 MCP 工具，为符合条件的 HTTPS 部署提供上游 OAuth 客户端 ID 元数据文档（CIMD）支持，并在市场目录中加入 Floo MCP 服务器。本版本还新增 PostgreSQL 模式下本地密码登录尝试的尽力而为审计记录、双语企业 RBAC 指南，并修复 CLI 路由问题，避免缓存命令及带前置全局参数的命令意外启动服务器。
+
+#### 功能
+
+- 新增 GraphQL 服务器类型，将预定义的具名查询暴露为 MCP 工具，并支持通过管理界面配置。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1663
+- 为符合条件的 HTTPS 部署提供客户端 ID 元数据文档（CIMD），用于向支持该机制的上游 OAuth 授权服务器标识 MCPHub。 by @albertorizzi in https://github.com/samanhappy/mcphub/pull/1729
+- 在市场目录中新增 Floo MCP 服务器。 by @pdonohoe02 in https://github.com/samanhappy/mcphub/pull/1719
+- 新增 PostgreSQL 模式下本地密码登录尝试的尽力而为审计记录，审计写入失败不会导致登录失败。 by @wuning159 in https://github.com/samanhappy/mcphub/pull/1685
+- 新增双语企业 RBAC 指南及 Enterprise 导航入口。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1730
+
+#### 修复
+
+- 将 `mcphub cache` 及带前置全局参数的命令正确路由至 CLI，避免意外启动服务器。 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1710
+
+#### New Contributors
+
+- @pdonohoe02 made their first contribution in #1719
+- @albertorizzi made their first contribution in #1729
+
+#### References
+
+- docs(rbac): add bilingual Enterprise RBAC guide and Enterprise navbar link by @samanhappy in https://github.com/samanhappy/mcphub/pull/1730
+- feat(oauth): identify MCPHub with a Client ID Metadata Document upstream by @albertorizzi in https://github.com/samanhappy/mcphub/pull/1729
+- feat: add Floo MCP server to the market catalog by @pdonohoe02 in https://github.com/samanhappy/mcphub/pull/1719
+- fix(cli): route `mcphub cache` and leading global flags to the CLI by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1710
+- feat(audit): audit PostgreSQL local password sign-in attempts by @wuning159 in https://github.com/samanhappy/mcphub/pull/1685
+- feat: add graphql server type with predefined operations by @samanhappy in https://github.com/samanhappy/mcphub/pull/1663
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.3.9...v1.3.10
+
+---
+
 ### 1.3.9 (2026-12-08)
 
 #### Summary
