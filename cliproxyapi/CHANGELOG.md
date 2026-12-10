@@ -1,3 +1,13 @@
+### 8.1.20 (2026-12-10)
+
+#### Changelog
+
+- fix(auth): scope signed-history replay guard to Antigravity attempts (2d4b635df)
+- fix(antigravity): inherit static web search for thinking variants (a5f818fb6)
+- feat(auth): add Google AI Ultra OAuth login flow (8aaf875c8)
+
+---
+
 ### 8.1.19 (2026-12-09)
 
 #### Changelog
