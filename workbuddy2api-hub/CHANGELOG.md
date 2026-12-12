@@ -1,3 +1,32 @@
+### 2.5.4 (2026-12-12)
+
+- **修复小浣熊管理接口透传上游 `401` 导致误退出 Web 控制台登录**：
+  - [`wb_proxy.py`](../wb_proxy.py) 将 `_raccoon_admin_error()` 对上游小浣熊凭证失效（`wb_raccoon.RaccoonAuthError`）的响应状态码从 `401` 调整为 `502`（与 `_codearts_admin_error()` 及转发链路一致），避免前端 `postJSON()` 将上游账号失效误判为面板会话过期而触发 `panelSessionLost()` 踢出登录；并在 [`tests/_test_raccoon_native.py`](../tests/_test_raccoon_native.py) 补充回归用例 `test_12_admin_auth_error_returns_502_not_401`。
+- **全量测试**：**375 个套件：284 个 Python + 91 个 JS，375 passed, 0 failed, 0 skipped**。
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `workbuddy2api-hub-v2.5.4.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.5.4-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.5.4-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.5.3 (2026-12-11)
 
 - **小浣熊账号页全量管理能力对齐国内版/国际版**：
