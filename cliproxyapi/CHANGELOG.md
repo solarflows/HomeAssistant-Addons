@@ -1,3 +1,23 @@
+### 8.1.22 (2026-12-12)
+
+#### Changelog
+
+- fix(claude): keep global cache scope valid after cloaking moves system blocks (30828f57b)
+- Merge pull request #9003 from BleedingDev/upstream/claude-global-cache-scope (15838b4ae)
+- fix(claude): isolate OpenCode child session date pins using x-opencode-session-id (9a48d9549)
+- feat(codex): add GPT-6.3-Astra to the model catalog (ffe3be244)
+- fix(codex): remove GPT-6.3-Astra from the model catalog (e6a095940)
+- fix(codex): inherit reasoning effort in websocket usage records (f54522960)
+
+
+#### What's Changed
+* fix(claude): keep global cache scope valid after cloaking moves system blocks by @BleedingDev in https://github.com/router-for-me/CLIProxyAPI/pull/9003
+
+#### New Contributors
+* @BleedingDev made their first contribution in https://github.com/router-for-me/CLIProxyAPI/pull/9003
+
+---
+
 ### 8.1.20 (2026-12-10)
 
 #### Changelog
