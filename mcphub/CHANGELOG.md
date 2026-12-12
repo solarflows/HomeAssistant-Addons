@@ -1,3 +1,82 @@
+### 1.3.11 (2026-12-12)
+
+#### Summary
+
+MCPHub v1.3.11 adds encryption at rest for server environment variables and HTTP header values, and makes it easier to narrow `$smart` searches by tag or server. It also improves CLI input validation, preserves more configuration during imports and edits, and fixes long-running connection timers.
+
+#### Features
+
+- Encrypt stored server environment variables and HTTP header values with AES-256-GCM by @samanhappy in https://github.com/samanhappy/mcphub/pull/1732
+- Filter `$smart` search results by tag and server by @wuning159 in https://github.com/samanhappy/mcphub/pull/1720
+- Add Schedurly to the MCP marketplace catalog by @louiejancevski in https://github.com/samanhappy/mcphub/pull/1746
+- Document Enterprise Identity Federation in English and Chinese, including Keycloak and Casdoor setup tutorials. https://github.com/samanhappy/mcphub/pull/1756 · https://github.com/samanhappy/mcphub/pull/1765
+
+#### Fixes
+
+- Validate CLI tool arguments and bearer-key scope flags, preserve flag values and oversized numbers, and show subcommand help without running the command.
+- Preserve supported server fields on JSON import and OAuth2 expiry on GraphQL server edits, and add the missing GraphQL SQL migration.
+- Prevent long keep-alive and on-demand idle timers from firing early. Skip embedding sync when refreshed tools are unchanged and bound the cache of compiled output-schema validators.
+- Report malformed batch entries individually, avoid double-decoding OpenAPI names, and preserve unrecognized boolean strings.
+- Reject invalid activity cleanup ages, JSON body limits, group names, and bearer-key updates. Limit MCPB reinstall cleanup to the selected server’s extraction directory.
+
+#### 摘要
+
+MCPHub v1.3.11 对服务器环境变量和 HTTP 请求头值提供静态加密，并支持按标签或服务器缩小 `$smart` 的搜索范围。这个版本还加强了 CLI 输入校验，在导入和编辑时保留更多配置，并修复了长时间连接计时的问题。
+
+#### 功能
+
+- 使用 AES-256-GCM 加密存储的服务器环境变量和 HTTP 请求头值 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1732
+- 支持按标签和服务器筛选 `$smart` 搜索结果 by @wuning159 in https://github.com/samanhappy/mcphub/pull/1720
+- 将 Schedurly 加入 MCP 市场目录 by @louiejancevski in https://github.com/samanhappy/mcphub/pull/1746
+- 新增中英文企业身份联合文档，涵盖 Keycloak 和 Casdoor 配置教程。https://github.com/samanhappy/mcphub/pull/1756 · https://github.com/samanhappy/mcphub/pull/1765
+
+#### 修复
+
+- 校验 CLI 工具调用参数和 Bearer 密钥的权限范围参数，正确保留选项值和超出安全范围的数字，并在请求帮助时只显示子命令帮助。
+- 导入 JSON 时保留受支持的服务器字段，编辑 GraphQL 服务器时保留 OAuth2 到期时间，并补齐 GraphQL SQL 迁移。
+- 修复长间隔保活和按需连接空闲计时器提前触发的问题。工具刷新后内容未变时跳过向量同步，并限制已编译的输出 Schema 校验器缓存大小。
+- 逐项报告批处理中的无效条目，避免对 OpenAPI 名称重复解码，并保留无法识别为布尔值的字符串。
+- 拒绝无效的活动清理天数、JSON 请求体大小限制、分组名称和 Bearer 密钥更新。重装 MCPB 时仅清理目标服务器的解包目录。
+
+#### New Contributors
+
+- @FFXFF1 made their first contribution in #1717
+- @louiejancevski made their first contribution in #1746
+- @bimboooo55 made their first contribution in #1739
+
+#### References
+
+- docs: add Keycloak and Casdoor federation tutorials by @samanhappy in https://github.com/samanhappy/mcphub/pull/1765
+- fix(keep-alive): cap keepAliveInterval at the largest timer delay by @pacocartones in https://github.com/samanhappy/mcphub/pull/1763
+- fix(cli): reject non-object --params-json values in call by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1762
+- fix(cli): do not treat other flag values as --arg or --env in servers add by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1761
+- fix(cli): reject malformed call arguments by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1759
+- docs: add EN/ZH Enterprise Identity Federation documentation by @samanhappy in https://github.com/samanhappy/mcphub/pull/1756
+- fix(on-demand): honor idleTimeoutMs beyond the largest timer delay by @pacocartones in https://github.com/samanhappy/mcphub/pull/1747
+- feat: add Schedurly MCP server to the market catalog by @louiejancevski in https://github.com/samanhappy/mcphub/pull/1746
+- fix(cli): keep `install --env` values from being read as the server name by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1742
+- fix(batch): report non-object entries as failed items instead of answering 500 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1741
+- fix(openapi): stop decoding group and tool names a second time by @pacocartones in https://github.com/samanhappy/mcphub/pull/1740
+- fix(mcp): skip embedding sync on unchanged modern tools refresh by @bimboooo55 in https://github.com/samanhappy/mcphub/pull/1739
+- fix(openapi): keep unrecognized boolean strings instead of sending false by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1738
+- fix(cli): reject `keys create` scope flags the access type would drop by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1737
+- fix(cli): keep `servers add --arg` values from being read as add flags by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1736
+- fix(graphql): add servers.graphql SQL migration and preserve OAuth2 expiresAt on edit by @samanhappy in https://github.com/samanhappy/mcphub/pull/1735
+- fix(activity): reject an invalid daysOld on cleanup instead of deleting 30 days by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1734
+- fix(ui): keep accepted server fields when importing servers from JSON by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1733
+- feat(security): encrypt server env and header values at rest with AES-256-GCM by @samanhappy in https://github.com/samanhappy/mcphub/pull/1732
+- feat(smart-routing): add tag and server filtering for $smart search by @wuning159 in https://github.com/samanhappy/mcphub/pull/1720
+- fix(validator): deduplicate and bound compiled AJV outputSchema validators by @FFXFF1 in https://github.com/samanhappy/mcphub/pull/1717
+- fix(config): reject an invalid routing.jsonBodyLimit instead of locking every JSON route by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1711
+- fix(groups): reject empty or non-string group names on create and update by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1707
+- fix(cli): print command help for `<command> --help` instead of running it by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1705
+- fix(keys): validate name and enabled types when updating a bearer key by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1704
+- fix(mcpb): only remove this server's extract directory on reinstall, not every name sharing its prefix by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1703
+- fix(cli): keep unsafe integers and overflowing numbers as strings in call arguments by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1697
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.3.10...v1.3.11
+
+---
+
 ### 1.3.10 (2026-12-09)
 
 #### Summary
