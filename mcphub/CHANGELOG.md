@@ -1,3 +1,104 @@
+### 1.3.13 (2026-12-13)
+
+#### Summary
+
+MCP Events now stream group events and bridge push subscriptions to webhooks, and the market catalog gains the Taskade MCP server. Tool-result compression can be excluded per server and never truncates encoded binary payloads. Security and reliability improve across the board: the settings API no longer exposes password hashes or OAuth secrets, idle Streamable HTTP sessions expire, shared OAuth links survive the callback, and a series of fixes keep parameters, embeddings and truncated text intact. The README is now also available in Russian.
+
+#### Features
+
+- Stream group events and bridge push subscriptions to webhooks. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1783
+- Exclude specific servers from tool-result compression; encoded binary payloads are never truncated. by @jnbp in https://github.com/samanhappy/mcphub/pull/1630
+- Add the Taskade MCP server to the market catalog. by @johnxie in https://github.com/samanhappy/mcphub/pull/1780
+- Read the README in Russian. by @jpcshka in https://github.com/samanhappy/mcphub/pull/1786
+- Learn about MCPHub Enterprise and its roadmap from all five READMEs. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1793
+- Find a Simafri self-hosting guide next to the deploy buttons. by @simon-vasconcelos-lee in https://github.com/samanhappy/mcphub/pull/1796
+
+#### Fixes
+
+- Stop returning password hashes, OAuth secrets and user configs from the settings API. by @ege-arhan in https://github.com/samanhappy/mcphub/pull/1785
+- Expire idle stateful Streamable HTTP sessions. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1781
+- Release upstream HTTP abort listeners after responses complete. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1784
+- Reuse compiled JSON schemas across JavaScript realms. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1782
+- Hand out shared OAuth links that the callback still accepts. by @raman325 in https://github.com/samanhappy/mcphub/pull/1714
+- Update existing skills in place while preserving their publication. by @bimboooo55 in https://github.com/samanhappy/mcphub/pull/1750
+- Keep numeric strings that a double would change when passing parameters. by @pacocartones in https://github.com/samanhappy/mcphub/pull/1795
+- Read the Better Auth pool's database timeouts like the main pool. by @pacocartones in https://github.com/samanhappy/mcphub/pull/1800
+- Leave room for bge-m3's special tokens when truncating embeddings input. by @pacocartones in https://github.com/samanhappy/mcphub/pull/1798
+- Don't split a surrogate pair when truncating embedding text. by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1792
+- Don't split a surrogate pair when compressing tool results. by @pacocartones in https://github.com/samanhappy/mcphub/pull/1797
+- Don't fire timeouts immediately for NaN or very long durations. by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1794
+- Skip the tool cache update when a failed call finds the same tools. by @pacocartones in https://github.com/samanhappy/mcphub/pull/1791
+- Answer 400 for repeated query parameters on cloud and registry routes. by @pacocartones in https://github.com/samanhappy/mcphub/pull/1790
+- Reject empty --params-json before calling a tool from the CLI. by @remote-controlled-man in https://github.com/samanhappy/mcphub/pull/1789
+- Align the pnpm version across README translations. by @jpcshka in https://github.com/samanhappy/mcphub/pull/1788
+
+#### 摘要
+
+MCP 事件现在支持分组事件流，并可将推送订阅桥接到 Webhook；市场目录新增 Taskade MCP 服务器。工具结果压缩支持按服务器排除，且不再截断编码后的二进制负载。安全性与稳定性全面提升：设置 API 不再返回密码哈希和 OAuth 密钥，空闲的 Streamable HTTP 会话会自动过期，共享 OAuth 链接在回调时仍然有效，另有一系列修复确保参数、嵌入文本和截断内容不被破坏。README 新增俄语版本。
+
+#### 功能
+
+- 支持分组事件流，并可将推送订阅桥接到 Webhook。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1783
+- 工具结果压缩支持按服务器排除，且不再截断编码后的二进制负载。 by @jnbp in https://github.com/samanhappy/mcphub/pull/1630
+- 市场目录新增 Taskade MCP 服务器。 by @johnxie in https://github.com/samanhappy/mcphub/pull/1780
+- README 新增俄语版本。 by @jpcshka in https://github.com/samanhappy/mcphub/pull/1786
+- 五个语言的 README 均介绍 MCPHub Enterprise 并链接其路线图。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1793
+- 部署按钮旁新增 Simafri 自托管指南链接。 by @simon-vasconcelos-lee in https://github.com/samanhappy/mcphub/pull/1796
+
+#### 修复
+
+- 设置 API 不再返回密码哈希、OAuth 密钥和用户配置。 by @ege-arhan in https://github.com/samanhappy/mcphub/pull/1785
+- 空闲的有状态 Streamable HTTP 会话会自动过期。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1781
+- 上游 HTTP 响应完成后释放 abort 监听器，避免泄漏。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1784
+- 跨 JavaScript realm 复用已编译的 JSON Schema。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1782
+- 共享 OAuth 链接在回调校验时仍然有效。 by @raman325 in https://github.com/samanhappy/mcphub/pull/1714
+- 支持原地更新已有技能，并保留其发布状态。 by @bimboooo55 in https://github.com/samanhappy/mcphub/pull/1750
+- 传参时保留 double 表示会改变的数字字符串。 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1795
+- Better Auth 连接池与主连接池读取相同的数据库超时配置。 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1800
+- 截断嵌入输入时为 bge-m3 的特殊 token 预留空间。 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1798
+- 截断嵌入文本时不再拆开代理对。 by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1792
+- 压缩工具结果时不再拆开代理对。 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1797
+- NaN 或超长超时时长不再导致超时立即触发。 by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1794
+- 调用失败但工具列表未变化时跳过工具缓存更新。 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1791
+- cloud 与 registry 路由对重复查询参数返回 400。 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1790
+- CLI 在调用工具前拒绝空的 --params-json。 by @remote-controlled-man in https://github.com/samanhappy/mcphub/pull/1789
+- 各语言 README 的 pnpm 版本保持一致。 by @jpcshka in https://github.com/samanhappy/mcphub/pull/1788
+
+#### New Contributors
+
+- @jnbp made their first contribution in #1630
+- @ege-arhan made their first contribution in #1785
+- @johnxie made their first contribution in #1780
+- @simon-vasconcelos-lee made their first contribution in #1796
+
+#### References
+
+- fix(auth): read the Better Auth pool's DB timeouts like the main pool by @pacocartones in https://github.com/samanhappy/mcphub/pull/1800
+- fix(embeddings): leave room for bge-m3's special tokens when truncating by @pacocartones in https://github.com/samanhappy/mcphub/pull/1798
+- fix(compression): don't split a surrogate pair when cutting tool results by @pacocartones in https://github.com/samanhappy/mcphub/pull/1797
+- docs: link a Simafri self-hosting guide next to the deploy buttons by @simon-vasconcelos-lee in https://github.com/samanhappy/mcphub/pull/1796
+- fix(params): keep numeric strings a double would change by @pacocartones in https://github.com/samanhappy/mcphub/pull/1795
+- fix(withTimeout): don't fire at once for NaN or very long timeouts by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1794
+- docs: introduce MCPHub Enterprise and link its roadmap across all five READMEs by @samanhappy in https://github.com/samanhappy/mcphub/pull/1793
+- fix(embeddings): don't split a surrogate pair when truncating text by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1792
+- fix(mcp): skip the tool cache update when a failed call finds the same tools by @pacocartones in https://github.com/samanhappy/mcphub/pull/1791
+- fix(cloud,registry): answer 400 for repeated query parameters by @pacocartones in https://github.com/samanhappy/mcphub/pull/1790
+- fix(cli): reject empty --params-json before calling a tool by @remote-controlled-man in https://github.com/samanhappy/mcphub/pull/1789
+- docs(readme): align pnpm version across translations by @jpcshka in https://github.com/samanhappy/mcphub/pull/1788
+- docs(readme): add Russian translation by @jpcshka in https://github.com/samanhappy/mcphub/pull/1786
+- fix(settings): stop returning password hashes, OAuth secrets and user configs by @ege-arhan in https://github.com/samanhappy/mcphub/pull/1785
+- fix(mcp): release upstream HTTP abort listeners after response completion by @samanhappy in https://github.com/samanhappy/mcphub/pull/1784
+- feat(events): stream group events and bridge push subscriptions to webhooks by @samanhappy in https://github.com/samanhappy/mcphub/pull/1783
+- fix(validator): reuse compiled JSON schemas across JavaScript realms by @samanhappy in https://github.com/samanhappy/mcphub/pull/1782
+- fix(mcp): expire idle stateful Streamable HTTP sessions by @samanhappy in https://github.com/samanhappy/mcphub/pull/1781
+- feat: add Taskade MCP server to the market catalog by @johnxie in https://github.com/samanhappy/mcphub/pull/1780
+- fix(skills): allow updating existing skills in place while preserving publication by @bimboooo55 in https://github.com/samanhappy/mcphub/pull/1750
+- fix(oauth): hand out a shared OAuth link the callback will still accept by @raman325 in https://github.com/samanhappy/mcphub/pull/1714
+- fix(compression): never truncate encoded binary payloads; add per-server exclusion by @jnbp in https://github.com/samanhappy/mcphub/pull/1630
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.3.12...v1.3.13
+
+---
+
 ### 1.3.12 (2026-12-13)
 
 #### Summary
