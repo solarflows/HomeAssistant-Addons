@@ -1,3 +1,56 @@
+### 8.1.24 (2026-12-13)
+
+#### Changelog
+
+- fix(meta): preserve successful usage after websocket closure (b1230f96e)
+- fix(codex): omit audio input modality from embedded gpt-5.5 baseline catalog entry (762ad7c36)
+- fix(translator): reject unsupported video_url parts in chat to codex requests (19e651fa5)
+- fix(codex): normalize inline input_audio to audio_url for ChatGPT Codex backend (3401d71e7)
+- fix(antigravity): update Hub fallback and changelist map to 2.40.0 (78cea79d3)
+- fix(antigravity): honor request-scoped continue rules on 403 validation required (7936d66dc)
+- test(store): disable git auto-maintenance on bare test remote repositories (51c650abd)
+- fix(codex): skip automatic image_generation injection for muse models (8c4728797)
+- fix(claude): use inline tool_addition for mid-conversation tools (4f105a70e)
+- refactor(config): share credential groups and execution options (599adaa53)
+- refactor(auth): share scheduler, retry and session binding rules (5fb04c4c1)
+- refactor(auth): share credential lookup and model alias resolution (2c267f3e0)
+- refactor(auth): share failure classification and cooldown decisions (c3c60b9d6)
+- fix(home): forward credential outcomes without duplicating usage (d48653e10)
+- fix(auth): preserve quota resets when merging credential feedback (a3055755c)
+- fix(auth): reconcile restored cooldowns with published model routes (283de4e64)
+- refactor(auth): share refresh scheduling and failure handling (bfb0697f7)
+- fix(codex): acknowledge refreshes after the authoritative save (38397e40c)
+- refactor(codex): share outer and SIWC grant rotation (51ed56021)
+- refactor(auth): share Antigravity and Google Ultra token exchanges (6544ed867)
+- feat(auth): expose built-in provider refresh through the SDK (5446ef0d5)
+- refactor(auth): reuse provider login completion across hosts (4fe407069)
+- refactor(auth): share OAuth file metadata and routing defaults (e9a10936b)
+- feat(codex): control client catalog input_modalities from models.json (4c9f73cde)
+- Merge pull request #9050 from router-for-me/feat/shared-credential-rules (6460c126a)
+- fix(auth): validate credential model aliases strictly (677f175aa)
+- Merge pull request #9052 from router-for-me/auth (07e4a28a9)
+- refactor(codex): share HTTP request cleanup and prompt cache resolution (9a737bfa4)
+- feat(codex): support opt-in HTTP-to-WebSocket transport conversion (39c5cfcec)
+- test(codex): cover HTTP-to-WebSocket conversion and credential routing (9316c9a2f)
+- fix(codex): honor WebSocket cancellation and propagate session context (ad0d73a23)
+- Merge pull request #9049 from sususu98/feat/codex-http-to-websockets (0fd262fb1)
+- feat(auth): share credential validation, routing and OAuth flows through the SDK (0b7bcbd21)
+- chore(docker): set default timezone to Asia/Shanghai (2966ab11c)
+- fix(auth): preserve nested prefixes on single plugin credentials during PATCH (cc6a59b37)
+- fix(auth): honor the caller's HTTP client for xAI browser token exchange (f01bcc8f7)
+- fix(management): route SIWC callbacks to v8 endpoint in Codex port 1455 forwarder (b3849b339)
+- feat(devin): add GPT-6.3 Astra, Ergo 1.0, and SWE-2.1 Priority models (22b2f790b)
+- Merge pull request #9064 from router-for-me/feat/credential-sdk-parity (e465cf4fd)
+
+
+#### What's Changed
+* refactor(auth): share credential rules between standalone and Home by @hkfires in https://github.com/router-for-me/CLIProxyAPI/pull/9050
+* fix(auth): validate credential model aliases strictly by @hkfires in https://github.com/router-for-me/CLIProxyAPI/pull/9052
+* feat(codex): support opt-in HTTP-to-WebSocket transport conversion by @sususu98 in https://github.com/router-for-me/CLIProxyAPI/pull/9049
+* feat(auth): share credential validation, routing and OAuth via SDK by @hkfires in https://github.com/router-for-me/CLIProxyAPI/pull/9064
+
+---
+
 ### 8.1.23 (2026-12-13)
 
 #### Changelog
