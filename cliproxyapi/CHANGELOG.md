@@ -1,3 +1,18 @@
+### 8.1.23 (2026-12-13)
+
+#### Changelog
+
+- feat(vertex): support per-model context length overrides (4cadbf1e4)
+- feat(codex): add persistent and ultra mode support (d059100f2)
+- Merge pull request #9023 from router-for-me/codex-persistent (84bb67335)
+- feat(vertex): stream function call arguments for responses and native gemini (60c4f9a73)
+
+
+#### What's Changed
+* feat(codex): add persistent and ultra mode support by @hkfires in https://github.com/router-for-me/CLIProxyAPI/pull/9023
+
+---
+
 ### 8.1.22 (2026-12-12)
 
 #### Changelog
