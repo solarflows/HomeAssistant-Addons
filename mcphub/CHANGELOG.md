@@ -1,3 +1,84 @@
+### 1.3.12 (2026-12-13)
+
+#### Summary
+
+Administrators can now manage user groups in the dashboard and automate administrative tasks through MCP. This release also adds enterprise-managed authorization, trusted webhook delivery for MCP Events, and dashboard support for Russian and Brazilian Portuguese.
+
+#### Features
+
+- Manage user groups and their members in the dashboard. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1777
+- Use the new admin MCP endpoint for administrative tasks. by @albertorizzi in https://github.com/samanhappy/mcphub/pull/1758
+- Deliver MCP Events to trusted webhooks. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1751
+- Use the JWT bearer grant for enterprise-managed authorization (ID-JAG). by @frd1201 in https://github.com/samanhappy/mcphub/pull/1773
+- Plug custom OIDC sign-in reconciliation logic into Better Auth callbacks. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1778
+- Set an optional prefix for credential values in HTTP headers. by @ThomasB-1984 in https://github.com/samanhappy/mcphub/pull/1767
+- Use the dashboard in Russian. by @jpcshka in https://github.com/samanhappy/mcphub/pull/1768
+- The dashboard now discovers available locales automatically and supports Brazilian Portuguese. by @bsmoreno2910 in https://github.com/samanhappy/mcphub/pull/1624
+
+#### Fixes
+
+- Refresh the dashboard when an OAuth callback completes. by @raman325 in https://github.com/samanhappy/mcphub/pull/1755
+- Parse JSON array strings passed to array parameters. by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1775
+- Keep `*` working as a wildcard even when the name contains a literal asterisk. by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1774
+- Ignore case and default ports when comparing the Host header for CORS checks. by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1771
+- Ignore repeated query parameters on legacy OpenAPI specification routes. by @pacocartones in https://github.com/samanhappy/mcphub/pull/1770
+- Restore missing Russian labels for credential prefixes. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1776
+- Exclude self-contained frontend extensions from the Russian locale test scan. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1779
+
+#### 摘要
+
+管理员现在可以在控制台管理用户组，也可以通过 MCP 自动执行管理任务。本次更新还支持企业托管授权和通过受信任的 Webhook 投递 MCP 事件，并为控制台新增俄语和巴西葡萄牙语支持。
+
+#### 功能
+
+- 在控制台管理用户组及其成员。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1777
+- 通过新增的管理端 MCP 端点执行管理操作。 by @albertorizzi in https://github.com/samanhappy/mcphub/pull/1758
+- 将 MCP 事件投递到受信任的 Webhook。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1751
+- 支持通过 JWT Bearer 授权方式实现企业托管授权（ID-JAG）。 by @frd1201 in https://github.com/samanhappy/mcphub/pull/1773
+- 支持在 Better Auth 回调中接入自定义 OIDC 登录同步逻辑。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1778
+- 可为 HTTP 请求头中的凭据值设置前缀。 by @ThomasB-1984 in https://github.com/samanhappy/mcphub/pull/1767
+- 控制台新增俄语支持。 by @jpcshka in https://github.com/samanhappy/mcphub/pull/1768
+- 控制台自动发现可用语言，并新增巴西葡萄牙语支持。 by @bsmoreno2910 in https://github.com/samanhappy/mcphub/pull/1624
+
+#### 修复
+
+- OAuth 回调完成后自动刷新控制台。 by @raman325 in https://github.com/samanhappy/mcphub/pull/1755
+- 正确解析以 JSON 字符串形式传入的数组参数。 by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1775
+- 即使名称本身含有星号，匹配模式中的 `*` 仍按通配符处理。 by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1774
+- CORS 检查比对 Host 请求头时忽略大小写和默认端口。 by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1771
+- 旧版 OpenAPI 规范路由会忽略重复的查询参数。 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1770
+- 补齐凭据前缀相关的俄语翻译。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1776
+- 俄语翻译测试跳过独立的前端扩展模块。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1779
+
+#### New Contributors
+
+- @jpcshka made their first contribution in #1768
+- @sarankumar1325 made their first contribution in #1774
+- @ThomasB-1984 made their first contribution in #1767
+- @bsmoreno2910 made their first contribution in #1624
+- @frd1201 made their first contribution in #1773
+
+#### References
+
+- fix(test): skip self-contained frontend extension modules in russianLocale scan by @samanhappy in https://github.com/samanhappy/mcphub/pull/1779
+- feat(auth): add generic OIDC sign-in reconciler SPI for Better Auth callbacks by @samanhappy in https://github.com/samanhappy/mcphub/pull/1778
+- feat(users): add first-class flat user groups and management UI by @samanhappy in https://github.com/samanhappy/mcphub/pull/1777
+- fix(i18n): add missing Russian credential prefix translations by @samanhappy in https://github.com/samanhappy/mcphub/pull/1776
+- fix(params): parse JSON array strings for array parameters by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1775
+- fix(name-pattern): treat a pattern * as a wildcard even when the name has a literal * by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1774
+- feat(oauth): JWT bearer grant for enterprise-managed authorization (ID-JAG) by @frd1201 in https://github.com/samanhappy/mcphub/pull/1773
+- fix(cors): compare the Host header case-insensitively and without the default port by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1771
+- fix(openapi): ignore repeated query parameters on the legacy spec routes by @pacocartones in https://github.com/samanhappy/mcphub/pull/1770
+- feat(i18n): add Russian localization by @jpcshka in https://github.com/samanhappy/mcphub/pull/1768
+- feat(credentials): add an optional value prefix to header credential slots by @ThomasB-1984 in https://github.com/samanhappy/mcphub/pull/1767
+- feat: add the admin MCP endpoint (ADR 0007) by @albertorizzi in https://github.com/samanhappy/mcphub/pull/1758
+- fix(oauth): refresh the dashboard when an OAuth callback finishes by @raman325 in https://github.com/samanhappy/mcphub/pull/1755
+- feat: support trusted MCP Events webhook delivery by @samanhappy in https://github.com/samanhappy/mcphub/pull/1751
+- feat(i18n): discover dashboard locales and add Brazilian Portuguese by @bsmoreno2910 in https://github.com/samanhappy/mcphub/pull/1624
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.3.11...v1.3.12
+
+---
+
 ### 1.3.11 (2026-12-12)
 
 #### Summary
