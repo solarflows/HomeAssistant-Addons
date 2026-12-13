@@ -1,3 +1,44 @@
+### 2.6.0 (2026-12-13)
+
+#### v2.6.0 升级说明
+
+**升级前请导出全量备份，保留旧版程序，并确认账号目录和整个用量目录已持久化。** 请停止共用数据目录的其他写入进程，为转换预留磁盘空间。
+
+- 新安装默认使用 SQLite 主账本，账号和系统配置仍使用 JSON。未选择存储方式的旧实例登录后可选择转换，已启用 SQLite 索引的实例启动时自动转换。旧版备份导入时可选择同时转换。
+- 全量备份 v2 包含 SQLite 在线快照。回退旧程序需恢复升级前备份，转换后的新增记录不会回写旧备份。请妥善保管包含敏感数据的原文件和备份。
+- 用量页复用小时和每日汇总，切换范围优先展示近期结果。首次升级或恢复后会在后台建立汇总。修复「所有出口」下积分换算失败。
+- 新增实时 RPM、TPM 和聊天并发，支持快捷搜索、自定义账号列、请求详情和手机简洁视图。
+- Docker 固定版本镜像为 `ghcr.io/niyouqianma/workbuddy2api-hub:v2.6.0`，发布后由 Actions 构建。
+
+[完整更新记录](https://github.com/niyouqianma/workbuddy2api-hub/blob/v2.6.0/docs/CHANGELOG.md)
+
+#### Upgrade notes
+
+Export a full backup before upgrading. Persist both the accounts and usage directories. New installations use SQLite by default. Existing indexed installations migrate at startup. Other legacy installations can opt in from the dashboard or during restore. Older versions require a pre-upgrade backup and cannot read v2 snapshots. This release also improves analytics, fixes credit conversion across all regions, and adds live gateway metrics and dashboard controls.
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `workbuddy2api-hub-v2.6.0.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.6.0-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.6.0-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.5.4 (2026-12-12)
 
 - **修复小浣熊管理接口透传上游 `401` 导致误退出 Web 控制台登录**：
