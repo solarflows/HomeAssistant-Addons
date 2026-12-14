@@ -11,13 +11,13 @@ build:
   strategy: multi-stage
   stages:
     - name: builder
-      from: golang:1.26
+      from: golang:1.27
       purpose: Build Go binary + Vite frontend + copy configs
     - name: runtime
       from: ghcr.io/hassio-addons/debian-base:9.3.0
       purpose: HA addon runtime with mise for Python/Node version management
   version_arg: BAIHU_VERSION
-  builder_image: golang:1.26
+  builder_image: golang:1.27
   apt_build_deps:
     - curl
     - ca-certificates
@@ -110,7 +110,7 @@ config:
   schema: {}
 
 adaptations:
-  - Go 1.26 multi-stage build with CGO_ENABLED=0 for static binary
+  - Go 1.27 multi-stage build with CGO_ENABLED=0 for static binary
   - Frontend (Vite) built in builder stage with Node.js 22
   - Configs and static files copied to dedicated directories in builder
   - Runtime uses mise for Python/Node version management (pre-installed to /opt/mise-base at build time)

@@ -10,7 +10,7 @@ ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.6.0
 # ==============================================================================
 # [Stage 1/2] Build & Dependencies Compilation (构建阶段)
 # ==============================================================================
-FROM --platform=$BUILDPLATFORM golang:1.26 AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27 AS builder
 
 ARG TARGETOS
 ARG TARGETARCH
