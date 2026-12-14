@@ -1,3 +1,13 @@
+### 1.10.8 (2026-12-14)
+
+- #182：思考档位不再「静默」。响应新增 `X-Qoder-Reasoning-Effort`（请求值 / 实际下发 / 目录默认档 / 目录支持档位 / 目录是否标记为思考模型）；用量行新增 `reasoning_effort_default`、`reasoning_effort_supported`、`reasoning_model_is_reasoning`；看板档位列在客户端未请求时显示「未指定 → 上游默认 X」，并对目录 `is_reasoning=false` 的模型追加提示。
+- #182：按官方发行包（`@qodercn-ai/qoderclicn` 1.1.111、`@qoder-ai/qodercli` 1.1.89）静态分析确认——官方客户端对 `is_reasoning=false` 的模型**完全不下发** `reasoning_effort`（连 `none` 也不发）。网关仍按客户端请求转发，并把这一差异写进审计与一次性 WARN，不替上游做决定。
+- #182：新增 `scripts/probe_reasoning_effort.py`，用同一提示词逐档实测 `reasoning_tokens`，用于确认 `none` / `low` 是否真的生效；文档补齐挪档规则与排查步骤。维护者 2026-12-14 复测时上游对所有推理请求返回 10605 排队，未能取得实测数据，文档如实标注。
+- #183：合并 PR #183（感谢 @yeafel666）——MiniMax 系模型走结构化工具历史；补上上游 key `mmodel` 的匹配（PR 只覆盖显示名前缀），并新增白名单回归套件。
+- 升级无需迁移。
+
+---
+
 ### 1.10.7 (2026-12-07)
 
 - #181：排队在**任何内容产出之前**到达时，三个协议一律返回 `503` + `Retry-After`，不再先发 200、再等满预算（实测约 190 秒）后才把原因写进流里。ZCode 这类 AI SDK 客户端不展示流内错误，此前只能看到「模型没有返回内容」。
