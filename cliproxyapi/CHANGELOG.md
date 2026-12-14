@@ -1,3 +1,13 @@
+### 8.1.25 (2026-12-14)
+
+#### Changelog
+
+- docs(readme): announce retirement of v0 management api (176af06af)
+- feat(claude): support opt-in gzip compression for upstream request bodies (57bf18124)
+- fix(auth): preserve explicit auth_kind across file-backed credential loaders (4481f7901)
+
+---
+
 ### 8.1.24 (2026-12-13)
 
 #### Changelog
