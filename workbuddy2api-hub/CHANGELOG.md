@@ -1,3 +1,54 @@
+### 2.7.2 (2026-12-15)
+
+- Go Chat 接口兼容 DSH 所用 pi-ai 1.10.0 发送的 `store: false`。Chat 和 Responses 支持 `prompt_cache_retention` 缓存提示，修复这些参数导致的本地 400（感谢 [#121](https://github.com/niyouqianma/workbuddy2api-hub/pull/121) 的反馈）。
+- 修复 SQLite 同时限制保留天数和条数时可能误删近期明细的问题。清理提交前核对明细条数、请求数、Token 与积分，差异会触发回滚。已在旧版本中丢失的记录需要从备份恢复。
+- Go 的 API Key 准入和预扣、Python 的累计积分统计均计入归档消费。升级后部分 Key 的剩余额度可能降低，请核对用量。
+- 本地额度不足、媒体预算限制不再导致共享上游账号误冷却。区分 Go 请求校验和上游 HTTP 400，修复 Responses 输入消息未应用自定义系统提示词的问题。
+- 修复离线转换成功后仍显示旧升级向导的问题。补齐 OpenWrt 的 python3-logging 依赖，并兼容缺少该模块的旧安装。
+- 升级前请停服备份。如遇客户端兼容问题，可先切换到 Python 内核，详见 [README 回退指南](https://github.com/niyouqianma/workbuddy2api-hub/blob/v2.7.2/README.md#go-内核无法使用时如何回退)。
+
+#### 选择安装包
+
+- **Windows x64 首次安装**，请下载 [整理版](https://github.com/niyouqianma/workbuddy2api-hub/releases/download/v2.7.2/WorkBuddy2API-windows-x64-v2.7.2.zip)，完整解压到新目录。请保留 internal 文件夹。
+- **原版覆盖升级、macOS 或 Linux**，请下载 [标准包](https://github.com/niyouqianma/workbuddy2api-hub/releases/download/v2.7.2/workbuddy2api-hub-v2.7.2.zip)。原有启动脚本继续可用。
+- **Docker**，保留原来的卷、端口和密钥，使用 `ghcr.io/niyouqianma/workbuddy2api-hub:v2.7.2` 或 `:latest`。镜像在发布后构建，请先确认拉取成功。
+
+- 如果 Go 无法使用，优先切回 Python。恢复旧版程序时请使用配套备份，推荐 v2.6.1。v2.4.1 适用于旧 JSONL 数据。
+
+#### 升级向导提示
+
+成功切换后需要重新登录，看到“升级成功”请关闭报告。如果已使用 SQLite，面板首次加载时偶尔会显示“账本检查失败”。请等面板加载完毕后刷新一次，确认检查通过再继续。持续失败时请保留数据和备份，暂停转换并检查日志。不要删除账本或反复发起转换。
+
+#### English
+
+Protect recent records during SQLite pruning, count archived spend toward cumulative key quotas and keep local budget errors from affecting shared accounts. Improve pi-ai request compatibility, Responses prompts, offline migration and OpenWrt packaging. Back up before upgrading. Existing archived spend may reduce remaining balances. Records previously lost require a backup. If SQLite preflight fails on first login, wait for the panel to finish loading and refresh once. Keep your backup and stop if the failure persists.
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `WorkBuddy2API-windows-x64-v2.7.2.zip`
+  - Windows x64 整理版，解压后运行 WorkBuddy2API.exe，自带 Python 运行时。
+
+- `workbuddy2api-hub-v2.7.2.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - Windows x64 自带运行时，macOS / Linux 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.7.2-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.7.2-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.6.1 (2026-12-14)
 
 - **纯 Python 标准库 SOCKS5 代理隧道支持**（[#99](https://github.com/niyouqianma/workbuddy2api-hub/issues/99)）：
