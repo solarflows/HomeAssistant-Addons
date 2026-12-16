@@ -1,3 +1,97 @@
+### 1.3.14 (2026-12-16)
+
+#### Summary
+
+MCPHub v1.3.14 expands internationalization with Arabic and Ukrainian locales, brings tool-level tags and partial re-embedding to Smart Routing, adds combined per-server event delivery settings with wildcard callback origins, proxies upstream Skills by default on direct server routes, and lets deployments relocate data via `MCPHUB_DATA_DIR`. It also adds four new servers to the local Market catalog and improves reliability for always-on stdio servers, on-demand restarts, OAuth reconnects, dashboard logout, and OpenAPI schema export.
+
+#### Features
+
+- Add `MCPHUB_DATA_DIR` to relocate Skills, MCPB uploads and staging defaults by @goul4rt in https://github.com/samanhappy/mcphub/pull/1803
+- Add Arabic (ar) locale with right-to-left layout by @moamen-ui in https://github.com/samanhappy/mcphub/pull/1802
+- Add Ukrainian translations by @vitaliytv in https://github.com/samanhappy/mcphub/pull/1827
+- Allow single-level wildcard callback origins for events by @samanhappy in https://github.com/samanhappy/mcphub/pull/1810
+- Combine and filter per-server event delivery settings by @samanhappy in https://github.com/samanhappy/mcphub/pull/1811
+- Proxy upstream Skills by default on direct server routes by @samanhappy in https://github.com/samanhappy/mcphub/pull/1787
+- Add tool-level tags, API, partial re-embedding, and dashboard UI to Smart Routing by @wuning159 in https://github.com/samanhappy/mcphub/pull/1753
+- Add Revenue Scout to the local Market catalog by @akii-technologies in https://github.com/samanhappy/mcphub/pull/1815
+- Add Eventtia to the local Market catalog by @eventtia-tech in https://github.com/samanhappy/mcphub/pull/1817
+- Add A7s Analytics (A7s.ai) to the local Market catalog by @liuxiaopai-ai in https://github.com/samanhappy/mcphub/pull/1826
+- Add Improvado MCP to the local Market catalog by @kommaks-i in https://github.com/samanhappy/mcphub/pull/1825
+
+#### Fixes
+
+- Add missing app.logoutFailed translation for Ukrainian by @samanhappy in https://github.com/samanhappy/mcphub/pull/1837
+- Confirm dashboard logout on the configured Better Auth path by @samanhappy in https://github.com/samanhappy/mcphub/pull/1822
+- Resolve escaped definition names in exported OpenAPI schemas by @remote-controlled-man in https://github.com/samanhappy/mcphub/pull/1814
+- Start a new on-demand child after the old one exits on its own by @pacocartones in https://github.com/samanhappy/mcphub/pull/1806
+- Recover always-on stdio servers after exit by @yybht155 in https://github.com/samanhappy/mcphub/pull/1764
+- Start shared OAuth authorization when a slow reconnect settles by @11113127 in https://github.com/samanhappy/mcphub/pull/1681
+- Add dashboard texts missing in French, Turkish and Brazilian Portuguese by @pacocartones in https://github.com/samanhappy/mcphub/pull/1805
+
+#### 摘要
+
+MCPHub v1.3.14 新增阿拉伯语和乌克兰语支持，为智能路由带来工具级标签与部分重新嵌入，事件支持按服务器合并筛选投递设置与单级通配符回调来源，直接服务器路由默认代理上游 Skills，并支持通过 `MCPHUB_DATA_DIR` 迁移数据目录。本版本还向本地 Market 目录新增四个服务，并提升了常驻 stdio 服务器恢复、按需重启、OAuth 重连、仪表盘登出和 OpenAPI 模式导出的可靠性。
+
+#### 功能
+
+- 新增 `MCPHUB_DATA_DIR`，用于迁移 Skills、MCPB 上传和暂存目录的默认位置 by @goul4rt in https://github.com/samanhappy/mcphub/pull/1803
+- 新增阿拉伯语（ar）语言包并支持从右到左布局 by @moamen-ui in https://github.com/samanhappy/mcphub/pull/1802
+- 新增乌克兰语翻译 by @vitaliytv in https://github.com/samanhappy/mcphub/pull/1827
+- 事件回调来源支持单级通配符 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1810
+- 支持按服务器合并与筛选事件投递设置 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1811
+- 直接服务器路由默认代理上游 Skills by @samanhappy in https://github.com/samanhappy/mcphub/pull/1787
+- 智能路由新增工具级标签、API、部分重新嵌入及仪表盘界面 by @wuning159 in https://github.com/samanhappy/mcphub/pull/1753
+- 本地 Market 目录新增 Revenue Scout by @akii-technologies in https://github.com/samanhappy/mcphub/pull/1815
+- 本地 Market 目录新增 Eventtia by @eventtia-tech in https://github.com/samanhappy/mcphub/pull/1817
+- 本地 Market 目录新增 A7s Analytics（A7s.ai） by @liuxiaopai-ai in https://github.com/samanhappy/mcphub/pull/1826
+- 本地 Market 目录新增 Improvado MCP by @kommaks-i in https://github.com/samanhappy/mcphub/pull/1825
+
+#### 修复
+
+- 补充乌克兰语中缺失的 app.logoutFailed 翻译 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1837
+- 在配置的 Better Auth 路径上确认仪表盘登出 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1822
+- 修复导出的 OpenAPI 模式中转义定义名解析问题 by @remote-controlled-man in https://github.com/samanhappy/mcphub/pull/1814
+- 按需服务器旧进程自行退出后启动新子进程 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1806
+- 常驻 stdio 服务器退出后自动恢复 by @yybht155 in https://github.com/samanhappy/mcphub/pull/1764
+- 慢速重连完成后启动共享 OAuth 授权 by @11113127 in https://github.com/samanhappy/mcphub/pull/1681
+- 补充法语、土耳其语和巴西葡萄牙语缺失的仪表盘文案 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1805
+
+#### New Contributors
+
+- @akii-technologies made their first contribution in #1815
+- @moamen-ui made their first contribution in #1802
+- @eventtia-tech made their first contribution in #1817
+- @liuxiaopai-ai made their first contribution in #1826
+- @kommaks-i made their first contribution in #1825
+- @yybht155 made their first contribution in #1764
+
+#### References
+
+- fix(i18n): add missing app.logoutFailed translation for Ukrainian by @samanhappy in https://github.com/samanhappy/mcphub/pull/1837
+- docs: highlight MCPHub Enterprise Early Access in README by @samanhappy in https://github.com/samanhappy/mcphub/pull/1830
+- docs: require English and Chinese public docs to stay in sync by @samanhappy in https://github.com/samanhappy/mcphub/pull/1828
+- feat(i18n): add Ukrainian translations by @vitaliytv in https://github.com/samanhappy/mcphub/pull/1827
+- feat: add A7s Analytics (A7s.ai) to the local Market catalog by @liuxiaopai-ai in https://github.com/samanhappy/mcphub/pull/1826
+- feat: add Improvado MCP to the local Market catalog by @kommaks-i in https://github.com/samanhappy/mcphub/pull/1825
+- fix: confirm dashboard logout on the configured Better Auth path by @samanhappy in https://github.com/samanhappy/mcphub/pull/1822
+- feat: Add Eventtia to the local Market catalog by @eventtia-tech in https://github.com/samanhappy/mcphub/pull/1817
+- feat: Add Revenue Scout to the local Market catalog by @akii-technologies in https://github.com/samanhappy/mcphub/pull/1815
+- fix(openapi): resolve escaped definition names in exported schemas by @remote-controlled-man in https://github.com/samanhappy/mcphub/pull/1814
+- feat(events): combine and filter per-server delivery settings by @samanhappy in https://github.com/samanhappy/mcphub/pull/1811
+- feat(events): allow single-level wildcard callback origins by @samanhappy in https://github.com/samanhappy/mcphub/pull/1810
+- fix(on-demand): start a new child after the old one exits on its own by @pacocartones in https://github.com/samanhappy/mcphub/pull/1806
+- fix(i18n): add the dashboard texts missing in French, Turkish and Brazilian Portuguese by @pacocartones in https://github.com/samanhappy/mcphub/pull/1805
+- docs: show the log and health responses the server sends by @pacocartones in https://github.com/samanhappy/mcphub/pull/1804
+- feat: add MCPHUB_DATA_DIR to relocate Skills, MCPB uploads and staging defaults by @goul4rt in https://github.com/samanhappy/mcphub/pull/1803
+- feat(i18n): add Arabic (ar) locale with right-to-left layout by @moamen-ui in https://github.com/samanhappy/mcphub/pull/1802
+- feat(skills): proxy upstream Skills by default on direct server routes by @samanhappy in https://github.com/samanhappy/mcphub/pull/1787
+- fix: recover always-on stdio servers after exit by @yybht155 in https://github.com/samanhappy/mcphub/pull/1764
+- feat(smart-routing): add tool-level tags, API, partial re-embedding, and dashboard UI by @wuning159 in https://github.com/samanhappy/mcphub/pull/1753
+- fix(oauth): start shared authorization when a slow reconnect settles by @11113127 in https://github.com/samanhappy/mcphub/pull/1681
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.3.13...v1.3.14
+
+---
+
 ### 1.3.13 (2026-12-13)
 
 #### Summary
