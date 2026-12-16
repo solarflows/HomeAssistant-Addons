@@ -1,3 +1,69 @@
+### 2.7.4 (2026-12-16)
+
+#### WorkBuddy2API-Hub v2.7.4
+
+本版同步维护 Python 和 Go 两套内核。继续使用本仓库的用户可以保留现有镜像名称和数据挂载。
+
+### 升级前请先备份
+
+- 等待在途请求结束，先停止网关，完整备份账号、配置、用量账本及自定义数据目录。不要让两个实例同时写入同一份数据。
+- 首次出现内核选择框时，按实际运行状态确认。已在 Beta 4 确认过的浏览器可能不会再次提示。检测失败可以重试，当前内核与下次启动选择分开显示。
+- 使用统一启动器且未锁定内核时，Go 切换到 Python 会等待请求结束并重启。切回 Go 需要兼容的 SQLite 账本，保存后请手动重启。环境变量 `WB_GATEWAY_ENGINE` 可锁定内核。
+- 如需回退到原项目 [v2.6.1](https://github.com/niyouqianma/workbuddy2api-hub/releases/tag/v2.6.1)，无需先切换到 Python。请先核对未决账单，并在备份副本上验证。
+
+### 本版更新
+
+- 修复 Go 侧零值覆盖缓存命中数的问题，统一 Chat、Responses 和 Messages 的缓存统计。修复对新请求生效，不回填历史数据，也不改变上游的实际扣费。
+- 临期优先调度综合考虑有效期窗口内多个积分包的余额与到期时间。模型目录支持多出口、双语备注、能力及上下文信息，用量记录补充推理强度。
+- 可选的余额自动刷新默认关闭。设置 `WB_CREDIT_AUTO_SYNC=1` 并重启后生效。CodeArts 和小浣熊请求中带 ≈ 的积分是按余额差值分摊的估算，单独保存，不影响原始账单或配额。
+- 改进 WorkBuddy 上游诊断、CodeArts 与小浣熊错误处理，增加 SQLite 连接阻塞防护，修复 Windows 看板打包遗漏。特定环境下的 SQLite 原生锁等待及网络故障仍需结合现场日志排查。
+- 补齐 Responses 工具命名空间兼容和可选的语音流式输出。详见[完整更新记录](https://github.com/niyouqianma/workbuddy2api-hub/blob/v2.7.4/docs/CHANGELOG.md)。
+
+### Docker · Linux amd64 / arm64
+
+```yaml
+image: ghcr.io/niyouqianma/workbuddy2api-hub:v2.7.4
+```
+
+保留原有端口、密钥与挂载。如果使用 `WB_IMAGE`，请更新该变量。镜像由发布事件触发构建，待[镜像工作流](https://github.com/niyouqianma/workbuddy2api-hub/actions/workflows/docker-publish.yml)完成后执行：
+
+```sh
+docker compose pull wb-proxy
+docker compose up -d --no-build wb-proxy
+```
+
+### English
+
+WorkBuddy2API-Hub v2.7.4 includes live engine detection, cache accounting fixes, multi-package expiry scheduling, model descriptions, provider diagnostics and SQLite stall protection. Optional balance refresh uses `WB_CREDIT_AUTO_SYNC=1`. Values marked ≈ are estimates and do not affect billing. Back up all data before upgrading. Keep existing mounts and never run two writers against the same ledger.
+
+[Source 1abde83](https://github.com/niyouqianma/workbuddy2api-hub/commit/1abde83d6734997d4a1069e894a973d8a3cf8df1) · OpenWrt r4
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `WorkBuddy2API-windows-x64-v2.7.4.zip`
+  - Windows x64 整理版，解压后运行 WorkBuddy2API.exe，自带 Python 运行时。
+
+- `workbuddy2api-hub-v2.7.4.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - Windows x64 自带运行时，macOS / Linux 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.7.4-4_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.7.4-r4.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.7.3 (2026-12-16)
 
 - M21–M30 增加独立网关断流恢复和用量待核对记录。配置读取遇到并发写入时短暂重试，失败时拒绝推理。 - 支持追加提示词、推理档位映射、统一模型、指定账号路径、会话黏性、出口回退及可选的临时错误重试。 - 增加 Completions 文本接口、Messages 本地 Token 估算、Responses 摘要压缩和命名空间工具映射。旧版 Completions 客户端应读取 choices[].text。 - 面板展示策略状态和待核对笔数。带面板启动时 Web 工具复用 Python 服务，仍须 API Key。媒体辅助接口支持目录、任务、余额和本地 PNG 裁切。 - 已知限制包括远程文件、托管工具和音频输入。Token 数为估算值，不能用作账单。  - 合并 #127（#124）在 Go 原生网关补齐 Python 的 11-128 渠道指纹清洗，覆盖 DSH、Claude Code、Codex CLI、TraeCode、OhMyOpenCode 提示词、计费归因头与工具描述，并支持 `WB_PRESERVE_REQUEST_CONTRACT` 与 `WB_SANITIZE_LOOSE_BILLING`（修复 #126）。 - 修复 Go 独立内核国际版默认把免费 `deepseek-v4.1-flash` 强制改写为付费 `deepseek-v4.1-flash-sg` 的计费问题（#125）。 - 兼容 Codex CLI `/v1/responses` 请求体中的 `client_metadata` 与被动 `web_search` / `web_search_preview` 工具声明（#120）。 - 将 Python 与 Go 的小浣熊（Raccoon）默认 `User-Agent` 统一替换为与 `@raccoon/office-desktop` 一致的桌面客户端 UA（支持 `WB_RACCOON_USER_AGENT` 覆盖），解决 `200109` 拦截（#122、#111）。 - 在 SQLite 主账本、`POST /settings/gateway/clear-unresolved` 及网关内核面板新增「核销未决账单并解锁」操作，用于核对后解除 `hybrid_unresolved` 引发的 503 锁定（#119）。 - 修复经 HTTPS 反向代理访问面板时，升级向导与内核接口把 `https://` 同源请求误判为跨站 403 并触发前端退登录死循环的问题（#132）。 - 补齐 Go 网关 `hy4std`、`hy4flash`、`hy4flash-free`、`minimax-m4`、`glm-5.4` 等近期模型，并支持读取 `catalog/product-config-{cn,intl}.json` 动态合并新增对话模型（#130）。 - 用量面板「撞线样本」默认折叠为按 `(出口, 模型)` 聚合的摘要行（显示组数/条数与范围），点击可展开逐条样本，「复制为征集格式」保持原样（#131）。 - 合并 #128、#118 的异常结束与超时处理。读取上游超时设置，区分首部超时和响应中途断流。异常结束时尝试保留尾部用量。 - 合并 #112 的旧账本兼容。清除行首空字节，跳过已换行的损坏记录并保存跳过数量。若末行残缺未写完，或一个来源只有损坏记录，则中止转换。转换前请备份原始数据。 - 合并 #121、#123 的客户端参数兼容。Chat 接受布尔型 store 提示，不提供云端持久化。Responses 仍执行本地历史策略。 - 合并 #113–#116 的请求大小、可选裁剪、CodeArts 上下文保护、自动出口与本机面板免密。新开关默认关闭，详见 README。  ### English Highlights
