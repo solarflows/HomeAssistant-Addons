@@ -2,12 +2,12 @@
 # 主版本跟踪: router-for-me/CLIProxyAPI releases (tag_prefix "v")
 # version_suffix: HA 版本号 = <上游版本>-<PANEL_VERSION>（混合两上游版本，如 8.0.23-1.14.5）
 # dependencies: 支持监控任意 N 个副仓库组件，自动更新 build_args
-version: "8.1.27"
+version: "8.1.28"
 source: github
 repo: router-for-me/CLIProxyAPI
 build_args:
   CPA_VERSION: "${version}"
-  PANEL_VERSION: "1.14.13"
+  PANEL_VERSION: "1.14.14"
 version_suffix: "${PANEL_VERSION}"
 dependencies:
   PANEL_VERSION:
@@ -18,5 +18,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: ""
-  file_sha: "de1d8bb9f48f32e47f7a42976e5ed2b61adb4a4a"
+  file_sha: "73b41e4f5a22f94bc9bb837e58547683d31ef51c"
   build_num: 0
