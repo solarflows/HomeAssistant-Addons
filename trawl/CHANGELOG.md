@@ -1,3 +1,29 @@
+### 2.0.1 (2026-12-16)
+
+#### Highlights
+
+TRAWL v2.0.1 improves browser startup error handling and fixes proxy URL and response encoding compatibility.
+
+- Give bundled browser cache preparation its own bounded wait before starting the browser launch timer.
+- Accept `socks5h://` proxy URLs for configured pools, per-request overrides and browser sessions while keeping DNS resolution at the proxy.
+- Add opt-in `MITM_PRESERVE_CHARSET` for clients that require legacy HTML encodings. Preserve the declared single-byte charset only when conversion is lossless; otherwise return UTF-8.
+
+- Include upstream JSON parsing security fixes in the native application and mobile runtime.
+
+#### Major changes
+
+- f9ee57f: apply content-process limits to the temporary GPU probe, retry an initial browser launch once after confirmed cleanup, and include CPU and memory limits in timeout errors (#344).
+- 16d61dc: normalize SOCKS5 hostname proxy URLs across entry points (#345).
+- e10593b: preserve legacy response charsets only when the rendered HTML can be encoded without loss (#346).
+- 2fe3567: separate cache preparation from the launch deadline, report preparation failures separately and prevent late launches after a timeout or shutdown (#348).
+- b5fcce2: require `serde_json` 1.0.157 or newer for the native application and mobile runtime, including RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659 (#352).
+
+The slow-start report on Intel Celeron N4020 (#339) remains open. These startup fixes have not been verified on that hardware.
+
+**Full changelog:** https://github.com/germondai/trawl/compare/v2.0.0...v2.0.1
+
+---
+
 ### 2.0.0 (2026-12-08)
 
 #### Highlights
