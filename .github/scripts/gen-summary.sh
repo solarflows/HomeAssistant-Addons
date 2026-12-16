@@ -69,9 +69,16 @@ md_escape() {
 
 render_plan() {
     local event_name="${EVENT_NAME:-unknown}"
-    local base_tag="${REMOTE_BASE_TAG:-unknown}"
+    local debian_base_tag="${REMOTE_DEBIAN_BASE_TAG:-${REMOTE_BASE_TAG:-unknown}}"
+    local alpine_base_tag="${REMOTE_ALPINE_BASE_TAG:-}"
+    local python_base_tag="${REMOTE_PYTHON_BASE_TAG:-}"
+    local base_summary="debian-base:${debian_base_tag}"
+    if [ -n "${alpine_base_tag}" ] || [ -n "${python_base_tag}" ]; then
+        base_summary="debian-base:${debian_base_tag} / base:${alpine_base_tag:-unknown} / base-python:${python_base_tag:-unknown}"
+    fi
     local total_addons="${TOTAL_ADDONS:-0}"
-    local matrix_json="${MATRIX_JSON:-{\"include\":[]}}"
+    local default_matrix='{"include":[]}'
+    local matrix_json="${MATRIX_JSON:-$default_matrix}"
     local skipped_file="${SKIPPED_ERRORS_FILE:-}"
     local build_count
     build_count=$(printf '%s' "${matrix_json}" | jq -r '.include | length' 2>/dev/null | tr -d '\r\n' || true)
@@ -80,7 +87,7 @@ render_plan() {
     {
         echo "## 🔍 版本检查与构建清单"
         echo ""
-        echo "> **触发方式**：\`${event_name}\` · **检查总数**：\`${total_addons}\` · **需构建**：\`${build_count}\` · **底包版本**：\`debian-base:${base_tag}\`"
+        echo "> **触发方式**：\`${event_name}\` · **检查总数**：\`${total_addons}\` · **需构建**：\`${build_count}\` · **底包版本**：\`${base_summary}\`"
         echo ""
 
         if [ "${build_count}" -gt 0 ]; then
