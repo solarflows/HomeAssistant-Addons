@@ -1,3 +1,33 @@
+### 2.7.7 (2026-12-16)
+
+- 优化升级向导与「设置 → 网关内核」文案：移除引导迁移至独立 Go 仓库的外链，清晰标注 Python 经典内核（稳定 · 推荐）与 Go 原生内核（性能好，仍可能存在少量 Bug、稳定性不如 Python）的定位差异，两者共用账号、配置与 SQLite 账本并支持随时切换。
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `WorkBuddy2API-windows-x64-v2.7.7.zip`
+  - Windows x64 整理版，解压后运行 WorkBuddy2API.exe，自带 Python 运行时。
+
+- `workbuddy2api-hub-v2.7.7.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - Windows x64 自带运行时，macOS / Linux 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.7.7-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.7.7-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.7.4 (2026-12-16)
 
 #### WorkBuddy2API-Hub v2.7.4
