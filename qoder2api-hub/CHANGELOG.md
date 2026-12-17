@@ -1,3 +1,10 @@
+### 1.10.8-build.1 (2026-12-17)
+
+rootfs 维护
+- fix(workbuddy2api-hub,s6): adapt v2.7.7 layout/gateway and halt container on S6 permanent failure
+
+---
+
 ### 1.10.8 (2026-12-14)
 
 - #182：思考档位不再「静默」。响应新增 `X-Qoder-Reasoning-Effort`（请求值 / 实际下发 / 目录默认档 / 目录支持档位 / 目录是否标记为思考模型）；用量行新增 `reasoning_effort_default`、`reasoning_effort_supported`、`reasoning_model_is_reasoning`；看板档位列在客户端未请求时显示「未指定 → 上游默认 X」，并对目录 `is_reasoning=false` 的模型追加提示。
