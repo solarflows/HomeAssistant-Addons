@@ -42,6 +42,7 @@ RUN --mount=type=bind,from=wh-onnx,source=/wheels,target=/w1 \
     --mount=type=bind,from=wh-pycurl,source=/wheels,target=/w3 \
     cat /w1/system-packages.txt /w2/system-packages.txt /w3/system-packages.txt | sort -u > /tmp/sys_pkgs.txt \
     && uv export --frozen --no-hashes --no-emit-project --extra ocr -o /tmp/requirements.txt \
+    && python3 -c 'import glob, os, re, pathlib; wh = sorted(glob.glob("/w2/**/opencv_python_headless-*.whl", recursive=True)); p = pathlib.Path("/tmp/requirements.txt"); ver = os.path.basename(wh[0]).split("-")[1] if wh else ""; p.write_text(re.sub(r"^opencv-python-headless==[^ ;]+", f"opencv-python-headless=={ver}", p.read_text(), flags=re.M)) if ver else None' \
     && pip install --no-cache-dir --break-system-packages --target /opt/qd-deps \
         --extra-index-url file:///w1/simple \
         --extra-index-url file:///w2/simple \
