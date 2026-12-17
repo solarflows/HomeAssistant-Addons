@@ -1,3 +1,10 @@
+### 0.2.0-build.1 (2026-12-17)
+
+rootfs 维护
+- fix(workbuddy2api-hub,s6): adapt v2.7.7 layout/gateway and halt container on S6 permanent failure
+
+---
+
 ### 0.2.0 (2026-12-14)
 
 #### 下载
