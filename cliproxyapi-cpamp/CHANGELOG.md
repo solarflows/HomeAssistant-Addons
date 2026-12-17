@@ -1,3 +1,11 @@
+### 8.1.31-1.14.14 (2026-12-17)
+
+#### Changelog
+
+- fix(plugins): stabilize Windows native ABI v2 bridge (4bcc50d0f)
+
+---
+
 ### 8.1.29-1.14.14-build.1 (2026-12-17)
 
 rootfs 维护
