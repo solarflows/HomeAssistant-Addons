@@ -1,3 +1,10 @@
+### 3.5.0-build.16 (2026-12-17)
+
+rootfs 维护
+- fix(workbuddy2api-hub,s6): adapt v2.7.7 layout/gateway and halt container on S6 permanent failure
+
+---
+
 ### 3.5.0-build.15 (2026-12-07)
 
 Dockerfile 维护
