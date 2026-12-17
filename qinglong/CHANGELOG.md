@@ -1,2 +1,2 @@
-CI 工作流维护
-- 自动化构建流水线与容器发布底座例行维护
+rootfs 维护
+- fix(workbuddy2api-hub,s6): adapt v2.7.7 layout/gateway and halt container on S6 permanent failure
