@@ -1,3 +1,81 @@
+### 1.3.15 (2026-12-17)
+
+#### Summary
+
+MCPHub v1.3.15 introduces Skill revision history with change auditing and a dashboard history view, supports custom logo and favicon branding, and reconciles `systemConfig.toolPolicies` during settings sync. It adds Vietnamese documentation and README, welcomes TestMu Embody to the local Market catalog, and streamlines the dashboard by moving server file staging into Edit Server with compact tool tags. Reliability and security improve with log SSE streams closing on privilege or session revocation, preserved HTTP installation settings in Market, intact OAuth redirect URI query values, disambiguated multi-server group events, and completed Arabic and Ukrainian tool tag translations.
+
+#### Features
+
+- Keep revision history and audit Skill changes by @rexding97 in https://github.com/samanhappy/mcphub/pull/1832
+- Add revision history to the Skill dashboard by @rexding97 in https://github.com/samanhappy/mcphub/pull/1833
+- Support custom logo and favicon by @samanhappy in https://github.com/samanhappy/mcphub/pull/1840
+- Reconcile systemConfig.toolPolicies in settings sync by @ThomasB-1984 in https://github.com/samanhappy/mcphub/pull/1839
+- Add Vietnamese documentation by @thangnm93 in https://github.com/samanhappy/mcphub/pull/1849
+- Add Vietnamese README by @thangnm93 in https://github.com/samanhappy/mcphub/pull/1846
+- Add TestMu Embody to the local Market catalog by @SparshKesari in https://github.com/samanhappy/mcphub/pull/1843
+- Move server file staging to Edit Server and compact tool tags by @samanhappy in https://github.com/samanhappy/mcphub/pull/1856
+
+#### Fixes
+
+- Close active log SSE streams on privilege or session revocation by @samanhappy in https://github.com/samanhappy/mcphub/pull/1855
+- Preserve HTTP installation settings and validate catalog defaults in Market by @samanhappy in https://github.com/samanhappy/mcphub/pull/1847
+- Keep redirect URI query values as written when dropping server in OAuth by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1772
+- Disambiguate multi-server group events by server name or alias by @samanhappy in https://github.com/samanhappy/mcphub/pull/1836
+- Add missing tool tag translations to ar and uk locales by @samanhappy in https://github.com/samanhappy/mcphub/pull/1841
+- Shorten the Skill revision banner action labels by @rexding97 in https://github.com/samanhappy/mcphub/pull/1858
+
+#### 摘要
+
+MCPHub v1.3.15 引入 Skill 修订历史，支持变更审计与仪表盘历史视图，支持自定义 Logo 和 Favicon 品牌标识，并在设置同步时对齐 `systemConfig.toolPolicies`。本版本新增越南语文档和 README，本地 Market 目录迎来 TestMu Embody，仪表盘将服务器文件暂存移至编辑服务器弹窗并精简工具标签。可靠性与安全性方面，权限或会话撤销时会关闭活跃的日志 SSE 流，Market 保留 HTTP 安装设置，OAuth 重定向 URI 查询参数保持原样，多服务器分组事件按名称或别名区分，并补齐阿拉伯语和乌克兰语的工具标签翻译。
+
+#### 功能
+
+- 保留 Skill 修订历史并审计变更 by @rexding97 in https://github.com/samanhappy/mcphub/pull/1832
+- Skill 仪表盘新增修订历史视图 by @rexding97 in https://github.com/samanhappy/mcphub/pull/1833
+- 支持自定义 Logo 和 Favicon by @samanhappy in https://github.com/samanhappy/mcphub/pull/1840
+- 设置同步时对齐 systemConfig.toolPolicies by @ThomasB-1984 in https://github.com/samanhappy/mcphub/pull/1839
+- 新增越南语文档 by @thangnm93 in https://github.com/samanhappy/mcphub/pull/1849
+- 新增越南语 README by @thangnm93 in https://github.com/samanhappy/mcphub/pull/1846
+- 本地 Market 目录新增 TestMu Embody by @SparshKesari in https://github.com/samanhappy/mcphub/pull/1843
+- 服务器文件暂存移至编辑服务器弹窗并精简工具标签 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1856
+
+#### 修复
+
+- 权限或会话撤销时关闭活跃的日志 SSE 流 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1855
+- Market 保留 HTTP 安装设置并校验目录默认值 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1847
+- OAuth 移除服务器时保持重定向 URI 查询参数原样 by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1772
+- 多服务器分组事件按服务器名称或别名区分 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1836
+- 补充阿拉伯语和乌克兰语缺失的工具标签翻译 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1841
+- 缩短 Skill 修订横幅的操作按钮文案 by @rexding97 in https://github.com/samanhappy/mcphub/pull/1858
+
+#### New Contributors
+
+- @SparshKesari made their first contribution in #1843
+- @rexding97 made their first contribution in #1832
+
+#### References
+
+- fix(skills): shorten the revision banner action labels by @rexding97 in https://github.com/samanhappy/mcphub/pull/1858
+- docs(agents): restrict PR triage labels to Next action workflow by @samanhappy in https://github.com/samanhappy/mcphub/pull/1857
+- refactor(dashboard): move server file staging to Edit Server and compact tool tags by @samanhappy in https://github.com/samanhappy/mcphub/pull/1856
+- fix: close active log SSE streams on privilege or session revocation by @samanhappy in https://github.com/samanhappy/mcphub/pull/1855
+- fix(docs): vertically center MCPHub logo SVG by @samanhappy in https://github.com/samanhappy/mcphub/pull/1853
+- refactor(docs): switch Mintlify navigation to native languages by @samanhappy in https://github.com/samanhappy/mcphub/pull/1850
+- docs: add Vietnamese documentation by @thangnm93 in https://github.com/samanhappy/mcphub/pull/1849
+- fix(market): preserve HTTP installation settings and validate catalog defaults by @samanhappy in https://github.com/samanhappy/mcphub/pull/1847
+- docs: add Vietnamese README by @thangnm93 in https://github.com/samanhappy/mcphub/pull/1846
+- feat: add TestMu Embody to the local Market catalog by @SparshKesari in https://github.com/samanhappy/mcphub/pull/1843
+- fix(i18n): add missing tool tag translations to ar and uk locales by @samanhappy in https://github.com/samanhappy/mcphub/pull/1841
+- feat(branding): support custom logo and favicon by @samanhappy in https://github.com/samanhappy/mcphub/pull/1840
+- feat: reconcile systemConfig.toolPolicies in settings sync (#1838) by @ThomasB-1984 in https://github.com/samanhappy/mcphub/pull/1839
+- fix(events): disambiguate multi-server group events by server name or alias by @samanhappy in https://github.com/samanhappy/mcphub/pull/1836
+- feat(skills): add revision history to the Skill dashboard by @rexding97 in https://github.com/samanhappy/mcphub/pull/1833
+- feat(skills): keep revision history and audit Skill changes by @rexding97 in https://github.com/samanhappy/mcphub/pull/1832
+- fix(oauth): keep redirect URI query values as written when dropping server by @sarankumar1325 in https://github.com/samanhappy/mcphub/pull/1772
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.3.14...v1.3.15
+
+---
+
 ### 1.3.14 (2026-12-16)
 
 #### Summary
