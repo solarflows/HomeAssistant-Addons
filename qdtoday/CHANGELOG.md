@@ -1,3 +1,11 @@
+### 20261206-build.2 (2026-12-17)
+
+Dockerfile 维护
+- fix(qdtoday): align opencv-python-headless pin with ddddocr wheelhouse
+- fix(workbuddy2api-hub,s6): adapt v2.7.7 layout/gateway and halt container on S6 permanent failure
+
+---
+
 ### 20261206-build.1 (2026-12-07)
 
 Dockerfile 维护
