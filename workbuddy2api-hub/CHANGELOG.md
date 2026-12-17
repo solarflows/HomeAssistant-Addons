@@ -1,3 +1,10 @@
+### 2.7.7-build.1 (2026-12-17)
+
+Dockerfile + rootfs 维护
+- fix(workbuddy2api-hub,s6): adapt v2.7.7 layout/gateway and halt container on S6 permanent failure
+
+---
+
 ### 2.7.7 (2026-12-16)
 
 - 优化升级向导与「设置 → 网关内核」文案：移除引导迁移至独立 Go 仓库的外链，清晰标注 Python 经典内核（稳定 · 推荐）与 Go 原生内核（性能好，仍可能存在少量 Bug、稳定性不如 Python）的定位差异，两者共用账号、配置与 SQLite 账本并支持随时切换。
