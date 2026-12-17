@@ -37,6 +37,8 @@ export PORT="8788"
 export WB_PROXY_USAGE_DIR="/data/usage"
 export WB_PROXY_CATALOG_DIR="/data/catalog"
 export WB_SUBBRIDGE_DATA_DIR="/data/subbridge-data"
+export WB_MEDIA_DIR="/data/media"
+export WB_DOCKER_UPGRADE="1"
 
 # 启用上游自带的外部更新/回退闭环（由同容器 S6 旁路服务 workbuddy2api-hub-updater 执行）
 export WB_UPDATE_INSTALL_ENABLED="1"
@@ -63,7 +65,11 @@ fi
 
 cd /app || exit 1
 
-set -- python3 -m wb_proxy --host 0.0.0.0 --port 8788 --lan
+if [ -f /app/wb_upgrade.py ]; then
+    set -- python3 -X utf8 -u /app/wb_upgrade.py --port 8788 --lan --accounts-dir /app/accounts --usage-dir /data/usage
+else
+    set -- python3 -m wb_proxy --host 0.0.0.0 --port 8788 --lan
+fi
 
 bashio::log.info "Starting WorkBuddy2API Hub on port ${PORT}..."
 exec "$@"

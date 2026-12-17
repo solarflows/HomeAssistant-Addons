@@ -14,7 +14,7 @@ DATA_DIR="/app/accounts"
 LEGACY_DIR="/legacy_ha/workbuddy2api-hub"
 UPDATER_DIR="/run/workbuddy2api-hub-updater"
 
-mkdir -p "${DATA_DIR}" /data/usage /data/catalog /data/subbridge-data /data/updates "${UPDATER_DIR}"
+mkdir -p "${DATA_DIR}" /data/usage /data/catalog /data/subbridge-data /data/media /data/updates "${UPDATER_DIR}"
 
 # 将面板热更新备份目录 /app/updates 指向 /data/updates（不污染容器可写层及 /app/accounts 备份）
 if [ ! -L /app/updates ]; then
@@ -57,7 +57,8 @@ data_dir = Path(sys.argv[1])
 opt_key = sys.argv[2].strip()
 
 settings_path = data_dir / "settings.json"
-sidecar_path = data_dir / "options_applied.json"
+sidecar_path = Path("/data/options_applied.json")
+legacy_sidecar_path = data_dir / "options_applied.json"
 
 def load_json(p):
     try:
@@ -106,8 +107,12 @@ def apply_opt_key(s, key):
 
 settings = load_json(settings_path)
 settings_existed = settings_path.is_file()
-first_init = not sidecar_path.is_file()
-sidecar = load_json(sidecar_path) if not first_init else {}
+if not sidecar_path.is_file() and legacy_sidecar_path.is_file():
+    sidecar = load_json(legacy_sidecar_path)
+    first_init = False
+else:
+    first_init = not sidecar_path.is_file()
+    sidecar = load_json(sidecar_path) if not first_init else {}
 
 settings_dirty = False
 
@@ -126,6 +131,11 @@ else:
 if settings_dirty:
     atomic_write_json(settings_path, settings, 0o600)
 atomic_write_json(sidecar_path, new_sidecar, 0o600)
+if legacy_sidecar_path.is_file():
+    try:
+        legacy_sidecar_path.unlink()
+    except OSError:
+        pass
 PYEOF
 
 bashio::log.info "workbuddy2api-hub initialization completed."

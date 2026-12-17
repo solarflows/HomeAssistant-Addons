@@ -62,7 +62,7 @@ applyTo: ["**/*.sh", "**/Dockerfile", "**/config.yaml", "**/version.yaml"]
 ## S6 进程监督约束 (S6-rc v3 架构规范)
 - **声明式依赖拓扑**：所有业务 longrun 服务必须创建 `dependencies.d/legacy-cont-init`，并在 `user/contents.d/<slug>` 中注册；S6 引擎原生保证 `cont-init.d` 运行结束前主服务物理挂起，彻底废弃 `stage2_hook.sh` 与自旋循环。
 - **纯前台阻塞主进程**：S6 longrun `run` 脚本必须以 `exec` 挂载业务进程（如 `exec /usr/local/bin/app ...`），严禁将主进程扔入后台（`&`），确保 S6 精准捕获退出信号。
-- **S6 原生退出钩子与熔断阻断**：所有 S6 longrun 服务必须配套提供 `./finish` 脚本；捕获非零退出码并以滑动时间窗口（60s）维护内存态崩溃计数；连续失败达到阈值（5次）时触发 `s6-svc -d .` 原生指令并将退出码设为 `125`，彻底阻断无限重启死循环。
+- **S6 原生退出钩子与熔断阻断**：所有 S6 longrun 服务必须配套提供 `./finish` 脚本；捕获非零退出码并以滑动时间窗口（60s）维护内存态崩溃计数；连续失败达到阈值（5次）时，主服务必须将真实非零退出码写入 `/run/s6-linux-init-container-results/exitcode` 并调用 `/run/s6/basedir/bin/halt` 终止整个容器（再辅以 `s6-svc -d .` 与 `exit 125` 兜底），避免容器带着挂死的子服务继续滞留 `STARTING` / `UNHEALTHY` 状态（当 `HEALTHCHECK` 窗口长于 Supervisor `STARTUP_TIMEOUT=120s` 时会绕过 HA Supervisor 的 5 次看门狗熔断，导致容器无限循环重启）。非关键伴生守护服务（如 `atv-sync`、`workbuddy2api-hub-updater`）仅执行 `s6-svc -d .` + `exit 125` 下线自身，不中断主容器生命周期。
 - **容器层执行权限固化**：在 Dockerfile 执行 `COPY rootfs /` 后，必须紧跟 `RUN chmod a+x /etc/cont-init.d/*.sh /etc/s6-overlay/s6-rc.d/*/run /etc/s6-overlay/s6-rc.d/*/finish`。
 
 ## Chromium 容器约束

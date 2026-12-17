@@ -43,11 +43,23 @@ echo "${NOW}" > "${LAST_CRASH_FILE}"
 if [ "${CRASH_COUNT}" -ge "${MAX_RETRIES}" ]; then
     bashio::log.fatal "============================================================"
     bashio::log.fatal "[S6 原生熔断] 服务 ${SERVICE_NAME} 连续异常退出达到上限 (${CRASH_COUNT}/${MAX_RETRIES})！"
-    bashio::log.fatal "退出状态: exit=${EXIT_CODE}, signal=${SIGNAL}。触发 S6 永久下线机制 (Permanent Failure)。"
-    bashio::log.fatal "S6 监工已永久阻断拉起以保护系统资源。排查修复后请在 HA 控制台手动重启加载项。"
+    bashio::log.fatal "退出状态: exit=${EXIT_CODE}, signal=${SIGNAL}。正在终止整个容器并向 HA Supervisor 上报异常退出。"
+    bashio::log.fatal "容器停止后若开启了 Watchdog，HA Supervisor 将在连续失败达上限后自动熔断；排查修复后请在 HA 控制台手动重启加载项。"
     bashio::log.fatal "============================================================"
+    if [ "${EXIT_CODE}" -eq 256 ]; then
+        CONTAINER_EXIT=$((128 + SIGNAL))
+    else
+        CONTAINER_EXIT="${EXIT_CODE}"
+    fi
+    [ "${CONTAINER_EXIT}" -eq 0 ] && CONTAINER_EXIT=1
+    if [ -d /run/s6-linux-init-container-results ]; then
+        printf '%s\n' "${CONTAINER_EXIT}" > /run/s6-linux-init-container-results/exitcode 2>/dev/null || true
+    fi
+    if [ -x /run/s6/basedir/bin/halt ]; then
+        /run/s6/basedir/bin/halt 2>/dev/null || true
+    fi
     s6-svc -d . 2>/dev/null || s6-svc -d "/run/s6/services/${SERVICE_NAME}" 2>/dev/null || true
-    # S6 原生永久失败退出码：告知 s6-supervise 彻底停止拉起，标记为 down (equivalent to s6-svc -O)
+    # S6 原生永久失败退出码：在 halt 生效前阻断 s6-supervise 再次拉起
     exit 125
 fi
 

@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # ==============================================================================
 # WorkBuddy2API Hub HA Addon - Alpine 多阶段源码构建 (S6 overlay)
-# Stage 1: 拉取上游源码并应用统一补丁，静态编译 Go uTLS ClientHello 桥
+# Stage 1: 拉取上游源码并应用统一补丁，静态编译 Go uTLS ClientHello 桥与 Go 网关
 # Stage 2: ghcr.io/hassio-addons/base:21.1.1 运行时 + S6 进程监督与热更新协同
 # ==============================================================================
 
@@ -29,15 +29,42 @@ RUN --mount=type=bind,from=common,source=apply-patches.sh,target=/tmp/apply-patc
     --mount=type=bind,source=patches,target=/patches \
     sh /tmp/apply-patches.sh
 
-# --- 1.3 Compile Go uTLS ClientHello Bridge ---
-WORKDIR /src/workbuddy2api-hub/tools/wb-tls-bridge
+# --- 1.3 Compile Go Binaries & Assemble Runtime Layout ---
 ENV GOPROXY="https://proxy.golang.org,https://goproxy.io,direct"
-RUN mkdir -p /src/workbuddy2api-hub/bin /src/workbuddy2api-hub/licenses/wb-tls-bridge \
+RUN mkdir -p /opt/app/bin /opt/app/licenses/wb-tls-bridge \
+    && cd /src/workbuddy2api-hub/tools/wb-tls-bridge \
     && CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
-       go build -trimpath -ldflags="-s -w" -o /src/workbuddy2api-hub/bin/wb-tls-bridge . \
-    && cp /src/workbuddy2api-hub/tools/wb-tls-bridge/README.md /src/workbuddy2api-hub/licenses/wb-tls-bridge/README.md \
-    && cp -r /src/workbuddy2api-hub/tools/wb-tls-bridge/licenses/. /src/workbuddy2api-hub/licenses/wb-tls-bridge/ \
-    && rm -rf /src/workbuddy2api-hub/.git /src/workbuddy2api-hub/tests
+       go build -trimpath -ldflags="-s -w" -o /opt/app/bin/wb-tls-bridge . \
+    && cp /src/workbuddy2api-hub/tools/wb-tls-bridge/README.md /opt/app/licenses/wb-tls-bridge/README.md \
+    && cp -r /src/workbuddy2api-hub/tools/wb-tls-bridge/licenses/. /opt/app/licenses/wb-tls-bridge/ \
+    && if [ -d /src/workbuddy2api-hub/gateway ]; then \
+           cd /src/workbuddy2api-hub/gateway \
+           && CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
+              go build -trimpath -ldflags="-s -w" -o /opt/app/bin/wb-gateway ./cmd/wb-gateway; \
+       fi \
+    && if [ -d /src/workbuddy2api-hub/backend ]; then \
+           cp /src/workbuddy2api-hub/backend/*.py /opt/app/; \
+           if [ -d /src/workbuddy2api-hub/backend/wb_webgateway ]; then \
+               cp -r /src/workbuddy2api-hub/backend/wb_webgateway /opt/app/wb_webgateway; \
+           fi; \
+       else \
+           cp /src/workbuddy2api-hub/*.py /opt/app/; \
+           if [ -d /src/workbuddy2api-hub/wb_webgateway ]; then \
+               cp -r /src/workbuddy2api-hub/wb_webgateway /opt/app/wb_webgateway; \
+           fi; \
+       fi \
+    && if [ -f /src/workbuddy2api-hub/frontend/dashboard.html ]; then \
+           cp /src/workbuddy2api-hub/frontend/dashboard.html /opt/app/; \
+           if [ -d /src/workbuddy2api-hub/frontend/web ]; then \
+               cp -r /src/workbuddy2api-hub/frontend/web /opt/app/web; \
+           fi; \
+       else \
+           cp /src/workbuddy2api-hub/dashboard.html /opt/app/; \
+           if [ -d /src/workbuddy2api-hub/web ]; then \
+               cp -r /src/workbuddy2api-hub/web /opt/app/web; \
+           fi; \
+       fi \
+    && for f in /src/workbuddy2api-hub/*.sh; do if [ -f "$f" ]; then cp "$f" /opt/app/; fi; done
 
 # ==============================================================================
 # [Stage 2/2] Runtime Environment (生产运行环境)
@@ -60,9 +87,10 @@ RUN apk add --no-cache \
         procps
 
 # --- 2.2 Application Artifacts ---
-COPY --from=builder /src/workbuddy2api-hub /app
+COPY --from=builder /opt/app /app
 RUN mkdir -p /app/accounts /app/usage /app/subbridge-data \
-    && chmod +x /app/*.sh /app/bin/wb-tls-bridge
+    && find /app -maxdepth 1 -name '*.sh' -exec chmod +x {} + \
+    && chmod +x /app/bin/*
 
 # --- 2.3 HA Rootfs & Permissions ---
 COPY rootfs /
