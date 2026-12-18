@@ -1,3 +1,9 @@
+### 2.7.9-build.1 (2026-12-18)
+
+底包更新至 22.0.0，无功能变更
+
+---
+
 ### 2.7.9 (2026-12-18)
 
 - `#179` **小浣熊思考档位适配**：支持官方 `params.raccoon_thinking` 与通用 `reasoning_effort` → `raccoon_thinking_level`（`off`/`low`/`medium`/`high`），并在模型目录与 Go `/v1/models` 元数据中补充支持档位与默认档位，解决无法关闭或调节小浣熊深度思考的问题。
