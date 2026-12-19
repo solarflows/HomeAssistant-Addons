@@ -1,3 +1,86 @@
+### 1.4.0 (2026-12-19)
+
+#### Summary
+
+MCPHub v1.4.0 lets teams distribute a group’s tools and Skills through a [private plugin marketplace](https://docs.mcphub.app/features/skills#private-claude-code-marketplace). Claude Code can connect directly over HTTP, and teams using Claude Code or Codex can export the marketplace as a ZIP or publish it to a private Git repository.
+
+![MCPHub private plugin marketplace for Claude Code and Codex](https://github.com/samanhappy/mcphub/releases/download/v1.4.0/mcphub-v1.4.0-marketplace.png)
+
+#### Features
+
+- Open **Groups → Marketplace** to set the plugin name, [configure Git publishing](https://docs.mcphub.app/features/skills#git-marketplace-for-claude-code-and-codex), or copy the Claude Code installation command. The HTTP marketplace respects group access permissions. (#1882, #1883)
+- In [Code Mode](https://docs.mcphub.app/features/code-mode#sandbox-api), inspect tools with `tools.describe()`, check separate search and call budgets with `tools.budget()`, and save partial results with `tools.checkpoint()`. Tool calls now support `throwOnError`, higher concurrency and call limits, and a 55-second run timeout. (#1863–#1865, #1867, #1868)
+- Filter logs by upstream server in the dashboard, [via `?server=`](https://docs.mcphub.app/api-reference/logs#get-all-logs), or with the Admin MCP `get_logs` tool. (#1821, #1870)
+- Route form prompts to the client that initiated each tool call on [shared and personal connections](https://docs.mcphub.app/api-reference/mcp-http#shared-and-personal-connections). (#1854)
+- Group cards have simpler actions, and dropdowns now share a consistent design. The catalog adds AlphaOSINT and GetYouTubeTranscript and removes the legacy MCPRouter cloud integration. (#1887, #1880, #1859, #1884, #1860)
+
+#### Fixes
+
+- OpenAPI preserves binary responses and serializes [form query arrays](https://docs.mcphub.app/configuration/mcp-settings#type-openapi) correctly with `explode=false`. (#1878, #1845)
+- [Smart Routing](https://docs.mcphub.app/features/smart-routing#progressive-disclosure-mode) omits on-demand servers whose last start failed from tool descriptions. Searches and calls can still retry them. MCPHub briefly reuses upstream lists when `ttlMs` is omitted. (#1866, #1851)
+- Server and group changes honor the [CLI’s `--json` flag](https://docs.mcphub.app/features/cli#groups). Branding uploads are validated and [changes are logged](https://docs.mcphub.app/features/monitoring#configuration-audit-trail-postgresql-mode). Dashboard forms reduce unwanted Chrome autofill and clarify Skill publishing. (#1861, #1874, #1875)
+
+#### 摘要
+
+MCPHub v1.4.0 支持通过[私有插件市场](https://docs.mcphub.app/zh/features/skills#claude-code-私有插件市场)分发分组中的工具和 Skills。Claude Code 可通过 HTTP 直接接入。使用 Claude Code 或 Codex 的团队也可以将市场导出为 ZIP，或发布到私有 Git 仓库。
+
+![MCPHub 私有插件市场，支持 Claude Code 和 Codex](https://github.com/samanhappy/mcphub/releases/download/v1.4.0/mcphub-v1.4.0-marketplace-zh.png)
+
+#### 功能
+
+- 在分组卡片中打开插件市场，即可设置插件名、[配置 Git 发布](https://docs.mcphub.app/zh/features/skills#claude-code-和-codex-的-git-插件市场)或复制 Claude Code 安装命令。HTTP 市场按分组权限控制访问。 (#1882, #1883)
+- [Code Mode](https://docs.mcphub.app/zh/features/code-mode#沙箱-api) 可用 `tools.describe()` 查看工具详情，用 `tools.budget()` 分别查询搜索和调用的剩余额度，用 `tools.checkpoint()` 保存阶段性结果。工具调用新增 `throwOnError` 选项，提高了并发和调用次数上限，单次运行超时时间延长至 55 秒。 (#1863–#1865, #1867, #1868)
+- 可在控制台、API 的 [`?server=` 参数](https://docs.mcphub.app/zh/api-reference/logs#获取所有日志)或 Admin MCP 的 `get_logs` 工具中按上游服务器筛选日志。 (#1821, #1870)
+- [共享连接和个人连接](https://docs.mcphub.app/zh/api-reference/mcp-http#共享连接和个人连接)上的表单请求都会转发给发起本次工具调用的客户端。 (#1854)
+- 简化分组卡片操作，统一下拉选择器。市场新增 AlphaOSINT 和 GetYouTubeTranscript，移除旧版 MCPRouter 云市场集成。 (#1887, #1880, #1859, #1884, #1860)
+
+#### 修复
+
+- OpenAPI 完整保留二进制响应，并在 `explode=false` 时正确序列化 [form 风格的查询数组](https://docs.mcphub.app/zh/configuration/mcp-settings#type-openapi)。 (#1878, #1845)
+- [智能路由](https://docs.mcphub.app/zh/features/smart-routing#渐进式披露模式)在工具说明的服务器列表中隐藏上次按需启动失败的服务器，搜索和调用仍可重试。未指定 `ttlMs` 时，MCPHub 会短暂复用上游列表。 (#1866, #1851)
+- [CLI 修改服务器和分组](https://docs.mcphub.app/zh/features/cli#groups)时遵循 `--json` 参数。品牌资源上传增加校验和[变更记录](https://docs.mcphub.app/zh/features/monitoring#配置审计日志（postgresql-模式）)。控制台减少 Chrome 误填，并改进 Skill 发布提示。 (#1861, #1874, #1875)
+
+#### New Contributors
+
+- @johnisanerd made their first contribution in #1859
+- @rahulkodes made their first contribution in #1851
+- @tanbopiao made their first contribution in #1813
+- @webdevsamran made their first contribution in #1870
+- @pushkarsingh32 made their first contribution in #1884
+
+#### References
+
+- test: add verify-mcphub-image skill for Docker smoke tests by @samanhappy in https://github.com/samanhappy/mcphub/pull/1890
+- refactor: simplify group cards and unify dashboard actions by @samanhappy in https://github.com/samanhappy/mcphub/pull/1887
+- docs: clarify dashboard usability and PR screenshot requirements by @samanhappy in https://github.com/samanhappy/mcphub/pull/1886
+- docs: add visual media guidance to polish-release skill by @samanhappy in https://github.com/samanhappy/mcphub/pull/1885
+- feat: add GetYouTubeTranscript to servers.json by @pushkarsingh32 in https://github.com/samanhappy/mcphub/pull/1884
+- feat(plugins): export and publish Git marketplaces for Claude Code and Codex by @samanhappy in https://github.com/samanhappy/mcphub/pull/1883
+- feat(skills): serve a private Claude Code marketplace for authorized groups by @samanhappy in https://github.com/samanhappy/mcphub/pull/1882
+- feat(ui): add shared Select component and replace native selects by @samanhappy in https://github.com/samanhappy/mcphub/pull/1880
+- docs(agents): document gh --attach for UI review screenshots by @samanhappy in https://github.com/samanhappy/mcphub/pull/1879
+- fix(openapi): preserve binary HTTP responses as lossless MCP content by @samanhappy in https://github.com/samanhappy/mcphub/pull/1878
+- fix: prevent Chrome autofill on settings/forms and improve skill publication UX by @samanhappy in https://github.com/samanhappy/mcphub/pull/1875
+- fix(branding): validate uploads and record changes by @jpcshka in https://github.com/samanhappy/mcphub/pull/1874
+- feat(admin-mcp): add optional server filter to get_logs tool by @webdevsamran in https://github.com/samanhappy/mcphub/pull/1870
+- feat(code-mode): raise tool-call and concurrency budgets, 55s run timeout by @raman325 in https://github.com/samanhappy/mcphub/pull/1868
+- feat(code-mode): add tools.describe to the sandbox by @raman325 in https://github.com/samanhappy/mcphub/pull/1867
+- fix(smart-routing): omit failed on-demand servers from the meta-tool roster by @raman325 in https://github.com/samanhappy/mcphub/pull/1866
+- feat(code-mode): add throwOnError option to tools.call by @raman325 in https://github.com/samanhappy/mcphub/pull/1865
+- feat(code-mode): split search and call budgets and expose tools.budget() by @raman325 in https://github.com/samanhappy/mcphub/pull/1864
+- feat(code-mode): preserve partial results with tools.checkpoint by @raman325 in https://github.com/samanhappy/mcphub/pull/1863
+- fix(cli): honor --json for server and group mutations by @remote-controlled-man in https://github.com/samanhappy/mcphub/pull/1861
+- chore(market): remove legacy MCPRouter cloud market integration by @samanhappy in https://github.com/samanhappy/mcphub/pull/1860
+- feat: add AlphaOSINT MCP Servers to servers.json by @johnisanerd in https://github.com/samanhappy/mcphub/pull/1859
+- feat(elicitation): forward form elicitation per tool call on shared and personal connections by @11113127 in https://github.com/samanhappy/mcphub/pull/1854
+- fix: reuse modern upstream lists briefly when ttlMs is omitted by @rahulkodes in https://github.com/samanhappy/mcphub/pull/1851
+- fix(openapi): honor explode=false for form query arrays by @remote-controlled-man in https://github.com/samanhappy/mcphub/pull/1845
+- feat(logs): attribute log entries to upstream servers and filter by ?server= by @11113127 in https://github.com/samanhappy/mcphub/pull/1821
+- docs: add tag naming conventions for producers (#1718) by @tanbopiao in https://github.com/samanhappy/mcphub/pull/1813
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.3.15...v1.4.0
+
+---
+
 ### 1.3.15 (2026-12-17)
 
 #### Summary
