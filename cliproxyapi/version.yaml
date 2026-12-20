@@ -1,7 +1,7 @@
 # cliproxyapi 版本检查配置
 # 主版本跟踪: router-for-me/CLIProxyAPI releases (tag_prefix "v")
 # dependencies: 支持监控任意 N 个副仓库组件，自动更新 build_args
-version: "8.1.32"
+version: "8.1.33"
 source: github
 repo: router-for-me/CLIProxyAPI
 build_args:
@@ -16,5 +16,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: ""
-  file_sha: "ea324ec3f6e06054aa1758fd63659c49f85a75d3"
+  file_sha: "b1ad2fdf1d7d1b835a5f69a35ec4921b3c9736f4"
   build_num: 0
