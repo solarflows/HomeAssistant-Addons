@@ -1,3 +1,21 @@
+### 8.1.33-1.14.14 (2026-12-20)
+
+#### Changelog
+
+- feat(codex): translate Responses SDK Persistent requests for Codex OAuth (0545bd09a)
+- fix(codex): refresh Persistent reminders and preserve SDK turn budgets (f43c96fd6)
+- fix(executor): strip persistent state from compaction (56eaf7974)
+- Merge pull request #9187 from router-for-me/persistent (cf354bbb0)
+- fix(codex): rename collaboration namespaces for incremental message tools (04920b21a)
+- perf(codex): avoid duplicate request serialization across translator and executor (38bebf425)
+- fix(openai): diagnose apply_patch rejections and recover complete bare patches (eaa493953)
+
+
+#### What's Changed
+* feat(codex): translate Responses SDK Persistent requests for Codex OAuth by @hkfires in https://github.com/router-for-me/CLIProxyAPI/pull/9187
+
+---
+
 ### 8.1.32-1.14.14 (2026-12-20)
 
 #### Changelog
