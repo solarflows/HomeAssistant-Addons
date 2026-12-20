@@ -1,3 +1,43 @@
+### 2.8.2 (2026-12-20)
+
+- **修复双内核 `400 / 11133` 截断 `tool_calls` 问题**：Python 经典内核（`wb_classic_tools.py`）与 Go 原生内核（`deep_protocol_content.go`）均识别并剔除截断工具调用、配对 `tool` 结果及因此变空的 assistant 消息，同时保留仅含 `arguments` 的旧版 `function_call` 续片。
+- **修复双内核 `400 / 11133 / 400001` 工具 JSON Schema `pattern` 校验失败**：Go 原生内核（`deep_protocol_tools.go`）补齐 `pattern` 规范化，将 `\uXXXX` / 代理对 / 裸代理码点转为 RE2 `\x{...}` 并用 `regexp.Compile()` 校验，编译失败或非字符串时移除该约束；Python 经典内核（`wb_classic_tools.py`）补齐 RE2 不兼容语法（前后瞻、反向引用等）检测与剔除，保留 `\\`、`\Q...\E` 与字符类内字面量。
+- **补齐 Go 原生内核 `11-128` 分级内容抢救（完成 Issue #190 全部 6 项）**：新增 `deep_rescue.go` 并接入 `deep_engine.go` / `native_transport.go`，支持 Stage 1–3（`split_system` / `strip_system` / `neutral_minimal`）同号重试、30 分钟 TTL / 1024 条 LRU 缓存与过期/失效回退原样，`custom` 提示词模式自动退出；不污染原对象、独立于换号预算、不影响结算。
+- **合入社区 PR #194 / #195 / #196 / #197 / #198 / #182（含审查与安全加固）**：
+  - `#194` SQLite 查询计划、看板汇总与日志批写优化（修复尾块拼接与索引查询边界）；
+  - `#195` 经典内核 SSE 流式编解码与泄漏过滤优化；
+  - `#196` 出站连接池、图片格式判定与配置/面板缓存优化（加固状态键与缓存读取）；
+  - `#197` 控制台表格回流风暴、首屏阻塞与轮询重绘优化（保留 14 列布局与列宽修复）；
+  - `#198` 新增可选「水墨布局」，并与「传统布局」「新导航布局」（默认）组成三套并列布局；「黑白」拆分为独立配色选项（支持浅色/深色/跟随系统）；
+  - `#182` 小浣熊网关每日积分领取、面板按钮与定时任务（解决 Issue #159，补充路径穿越防护与输出目录创建）。
+- **控制台交互与界面优化**：全部 40 处原生浏览器 `confirm`/`alert`/`prompt` 替换为统一站内弹窗 `<dialog id="wbModalDialog">`（国内版导入后两个任务提示合并为双勾选单弹窗）；右上角语言切换改为下拉菜单（简体中文 / 正體中文 / English），与主题菜单双向互斥；收起重复的顶栏「默认出口」切换及新导航布局顶栏视图切换（水墨布局仅保留总览标题栏切换）；总览「网关默认出口」卡片改为简约 2×2 渠道直选按钮（当前出口绿色高亮，其余中性灰描边，去掉重复大字标题）。
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `WorkBuddy2API-windows-x64-v2.8.2.zip`
+  - Windows x64 整理版，解压后运行 WorkBuddy2API.exe，自带 Python 运行时。
+
+- `workbuddy2api-hub-v2.8.2.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - Windows x64 自带运行时，macOS / Linux 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.8.2-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.8.2-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.8.1 (2026-12-19)
 
 #### v2.8.1
