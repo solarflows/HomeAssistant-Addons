@@ -1,3 +1,35 @@
+### 2.8.3 (2026-12-20)
+
+- **修复总览页 `/?tab=overview` 请求列表 5 秒不自动刷新**：`recentRequestsVisible()` 改为按 `#recentRequestsSection` 实际所在页面容器（`#pageOverview` / `#pageGateway`）判定，同时兼容旧控制台布局，恢复第 1 页每 5 秒增量轮询，同时避免在无请求列表的 `/?tab=gateway` 模型目录页空跑轮询。
+- **合入 PR #201：区分上游会话吊销与本地登录过期（关联 #199）**：统一 Python 与 Go 对明确吊销证据（`refresh token revoked` / `externalRevocation`，排除 `false`/`0`、HTML、5xx 及单纯 `12153` / `invalid_grant`）的判定与脱敏摘要；修复 Go 刷新吊销后重启误恢复、在途旧成功回包覆盖吊销标记及积分明细切号竞态；账号页与积分明细明确提示「会话已吊销」，并在国内版选择 `CLI` 或加入自动切换时显示风险提示。
+- **合入 PR #200：可选开启 Go 网关 `403 / 11140` 自动停用账号**：新增环境变量 `WB_GO_DISABLE_ON_11140=1`（默认关闭，保持 12 小时冷却）；Go 托管面板下收到国内/国际版精确 `HTTP 403` + `code=11140` 时跳过 `11-128` 抢救、立即终止本次请求并透出 `11140`，通过面板 `note_restricted()` 停用模型调用与定时任务，面板暂不可用时先持久化停用屏障至 SQLite 账本 `extra`。
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `WorkBuddy2API-windows-x64-v2.8.3.zip`
+  - Windows x64 整理版，解压后运行 WorkBuddy2API.exe，自带 Python 运行时。
+
+- `workbuddy2api-hub-v2.8.3.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - Windows x64 自带运行时，macOS / Linux 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.8.3-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.8.3-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.8.2 (2026-12-20)
 
 - **修复双内核 `400 / 11133` 截断 `tool_calls` 问题**：Python 经典内核（`wb_classic_tools.py`）与 Go 原生内核（`deep_protocol_content.go`）均识别并剔除截断工具调用、配对 `tool` 结果及因此变空的 assistant 消息，同时保留仅含 `arguments` 的旧版 `function_call` 续片。
