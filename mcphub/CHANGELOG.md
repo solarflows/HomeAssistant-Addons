@@ -1,3 +1,95 @@
+### 1.4.1 (2026-12-21)
+
+#### Summary
+
+MCPHub v1.4.1 refines the [private Git plugin marketplace](https://docs.mcphub.app/features/skills#publish-directly-to-git) for Claude Code and Codex with OAuth-first setup, HTTP proxy support, and existing-branch adoption, adds upstream tool attribution to logs, expands the Market catalog, and hardens security and rolling-upgrade reliability across OAuth, SSRF, CORS, OpenAPI, and PostgreSQL deployments.
+
+#### Features
+
+- [Direct Git publishing](https://docs.mcphub.app/features/skills#publish-directly-to-git) now supports adopting an existing remote branch, configuring an HTTP(S) proxy under **Settings → Install & Maintenance**, and reusing saved tokens when updating a target. Newly imported Skills default to enabled while staying unpublished until linked. (#1908, #1909, #1929)
+- [Claude Code and Codex marketplace plugins](https://docs.mcphub.app/features/skills#git-marketplace-for-claude-code-and-codex) now prefer OAuth when OAuth Server and public dynamic registration are enabled with the standard `Authorization` header, omitting static environment credentials. Republish existing Git marketplaces and refresh installed plugins to pick up the change. (#1930)
+- Log entries written during upstream tool calls now include `toolName` in [`GET /api/logs`](https://docs.mcphub.app/api-reference/logs#get-all-logs) and the live log stream, making it easier to trace activity and `stdio` stderr output back to individual tools. (#1876)
+- The local Market catalog adds Mint, TranscriptFetch, Bitpont MCP, and Fax for Agents. (#1900, #1923–#1925)
+
+#### Fixes
+
+- Preserved legacy settings columns during [rolling PostgreSQL upgrades](https://docs.mcphub.app/configuration/replicas#prepare-once-then-serve) so mixed v1.3.x and v1.4.x replicas and rollbacks stay compatible, and normalized invalid retry options in `withDbRetry`. (#1899, #1911)
+- Improved [upstream OAuth discovery](https://docs.mcphub.app/features/oauth#when-mcphub-switches-to-oauth) by parsing RFC 9728 `resource_metadata` in `WWW-Authenticate` headers, enforcing HTTP(S) redirect URIs without fragments while preserving base subpaths, and rejecting raw braces in resource URIs. (#1894, #1913, #1918)
+- Hardened SSRF, CORS, authentication, credentials, OpenAPI, cache, group, and registry validation: stripped auth headers on cross-origin redirects, blocked IPv4 multicast/reserved ranges, enforced strict HTTP(S) origins and `Host` checks, guarded prototype lookups, tightened `npx`/`uvx` and base64 validation, and rejected conflicting server names or invalid pagination limits. (#1892, #1893, #1895–#1897, #1906, #1907, #1915, #1916)
+- Fixed runtime edge cases across MCP, OpenAPI, and embeddings: kept on-demand servers alive during `prompts/get`, ignored stale keepalive health checks after interval cleanup, avoided passing literal `'undefined'` as `PATH` for `stdio` servers, stopped misclassifying UTF-16 OpenAPI error responses as binary, avoided coercing values when `anyOf` includes `true`, and preserved literal special token markers during GPT token truncation. (#1901, #1902, #1905, #1919, #1921, #1928)
+- Fixed [CLI flag parsing](https://docs.mcphub.app/features/cli#global-options) to stop parsing options after `--` and hardened profile store credential isolation. Contained dashboard scrolling on narrow layouts, clarified Git marketplace configuration errors, and bumped `vite` to `6.4.6`. (#1898, #1914, #1920, #1929, #1931)
+
+#### 摘要
+
+MCPHub v1.4.1 改进了面向 Claude Code 和 Codex 的[私有 Git 插件市场](https://docs.mcphub.app/zh/features/skills#一键发布到-git)，新增 OAuth 优先接入、HTTP 代理配置和接管已有分支的能力；为日志增加上游工具归属，扩充市场目录，并加固了 OAuth、SSRF、CORS、OpenAPI 和 PostgreSQL 滚动升级的安全性与稳定性。
+
+#### 功能
+
+- [一键发布到 Git](https://docs.mcphub.app/zh/features/skills#一键发布到-git) 支持接管已有远端分支、在**设置 → 安装与维护**中配置 HTTP(S) 代理，以及修改同一仓库目标时复用已保存的访问令牌。新导入的 Skills 默认设为启用状态，关联到分组后即可生效。 (#1908, #1909, #1929)
+- 当启用 OAuth Server、公开动态注册并使用标准 `Authorization` 头时，[Claude Code 和 Codex 插件市场](https://docs.mcphub.app/zh/features/skills#claude-code-和-codex-的-git-插件市场)优先使用 OAuth，不再要求静态环境变量凭据。已有 Git 市场需重新发布并在客户端刷新插件以生效。 (#1930)
+- 上游工具调用期间产生的日志现在会在 [`GET /api/logs`](https://docs.mcphub.app/zh/api-reference/logs#获取所有日志) 和实时日志流中附带 `toolName`，便于将活动记录和 `stdio` 标准错误输出定位到具体工具。 (#1876)
+- 本地市场目录新增 Mint、TranscriptFetch、Bitpont MCP 和 Fax for Agents。 (#1900, #1923–#1925)
+
+#### 修复
+
+- 在 [PostgreSQL 滚动升级](https://docs.mcphub.app/zh/configuration/replicas#先准备数据库，再启动副本)期间保留旧版设置列，确保 v1.3.x 与 v1.4.x 混合副本及回滚兼容，并规范化 `withDbRetry` 中的无效重试参数。 (#1899, #1911)
+- 改进[上游 OAuth 自动发现](https://docs.mcphub.app/zh/features/oauth#mcphub-何时启用-oauth)：支持解析 `WWW-Authenticate` 头中的 RFC 9728 `resource_metadata`，强制 HTTP(S) 重定向地址不含 fragment 并保留部署子路径，以及拒绝资源 URI 中的原始花括号。 (#1894, #1913, #1918)
+- 加固 SSRF、CORS、认证、凭据、OpenAPI、缓存、分组和注册表校验：跨域重定向时剥离认证头，拦截 IPv4 组播与保留地址段，严格校验 HTTP(S) 来源和 `Host` 请求头，防护原型链查找，收紧 `npx`/`uvx` 与 base64 校验，并拒绝冲突的服务器名称或非法分页 `limit` 参数。 (#1892, #1893, #1895–#1897, #1906, #1907, #1915, #1916)
+- 修复 MCP、OpenAPI 和向量截断中的运行边界问题：`prompts/get` 期间保持按需服务器存活，忽略定时器清理后的过期保活检查结果，避免 `process.env.PATH` 未设置时向 `stdio` 服务器传入字面量 `'undefined'`，避免将 UTF-16 OpenAPI 错误响应误判为二进制，在 `anyOf` 包含 `true` 时不再强转参数类型，并在 GPT token 截断时允许字面特殊 token 标记。 (#1901, #1902, #1905, #1919, #1921, #1928)
+- 修复 [CLI 参数解析](https://docs.mcphub.app/zh/features/cli#全局参数)，在 `--` 分隔符后停止解析选项，并隔离凭据存储中的空凭据与原型链查找。优化窄屏下的控制台滚动与换行，细化 Git 插件市场错误提示，并将 `vite` 升级至 `6.4.6`。 (#1898, #1914, #1920, #1929, #1931)
+
+#### New Contributors
+
+- @bensynapse made their first contribution in #1900
+- @751836594 made their first contribution in #1896
+- @bdprk made their first contribution in #1901
+- @iVampireSP made their first contribution in #1910
+- @bitpont made their first contribution in #1923
+- @Transcript-Fetch-Admin made their first contribution in #1924
+- @carrabre made their first contribution in #1925
+
+#### References
+
+- fix: contain dashboard scrolling and wrap narrow layouts by @samanhappy in https://github.com/samanhappy/mcphub/pull/1931
+- fix: prefer OAuth for Codex and Claude marketplace plugins by @samanhappy in https://github.com/samanhappy/mcphub/pull/1930
+- fix(git-marketplace): expose baseUrlConfigured, clarify errors, reuse token, and default imported Skills enabled by @samanhappy in https://github.com/samanhappy/mcphub/pull/1929
+- fix(keepalive): ignore stale health check results after interval cleanup by @bdprk in https://github.com/samanhappy/mcphub/pull/1928
+- feat: add Mint to the local Market catalog by @carrabre in https://github.com/samanhappy/mcphub/pull/1925
+- feat: add TranscriptFetch to servers.json by @Transcript-Fetch-Admin in https://github.com/samanhappy/mcphub/pull/1924
+- feat: add Bitpont MCP to the Finance market catalog by @bitpont in https://github.com/samanhappy/mcphub/pull/1923
+- fix(mcp): keep on-demand servers alive during prompts/get by @remote-controlled-man in https://github.com/samanhappy/mcphub/pull/1921
+- chore(deps-dev): bump vite from 6.4.5 to 6.4.6 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1920
+- fix(embedding): allow literal special token markers during GPT token truncation by @bdprk in https://github.com/samanhappy/mcphub/pull/1919
+- fix(oauth): reject raw braces in normalizeResourceUri by @bdprk in https://github.com/samanhappy/mcphub/pull/1918
+- fix(cache): harden package name validation and npx/uvx spec parsing by @751836594 in https://github.com/samanhappy/mcphub/pull/1916
+- fix(validation): reject single-dot server name and avoid dot-only slugs by @751836594 in https://github.com/samanhappy/mcphub/pull/1915
+- fix(cli): isolate empty credentials and guard prototype lookups in profile store by @751836594 in https://github.com/samanhappy/mcphub/pull/1914
+- fix(oauth): parse RFC 9728 resource_metadata in WWW-Authenticate headers by @751836594 in https://github.com/samanhappy/mcphub/pull/1913
+- test(skill): verify MCPHub upgrades and application rollback by @samanhappy in https://github.com/samanhappy/mcphub/pull/1912
+- fix(db): preserve legacy settings during rolling upgrades by @samanhappy in https://github.com/samanhappy/mcphub/pull/1911
+- docs: add Leaflow one-click deploy button and sponsorship badge by @iVampireSP in https://github.com/samanhappy/mcphub/pull/1910
+- feat(git-marketplace): allow adopting existing branch and split branchExists error by @samanhappy in https://github.com/samanhappy/mcphub/pull/1909
+- fix(git-marketplace): remove redundant loading text and add HTTP proxy setting by @samanhappy in https://github.com/samanhappy/mcphub/pull/1908
+- fix(registry): validate limit query parameter as a full positive integer by @bdprk in https://github.com/samanhappy/mcphub/pull/1907
+- fix(groups): reject adding a server whose name conflicts with an existing alias by @bdprk in https://github.com/samanhappy/mcphub/pull/1906
+- fix(params): avoid coercing values when an anyOf schema includes true by @bdprk in https://github.com/samanhappy/mcphub/pull/1905
+- fix(openapi): avoid misclassifying UTF-16 error responses as binary by @bdprk in https://github.com/samanhappy/mcphub/pull/1902
+- fix(stdio): avoid passing literal 'undefined' as PATH when process.env.PATH is unset by @bdprk in https://github.com/samanhappy/mcphub/pull/1901
+- feat: add Fax for Agents to servers.json by @bensynapse in https://github.com/samanhappy/mcphub/pull/1900
+- fix(db): normalize undefined and invalid retry options in withDbRetry by @751836594 in https://github.com/samanhappy/mcphub/pull/1899
+- fix(cli): stop option parsing after -- separator in parseGlobalFlags and extractFlags by @751836594 in https://github.com/samanhappy/mcphub/pull/1898
+- fix(auth): guard prototype header lookups and reject non-finite JSON body limits by @751836594 in https://github.com/samanhappy/mcphub/pull/1897
+- fix(credentials): guard prototype lookups and isolate URL authority userinfo and backslashes by @751836594 in https://github.com/samanhappy/mcphub/pull/1896
+- fix(openapi): validate multipart base64 strictly and escape backslashes in header tokens by @751836594 in https://github.com/samanhappy/mcphub/pull/1895
+- fix(oauth): enforce HTTP(S) redirect URIs without fragments and preserve base subpaths by @751836594 in https://github.com/samanhappy/mcphub/pull/1894
+- fix(cors): require strict HTTP(S) origins and validate Host header in resolveCorsOrigin by @751836594 in https://github.com/samanhappy/mcphub/pull/1893
+- fix(ssrf): strip auth headers on cross-origin redirects and block IPv4 multicast/reserved ranges by @751836594 in https://github.com/samanhappy/mcphub/pull/1892
+- docs: guide bilingual release graphics and verified documentation links by @samanhappy in https://github.com/samanhappy/mcphub/pull/1891
+- feat(logs): attribute log entries to upstream tools by @11113127 in https://github.com/samanhappy/mcphub/pull/1876
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.4.0...v1.4.1
+
+---
+
 ### 1.4.0 (2026-12-19)
 
 #### Summary
