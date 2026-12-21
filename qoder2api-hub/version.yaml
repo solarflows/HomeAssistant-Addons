@@ -1,5 +1,5 @@
 # qoder2api-hub 版本检查配置
-version: "1.10.8"
+version: "1.10.9"
 source: github
 repo: shuishuipingan/qoder2api-hub
 build_args:
@@ -9,5 +9,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: ""
-  file_sha: "b64a5676b4d9180e37ba309c19b0e9d2aa05c80c"
-  build_num: 1
+  file_sha: "cb7b299c996897a889e7d1ef1463ee97acac85bf"
+  build_num: 0
