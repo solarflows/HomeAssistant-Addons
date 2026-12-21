@@ -1,3 +1,14 @@
+### 8.1.35-1.14.14 (2026-12-21)
+
+#### Changelog
+
+- perf(codex): reuse canonical websocket frame and avoid re-framing on write retry (a5624fe75)
+- perf(session): avoid request-sized allocations when deriving session IDs (1d02cfde0)
+- perf(auth): avoid full payload copies in Antigravity request classification (f7286dbea)
+- perf(logging): stream error log request bodies and deferred API requests (96c567ee3)
+
+---
+
 ### 8.1.33-1.14.14 (2026-12-20)
 
 #### Changelog
