@@ -1,5 +1,5 @@
 # qinglong 版本检查配置（仅有 tags，无 Release）
-version: "2.24.0"
+version: "2.25.0"
 source: github_tags
 repo: whyour/qinglong
 build_args:
@@ -10,5 +10,5 @@ changelog:
   mode: replace
 tracking:
   base_tag: ""
-  file_sha: "b64a5676b4d9180e37ba309c19b0e9d2aa05c80c"
-  build_num: 20
+  file_sha: "08e56adb09380e456e6eb4c4c26a4fc812dc0cfe"
+  build_num: 0
