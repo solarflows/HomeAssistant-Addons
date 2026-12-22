@@ -1,3 +1,43 @@
+### 2.8.5 (2026-12-22)
+
+- **账号表新增「入库时间」列（默认隐藏）**：位于「今日用量」与「操作」之间（第 14 列，`acct-col-added`），使用新偏好键 `wb.accounts.hiddenColumns.v3`（兼容迁移旧 `v2` 并追加隐藏该列）；点击「显示列」可开启，展示 `MM-DD HH:MM`，悬停查看完整秒级时间，按 `addedAt` 原始 Unix 秒级时间戳排序，补齐英/繁词条。
+- **修复 Go 托管模式下华为云 CodeArts / 小浣熊缺少定时 token 保活（关闭 #208）**：`wb_scheduler.py` 允许 30 分钟 CodeArts 保活与 60 分钟小浣熊保活在 `WB_GO_PARENT=1` 托管模式下继续运行（Go 仅接管 WorkBuddy OAuth 续期，不覆盖第三方临时凭证）。
+- **修复 Go 内核 CodeArts `/v1/models` 缺失模型元数据（关闭 #206）**：`wb_codearts.py` 的 `fetch_models()` 在调用 `wb_provider_catalog.save_models()` 时补齐 `metadata`（含 `maxInputTokens` / `maxOutputTokens` / `supportsImages` / `descriptionZh` / `credits`，缺失时回落 `_wb_catalog_limits`），与小浣熊及 Go `readProviderCatalogMetadata()` 对齐。
+- **合入社区 PR #207 / #209 / #210 / #211 / #212 / #213 / #214（感谢 @CHEN-JINJIN 与 @chy007-fun）**：
+  - `#207`（@CHEN-JINJIN）修复模型目录单/批量连通性测试缺面板 Token 报 `401`；
+  - `#209`（@chy007-fun）在线 `/v3/config` 目录不再混入 `models[]` 已下架或无有效 `credits` 的模型；
+  - `#210`（@chy007-fun）「网关模型清单」勾选约束 `/v1/models`、`/codex/models` 发现（有效 `X-Panel-Token` 旁路过滤）；
+  - `#211`（@chy007-fun）`PriceRefresher` 启动补抓过期价格、首次失败 15 分钟内重试、未定价候选上限放宽至 8；
+  - `#212`（@chy007-fun）Windows `pythonw` 无控制台父进程拉起的子进程增加 `CREATE_NO_WINDOW`，Go stderr 转发至 `proxy.log`；
+  - `#213`（@chy007-fun）SQLite 账本 `Reader.readinto()` 容忍历史 JSONL 迁移留下的字节空洞，避免 `missing ledger event` 导致反复全表重扫；
+  - `#214`（@chy007-fun）总览国际版/国内版积分卡片恢复「7天内到期 XX 积分」副行（无临期自动隐藏）。
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `WorkBuddy2API-windows-x64-v2.8.5.zip`
+  - Windows x64 整理版，解压后运行 WorkBuddy2API.exe，自带 Python 运行时。
+
+- `workbuddy2api-hub-v2.8.5.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - Windows x64 自带运行时，macOS / Linux 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.8.5-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.8.5-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.8.3 (2026-12-20)
 
 - **修复总览页 `/?tab=overview` 请求列表 5 秒不自动刷新**：`recentRequestsVisible()` 改为按 `#recentRequestsSection` 实际所在页面容器（`#pageOverview` / `#pageGateway`）判定，同时兼容旧控制台布局，恢复第 1 页每 5 秒增量轮询，同时避免在无请求列表的 `/?tab=gateway` 模型目录页空跑轮询。
