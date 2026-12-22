@@ -10,7 +10,7 @@ ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.3.0
 # ==============================================================================
 # [Stage 1/2] Build Frontend & Backend (源码与构建阶段)
 # ==============================================================================
-FROM node:18-alpine AS builder
+FROM --platform=$BUILDPLATFORM node:24-alpine AS builder
 
 ARG QINGLONG_VERSION
 RUN test -n "${QINGLONG_VERSION}" || { echo "QINGLONG_VERSION is required"; exit 1; }
