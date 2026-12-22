@@ -1,3 +1,33 @@
+### 8.1.36-1.14.14 (2026-12-22)
+
+#### Changelog
+
+- fix(logging): render request and response headers in deterministic key order (57ce2a168)
+- perf(codex): avoid unnecessary original payload snapshots for unmatched rules (5e7e63c37)
+- perf(codex): stream Responses ojson.Doc request bodies without full serialization (f8b89971b)
+- feat(claude): support Opus 5.6 and Sonnet 5.6 model capabilities (0a50e3490)
+- Merge pull request #9248 from janburzinski/add-claude-5-6-support (ea43987e6)
+- fix(claude): preserve thinking on provider-prefixed 5.6 tool requests (bdf1abd31)
+- feat(registry): add claude opus and sonnet 5.6 models (9f425eddf)
+- feat(claude): enable native web search for Opus and Sonnet models (9163c0f07)
+- feat(antigravity): support Unified OAuth login, dual-client refresh, and Account-Track header (#9245) (8a6dcb9b8)
+- fix(claude): bump Claude Code CLI fingerprint baseline to 2.1.354 (afd385216)
+- fix(claude): keep 2.1.321 floor for explicit 2.1.351 baselines (497d7c025)
+- Merge pull request #9262 from pcordon/fix/claude-fingerprint-2-1-354 (6e03abe14)
+- fix(registry): sort available models deterministically in buildAvailableModelsLocked (49290bdec)
+
+
+#### What's Changed
+* feat(claude): support Opus 5.6 and Sonnet 5.6 model capabilities by @janburzinski in https://github.com/router-for-me/CLIProxyAPI/pull/9248
+* feat(antigravity): support Unified OAuth login and dual-client token refresh by @sususu98 in https://github.com/router-for-me/CLIProxyAPI/pull/9245
+* fix(claude): bump Claude Code CLI fingerprint baseline to 2.1.354 by @pcordon in https://github.com/router-for-me/CLIProxyAPI/pull/9262
+
+#### New Contributors
+* @janburzinski made their first contribution in https://github.com/router-for-me/CLIProxyAPI/pull/9248
+* @pcordon made their first contribution in https://github.com/router-for-me/CLIProxyAPI/pull/9262
+
+---
+
 ### 8.1.35-1.14.14 (2026-12-21)
 
 #### Changelog
