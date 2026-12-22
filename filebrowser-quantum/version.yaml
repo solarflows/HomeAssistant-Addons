@@ -1,5 +1,5 @@
 # filebrowser-quantum 版本检查配置
-version: "2.1.0-stable"
+version: "2.1.1-stable"
 source: github
 repo: gtsteffaniak/filebrowser
 build_args:
@@ -10,5 +10,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: "22.0.0"
-  file_sha: "999fa403717f34abb39a948cea51283a90efa0fd"
-  build_num: 3
+  file_sha: "b17b6db3ad7e6a6979e7d707d3f92af2f71abf2a"
+  build_num: 0
