@@ -1,3 +1,34 @@
+### 8.1.37 (2026-12-23)
+
+#### Changelog
+
+- docs(readme): add CPA Deck to the community projects list (255507fde)
+- feat(devin): discover model limits and capabilities in the catalog fetcher (3802d4961)
+- docs(readme): clarify CPA Deck use cases and native integrations (b1ce7d0eb)
+- feat(copilot): add Gemini Helium to the model catalog (6705c845b)
+- fix(copilot): preserve xhigh for Gemini Helium (5fce87f52)
+- Merge pull request #9237 from ZenithSeraph/codex/add-cpa-deck-to-community-projects (37cc1c0b3)
+- Merge pull request #9267 from ririnto/fix/copilot-gemini-helium (6f620a6e5)
+- Merge pull request #9236 from oovz/codex/devin-catalog-discovery (7e879aa0e)
+- feat(devin): update model catalog capabilities and token limits (5329abc59)
+- test(devin): align resolver tests with updated Devin catalog thinking levels (a25fe92df)
+- fix(auth): synchronize credential classification with metadata updates (235d00d13)
+- fix(claude): scope derived deterministic prompt IDs to credential and session (de9cd278b)
+- fix(antigravity,gemini): avoid sibling bypass signatures and tag stream diagnostics (8dbe34fb5)
+
+
+#### What's Changed
+* docs(readme): add CPA Deck to the community projects list by @ZenithSeraph in https://github.com/router-for-me/CLIProxyAPI/pull/9237
+* feat(copilot): add Gemini Helium to the model catalog by @ririnto in https://github.com/router-for-me/CLIProxyAPI/pull/9267
+* feat(devin): discover model limits and capabilities in the catalog fetcher by @oovz in https://github.com/router-for-me/CLIProxyAPI/pull/9236
+
+#### New Contributors
+* @ZenithSeraph made their first contribution in https://github.com/router-for-me/CLIProxyAPI/pull/9237
+* @ririnto made their first contribution in https://github.com/router-for-me/CLIProxyAPI/pull/9267
+* @oovz made their first contribution in https://github.com/router-for-me/CLIProxyAPI/pull/9236
+
+---
+
 ### 8.1.36 (2026-12-22)
 
 #### Changelog
