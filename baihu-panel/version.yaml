@@ -1,5 +1,5 @@
 # baihu-panel 版本检查配置
-version: "1.8.0"
+version: "1.8.1"
 source: github
 repo: engigu/baihu-panel
 build_args:
@@ -9,5 +9,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: "9.6.0"
-  file_sha: "b64a5676b4d9180e37ba309c19b0e9d2aa05c80c"
-  build_num: 1
+  file_sha: "c7726489e839fcccc117753f6c062d8c89795fa2"
+  build_num: 0
