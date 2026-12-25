@@ -1,3 +1,28 @@
+### 8.1.38-1.14.14 (2026-12-25)
+
+#### Changelog
+
+- fix(responses): preserve anthropic refusal details in streams (fff94cf33)
+- fix(api,client): forward caller_scope metadata on direct auth selection routes (102632748)
+- fix(translator,util): preserve functionDeclarations casing and lowercase Protobuf schema types (f0e334a41)
+- feat(claude): preserve Gemini thoughtSignature in is-compat mode (06675a4b7)
+- feat(claude): make the minimum native client version configurable (a1acccd48)
+- test(util): record the reviewed session hasher scratch write (c3f69e849)
+- fix(openai): prevent terminal SSE headers from overriding payload type (2dcb868ce)
+- perf(claude): index request body once when building upstream headers (b76f0ac03)
+- fix(antigravity): align Unified OAuth scoped refresh, refusal fallback, and Account-Track guards (#9280) (2ce2c934c)
+- feat(usage): expose observed upstream targets per attempt (1f5fe7cce)
+- feat(session): extract official Antigravity CLI systemInstruction conversation ID (#9313) (a78e23ba2)
+- fix(claude): key unconfirmed cloaked date pins on caller-scoped session UUID (d535b7610)
+- fix(auth): preserve passive quota observations across disable and re-enable updates (41c5a7007)
+
+
+#### What's Changed
+* fix(antigravity): align Unified OAuth scoped refresh, refusal fallback, and Account-Track guards by @sususu98 in https://github.com/router-for-me/CLIProxyAPI/pull/9280
+* feat(session): extract official Antigravity CLI systemInstruction conversation ID by @sususu98 in https://github.com/router-for-me/CLIProxyAPI/pull/9313
+
+---
+
 ### 8.1.37-1.14.14 (2026-12-23)
 
 #### Changelog
