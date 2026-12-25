@@ -1,3 +1,41 @@
+### 1.10.10 (2026-12-25)
+
+#### v1.10.10 — 桌面端 0.6.12 协议对齐、模型目录 v3 与排队租约协议
+
+对齐 Qoder 官方当前客户端（2026-12-23 发布的桌面端 **0.6.12**，内置 worker runtime **1.2.2-hotfix.2**；官方 CLI `@qoder-ai/qodercli` / `@qodercn-ai/qoderclicn` **1.2.5** 内嵌同一份 worker），并借鉴 [Magpie Qoder 插件](https://github.com/magpie-community/plugins/tree/main/packages/qoder) 的做法：
+
+### 协议与身份
+- `Cosy-Version` / 签名 payload `cosyVersion` / `business.version` 默认从 `1.1.75` 升到 **`1.2.2-hotfix.2`**（`QD_COSY_VERSION` 仍可覆盖）。
+- 默认请求档案改为桌面 app：`Cosy-ClientType: 10`、`Cosy-Business-Product: app`、`Cosy-Scene: app`、`Cosy-Data-Policy: disagree`；请求体 `session_type: app`、`business.product: app`。`QD_COSY_PROFILE=cli` 可回退旧 CLI 形态（5 / cli / assistant / agree / 1.1.75 语义）。
+- 请求头区分两套官方形状：
+  - 聊天 SSE：不带 `Cosy-ClientIp`；`Cosy-MachineToken/Type/Code` 优先取已缓存的原生 UMID 机器身份（无缓存回退账号派生值）；带 `Cosy-MachineHostname`、`X-Model-Key`、`X-Model-Source`、`Cache-Control: no-cache`。
+  - 模型清单等非 SSE：带 `Cosy-ClientIp=machineId`、`Cosy-MachineToken=machineId`、`Cosy-MachineType=5`。
+- 新增 `qoder_accounts.cached_machine_identity()`：拼头热路径只读内存/落盘身份缓存，不再触发 `runtime-info` 子进程与多数表决（避免每次请求秒级阻塞）。
+
+### 域名与模型目录
+- 桌面端 0.6.12 站点表：国际版推理与 openapi 首选 **`https://api.qoder.sh`**（回退 `api3/api2/api1.qoder.sh` 与旧 `openapi.qoder.sh`）；国内版新增 `gateway.qoder.com.cn` 作为 openapi 回退。
+- 新增新版模型目录 `GET {gateway}/qsvr/api/v3/model/list?categories=qcode`（原始访问令牌 `Authorization: Bearer <token>` + Cosy-ClientType/Version/MachineOS/MachineId）。实测该接口只返回 3 个编程模型（Qwen4-Max / Qwen3.8-Max / Qwen3.8-Flash），旧 v2 接口返回 16 个全量模型，因此两者**合并**：v3 条目优先（最新字段）、v2 补全其余，目录不缩水；v3 失败自动回退 v2；企业 VPC 不调用公网 v3。
+- 真实账号实测：`GET /v1/models` 返回 16 个模型（包含新目录里的 `GLM-5.4`、`MiniMax-M4`、`MiMo-V2.6-Pro`），`/v1/chat/completions` 正常路由到上游（当前该测试账号仍被上游 10605 p4 排队，见下）。
+
+### 排队租约协议（Magpie plugins#1560 同款根因）
+- Qoder 的 10605 排队是带租约的队列：每次被排队都会为 `request_set_id` 建立租约，不调用 `ask/finish` 释放会让账号长期挂在 p2/p4。本次新增 `QD_QUEUE_PROTOCOL=1`（默认开）：
+  - `GET /algo/api/v2/service/ask/queue/status?requestSetId=&modelKey=&queueType=` 轮询，`isQueued=false` 且 `serviceAvailable≠false` 才重发；
+  - 预算耗尽 / 探活放弃时 `POST /algo/api/v2/service/ask/finish?Encode=1` 释放租约（body = `qoder_encode({payload: JSON({model_key, request_set_id, user_id, time_consumed}), encodeVersion: "1"})`）。
+- 真实上游实测 `queue/status` 返回 `isQueued:true, queueType:p4, queueCount:1, retryAfterSeconds:60`；`ask/finish` 返回 200。
+
+### 说明：当前真实探测结果
+- 使用临时账号副本（不污染生产账号）以官方 CLI 1.2.2 WASM 签名 + 官方头集合实测：CN 两个账号、全部模型仍返回 `10605 p4 RESOURCE_LIMIT`，国际版 `*.qoder.sh` 在本机网络下 TLS EOF。说明当前排队属于**账号/模型侧状态**，不是请求头或版本号导致；本次升级确保协议不再因旧版本被降级/视为过期客户端，并补齐了官方租约释放协议。
+
+### 测试与验证
+- 新增回归套件 `tests/_test_issue189_qoder_0612.py`（47 项）：版本/档案、两套请求头、原生身份只读缓存、cli 回退、请求体、网关候选、v3 模型解析、v3+v2 合并、`ask/finish` 编码、`queue/status` 形状与等待逻辑。
+- 旧测试中钉住旧版本号/旧网关顺序的断言同步更新到新版。
+- 全量回归：**180 套件，5546 项检查全部通过**；GitHub Actions `tests` 与 `Build Docker image` 均成功。
+- 镜像：`ghcr.io/shuishuipingan/qoder2api-hub:1.10.10` / `1.10` / `latest`，digest `sha256:a212292540564917e415f847ce3eb006afb8aefda22f3762faf2b828ec29d2eb`，平台 `linux/amd64` + `linux/arm64`。
+
+升级无需迁移。
+
+---
+
 ### 1.10.9 (2026-12-21)
 
 - #184：Chat Completions / Responses 入口的多条 `system` / `developer` 消息按出现顺序用空行合并成一条系统提示词（此前只保留第一条，pydantic-ai 的指令栈会整段丢失）。`QD_MERGE_SYSTEM_MESSAGES=0` / `off` 可回退旧行为；没有系统内容时回退规则不变。
