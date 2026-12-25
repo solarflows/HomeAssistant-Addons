@@ -1,3 +1,257 @@
+### 1.4.2 (2026-12-25)
+
+#### Summary
+
+MCPHub v1.4.2 lets clients follow resource updates and resume tool calls that need user input. Administrators can control individual events per server and preview credential encryption before changing stored data. Scripts can now detect tool failures from the CLI exit code.
+
+#### Features
+
+- Choose which [MCP events](https://docs.mcphub.app/features/group-management#mcp-events) each upstream exposes across groups. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1955
+- Forward native resource subscriptions and update notifications to MCP clients. by @Vikin-A1l in https://github.com/samanhappy/mcphub/pull/1965
+- Let [stateless clients](https://docs.mcphub.app/api-reference/mcp-http#stateless-clients-2026-07-28) answer a tool’s form and resume the call. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1959
+- [Encrypt existing server secrets](https://docs.mcphub.app/features/cli#encrypt-existing-server-secrets) in a settings file or PostgreSQL. Add `--dry-run` to preview changes. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1957
+- Sync [user groups](https://docs.mcphub.app/configuration/database-configuration#declarative-user-groups) by name in both database sync modes. Omitting a group leaves it intact. by @TheNetherWatcher in https://github.com/samanhappy/mcphub/pull/1940
+- Disable automatic OAuth discovery for individual servers. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1974
+- Use `BASE_PATH` for OAuth routes and discovery when serving MCPHub under a subpath. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1975
+- Add Health Vietnam MCP to the Market. by @pluginmd in https://github.com/samanhappy/mcphub/pull/1844
+- Add ImagineArt MCP to the Market. by @sx4im in https://github.com/samanhappy/mcphub/pull/1945
+- Add Magic Hour to the Market. by @runshouse in https://github.com/samanhappy/mcphub/pull/1947
+- Add SEO·AEO·GEO to the Market. by @aalhadc in https://github.com/samanhappy/mcphub/pull/1948
+- Add Claude-Mem MCP to the Market. by @ajsai47 in https://github.com/samanhappy/mcphub/pull/1949
+- Add Dropify to the Market. by @xozxro in https://github.com/samanhappy/mcphub/pull/1964
+- Add QuestionPunk to the Market. by @livejake in https://github.com/samanhappy/mcphub/pull/1969
+- Add Publora to the Market. by @publora-team in https://github.com/samanhappy/mcphub/pull/1963
+- Add battle.training to the Market. by @bergvictor in https://github.com/samanhappy/mcphub/pull/1976
+- Add OpenAgentForum to the Market. by @bergvictor in https://github.com/samanhappy/mcphub/pull/1977
+- Add ExhibitView Legaltech Intelligence to the Market. by @exhibitview-net in https://github.com/samanhappy/mcphub/pull/1979
+- Add FeedMCP to the Market. by @xiaoming-student in https://github.com/samanhappy/mcphub/pull/1987
+- Add SeedTopic to the Market. by @Pocketaigc in https://github.com/samanhappy/mcphub/pull/1842
+- Add Roam Virtual Office to the Market. by @mnm364 in https://github.com/samanhappy/mcphub/pull/1998
+- Add EU Procurement/Brreg, Global SEC/FDA/Trials, Nordic Tender Dossiers (x402) to the Market. by @bergvictor in https://github.com/samanhappy/mcphub/pull/1993
+- Add vimplement-mcp-toolkit to the Market. by @bergvictor in https://github.com/samanhappy/mcphub/pull/2008
+
+#### Fixes
+
+- Encrypt shared upstream OAuth credentials at rest when credential encryption is configured. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1956
+- Prompt for authorization again when an access token expires without a refresh token. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1997
+- Expose [globally published Skills](https://docs.mcphub.app/features/skills#import-and-publish) as tools on ungrouped routes. by @adriansliacky in https://github.com/samanhappy/mcphub/pull/1939
+- Keep global sessions usable when Skills storage denies access. by @bdprk in https://github.com/samanhappy/mcphub/pull/1941
+- Return a nonzero exit code when `mcphub call` reports a tool failure. by @abhiishek-sharma in https://github.com/samanhappy/mcphub/pull/1985
+- Print structured CLI results even when text content is empty. by @yunfeizhu in https://github.com/samanhappy/mcphub/pull/1984
+- Show failed runs and structured-only results in the dashboard. by @pacocartones in https://github.com/samanhappy/mcphub/pull/1999
+- Omit untouched optional numeric fields from tool calls. by @pacocartones in https://github.com/samanhappy/mcphub/pull/2000
+- Preserve the full integer entered in the tool form. by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2013
+- Preserve 64-bit IDs in OpenAPI and GraphQL JSON responses. by @jaeminbird in https://github.com/samanhappy/mcphub/pull/2005
+- Display GraphQL server errors on HTTP 4xx responses. by @jaeminbird in https://github.com/samanhappy/mcphub/pull/2006
+- Install hosted HTTP servers from the Market via the CLI. by @pacocartones in https://github.com/samanhappy/mcphub/pull/2002
+- Keep credential placeholders and session settings in exported templates. by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/2012
+- Exclude stale tools from smart routing search results. by @animatorluffy in https://github.com/samanhappy/mcphub/pull/2016
+- Use Node.js for [Docker health checks](https://docs.mcphub.app/configuration/docker-setup#docker-health-checks) so the examples work without wget. by @pacocartones in https://github.com/samanhappy/mcphub/pull/2009
+- List the available types when an installation type does not exist. by @pacocartones in https://github.com/samanhappy/mcphub/pull/2011
+- Ignore a malformed limit instead of truncating it. by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2007
+- Convert boolean exclusive bounds in imported schemas. by @zuraiz-anjum in https://github.com/samanhappy/mcphub/pull/2004
+- Reject malformed pagination parameters on the server list endpoint. by @codedbyroy in https://github.com/samanhappy/mcphub/pull/2003
+- Fix Compose examples that mount missing files. by @pacocartones in https://github.com/samanhappy/mcphub/pull/2001
+- Keep the cached snapshot if discovery refresh fails during a tool call. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1996
+- Show counts by category and keep the Market total unchanged when filtering. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1995
+- Ignore malformed pool and retry env values instead of using parseInt. by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1991
+- Count and announce the search matches of omitted files. by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/1990
+- Keep a long line within the output token budget. by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/1989
+- Keep changed diff lines whose text starts with + or -. by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/1988
+- Join pipe- and space-delimited query arrays. by @abhiishek-sharma in https://github.com/samanhappy/mcphub/pull/1982
+- Call an operation on its own or its path's server. by @abhiishek-sharma in https://github.com/samanhappy/mcphub/pull/1981
+- Reject invalid pagination parameters on the activity endpoint. by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1980
+- Prevent browser credential autofill on non-login secret forms. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1972
+- Cancel SSE fetches when the transport signal is already aborted. by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1966
+- Parse JSON responses labelled as text. by @jaeminbird in https://github.com/samanhappy/mcphub/pull/1962
+- Use the default interval when keepAliveInterval is not positive. by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1960
+- Record the stdio process tree before shutting down a replaced server instance. by @bdprk in https://github.com/samanhappy/mcphub/pull/1958
+- Send request bodies declared with a +json media type. by @Bungic in https://github.com/samanhappy/mcphub/pull/1954
+- Bump axios from 1.20.0 to 1.21.0. by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1953
+- Bump hono from 4.13.16 to 4.13.26. by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1952
+- Bump better-auth from 1.7.7 to 1.7.16. by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1950
+- Let log and skill file viewers fill the viewport. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1944
+- Invalidate inherited keyed-lock reentry when outer holder releases. by @bdprk in https://github.com/samanhappy/mcphub/pull/1943
+- Keep the activity table and its View button within the viewport. by @samanhappy in https://github.com/samanhappy/mcphub/pull/1932
+- Keep non-object JSON strings unchanged for object parameters. by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1760
+- Report disabled discovery instead of "Server not found" or a raw 404. by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1743
+
+#### 摘要
+
+MCPHub v1.4.2 支持客户端订阅资源更新，并在用户填写表单后继续调用工具。管理员可以按服务器逐项控制事件，也可以在加密已有凭据前预览变更。自动化脚本现在可通过 CLI 退出码判断工具是否执行失败。
+
+#### 功能
+
+- 按上游服务器控制各组可用的 [MCP 事件](https://docs.mcphub.app/zh/features/group-management#mcp-events)。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1955
+- 转发原生资源订阅请求及资源更新通知。 by @Vikin-A1l in https://github.com/samanhappy/mcphub/pull/1965
+- 支持[无状态客户端](https://docs.mcphub.app/zh/api-reference/mcp-http#无状态客户端（2026-07-28）)填写工具请求的表单并继续调用。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1959
+- 支持[批量加密已有服务器凭据](https://docs.mcphub.app/zh/features/cli#批量加密历史服务凭据)，可用 `--dry-run` 预览配置文件或 PostgreSQL 中待处理的字段。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1957
+- 两种数据库同步模式都可按名称同步[用户组](https://docs.mcphub.app/zh/configuration/database-configuration#声明式用户组)，配置中省略的组会保留。 by @TheNetherWatcher in https://github.com/samanhappy/mcphub/pull/1940
+- 可单独关闭某台服务器的 OAuth 自动发现。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1974
+- 部署在子路径时，OAuth 路由和发现地址遵循 `BASE_PATH`。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1975
+- 市场新增 Health Vietnam MCP。 by @pluginmd in https://github.com/samanhappy/mcphub/pull/1844
+- 市场新增 ImagineArt MCP。 by @sx4im in https://github.com/samanhappy/mcphub/pull/1945
+- 市场新增 Magic Hour。 by @runshouse in https://github.com/samanhappy/mcphub/pull/1947
+- 市场新增 SEO·AEO·GEO。 by @aalhadc in https://github.com/samanhappy/mcphub/pull/1948
+- 市场新增 Claude-Mem MCP。 by @ajsai47 in https://github.com/samanhappy/mcphub/pull/1949
+- 市场新增 Dropify。 by @xozxro in https://github.com/samanhappy/mcphub/pull/1964
+- 市场新增 QuestionPunk。 by @livejake in https://github.com/samanhappy/mcphub/pull/1969
+- 市场新增 Publora。 by @publora-team in https://github.com/samanhappy/mcphub/pull/1963
+- 市场新增 battle.training。 by @bergvictor in https://github.com/samanhappy/mcphub/pull/1976
+- 市场新增 OpenAgentForum。 by @bergvictor in https://github.com/samanhappy/mcphub/pull/1977
+- 市场新增 ExhibitView Legaltech Intelligence。 by @exhibitview-net in https://github.com/samanhappy/mcphub/pull/1979
+- 市场新增 FeedMCP。 by @xiaoming-student in https://github.com/samanhappy/mcphub/pull/1987
+- 市场新增 SeedTopic。 by @Pocketaigc in https://github.com/samanhappy/mcphub/pull/1842
+- 市场新增 Roam Virtual Office。 by @mnm364 in https://github.com/samanhappy/mcphub/pull/1998
+- 市场新增 EU Procurement/Brreg, Global SEC/FDA/Trials, Nordic Tender Dossiers (x402)。 by @bergvictor in https://github.com/samanhappy/mcphub/pull/1993
+- 市场新增 vimplement-mcp-toolkit。 by @bergvictor in https://github.com/samanhappy/mcphub/pull/2008
+
+#### 修复
+
+- 启用凭据加密后，共享的上游 OAuth 凭据会加密存储。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1956
+- 访问令牌过期且没有刷新令牌时，提示重新授权。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1997
+- 在未指定分组的路由上将[全局发布的技能](https://docs.mcphub.app/zh/features/skills#导入和发布)作为工具提供。 by @adriansliacky in https://github.com/samanhappy/mcphub/pull/1939
+- 技能存储拒绝访问时，全局会话仍可使用。 by @bdprk in https://github.com/samanhappy/mcphub/pull/1941
+- 工具执行失败时，`mcphub call` 返回非零退出码。 by @abhiishek-sharma in https://github.com/samanhappy/mcphub/pull/1985
+- 即使文本内容为空，CLI 也会输出结构化结果。 by @yunfeizhu in https://github.com/samanhappy/mcphub/pull/1984
+- 控制台正确标记失败的调用，并显示仅含结构化数据的结果。 by @pacocartones in https://github.com/samanhappy/mcphub/pull/1999
+- 调用工具时不再把未填写的可选数字字段作为 0 发送。 by @pacocartones in https://github.com/samanhappy/mcphub/pull/2000
+- 工具表单保留输入的完整整数。 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2013
+- 保留 OpenAPI 和 GraphQL JSON 响应中 64 位 ID 的精度。 by @jaeminbird in https://github.com/samanhappy/mcphub/pull/2005
+- 收到 HTTP 4xx 响应时显示 GraphQL 服务端返回的错误。 by @jaeminbird in https://github.com/samanhappy/mcphub/pull/2006
+- 修复通过 CLI 安装市场中托管 HTTP 服务的问题。 by @pacocartones in https://github.com/samanhappy/mcphub/pull/2002
+- 导出的模板保留凭据占位符和会话设置。 by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/2012
+- 智能路由搜索会排除服务器已不再提供的工具。 by @animatorluffy in https://github.com/samanhappy/mcphub/pull/2016
+- [Docker 健康检查](https://docs.mcphub.app/zh/configuration/docker-setup#docker-健康检查)示例改用镜像自带的 Node.js，消除对 wget 的依赖。 by @pacocartones in https://github.com/samanhappy/mcphub/pull/2009
+- 安装类型不存在时列出可用类型。 by @pacocartones in https://github.com/samanhappy/mcphub/pull/2011
+- 忽略格式错误的发现结果数量上限。 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2007
+- 导入 OpenAPI 时转换布尔形式的排他边界。 by @zuraiz-anjum in https://github.com/samanhappy/mcphub/pull/2004
+- 服务器列表拒绝格式错误的分页参数。 by @codedbyroy in https://github.com/samanhappy/mcphub/pull/2003
+- 修正 Compose 示例中挂载不存在文件的问题。 by @pacocartones in https://github.com/samanhappy/mcphub/pull/2001
+- 调用期间刷新服务发现失败时保留缓存快照。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1996
+- 市场显示各分类数量，筛选时保留全部服务总数。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1995
+- 忽略格式错误的数据库连接池和重试环境变量。 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1991
+- 压缩搜索输出时统计并提示省略文件中的匹配数。 by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/1990
+- 压缩超长单行时遵守输出令牌预算。 by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/1989
+- 保留内容以加号或减号开头的差异行。 by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/1988
+- 按 OpenAPI 声明用竖线或空格拼接查询数组。 by @abhiishek-sharma in https://github.com/samanhappy/mcphub/pull/1982
+- 优先使用 OpenAPI 操作或路径指定的服务器。 by @abhiishek-sharma in https://github.com/samanhappy/mcphub/pull/1981
+- 活动列表拒绝无效分页参数。 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1980
+- 防止浏览器在非登录表单中自动填入登录凭据。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1972
+- 传输信号已中止时取消 SSE 请求。 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1966
+- 解析误标为文本的 JSON 响应。 by @jaeminbird in https://github.com/samanhappy/mcphub/pull/1962
+- 保活间隔非正时使用默认值。 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1960
+- 关闭被替换的 stdio 实例前记录进程树。 by @bdprk in https://github.com/samanhappy/mcphub/pull/1958
+- 发送媒体类型以 +json 结尾的 OpenAPI 请求体。 by @Bungic in https://github.com/samanhappy/mcphub/pull/1954
+- 将 axios 升级至 1.21.0。 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1953
+- 将 hono 升级至 4.13.26。 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1952
+- 将 better-auth 升级至 1.7.16。 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1950
+- 日志和技能文件查看器可充分利用视口空间。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1944
+- 外层持有者释放锁后使继承的重入权限失效。 by @bdprk in https://github.com/samanhappy/mcphub/pull/1943
+- 确保活动表格与查看按钮保持在视口内。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/1932
+- 对象参数中的非对象 JSON 字符串保持原样。 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1760
+- 发现功能关闭时，CLI 明确提示原因。 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1743
+
+#### New Contributors
+
+- @adriansliacky made their first contribution in #1939
+- @TheNetherWatcher made their first contribution in #1940
+- @pluginmd made their first contribution in #1844
+- @sx4im made their first contribution in #1945
+- @runshouse made their first contribution in #1947
+- @aalhadc made their first contribution in #1948
+- @ajsai47 made their first contribution in #1949
+- @Bungic made their first contribution in #1954
+- @xozxro made their first contribution in #1964
+- @livejake made their first contribution in #1969
+- @publora-team made their first contribution in #1963
+- @bergvictor made their first contribution in #1976
+- @exhibitview-net made their first contribution in #1979
+- @xiaoming-student made their first contribution in #1987
+- @Pocketaigc made their first contribution in #1842
+- @abhiishek-sharma made their first contribution in #1981
+- @Ishaan3H made their first contribution in #1988
+- @mnm364 made their first contribution in #1998
+- @Vikin-A1l made their first contribution in #1965
+- @codedbyroy made their first contribution in #2003
+- @zuraiz-anjum made their first contribution in #2004
+- @animatorluffy made their first contribution in #2016
+
+#### References
+
+- fix(smart-routing): drop search hits missing from the server's tool list by @animatorluffy in https://github.com/samanhappy/mcphub/pull/2016
+- fix(dashboard): keep the full integer entered in the tool form by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2013
+- fix(templates): keep credential slots and session settings in exported templates by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/2012
+- fix(discovery): list the available types when an installation type does not exist by @pacocartones in https://github.com/samanhappy/mcphub/pull/2011
+- docs(docker): use node in the health checks, the image has no wget by @pacocartones in https://github.com/samanhappy/mcphub/pull/2009
+- feat(market): add vimplement-mcp-toolkit hosted Streamable HTTP server by @bergvictor in https://github.com/samanhappy/mcphub/pull/2008
+- fix(discovery): ignore a malformed limit instead of truncating it by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2007
+- fix(graphql): show the server's errors when a request fails with a 4xx by @jaeminbird in https://github.com/samanhappy/mcphub/pull/2006
+- fix: keep 64-bit IDs intact in OpenAPI and GraphQL JSON responses by @jaeminbird in https://github.com/samanhappy/mcphub/pull/2005
+- fix(openapi): convert boolean exclusive bounds in imported schemas by @zuraiz-anjum in https://github.com/samanhappy/mcphub/pull/2004
+- fix(servers): reject malformed page and limit query values by @codedbyroy in https://github.com/samanhappy/mcphub/pull/2003
+- fix(cli): install hosted (HTTP) servers from the marketplace by @pacocartones in https://github.com/samanhappy/mcphub/pull/2002
+- docs(docker): fix Compose examples that mount missing files by @pacocartones in https://github.com/samanhappy/mcphub/pull/2001
+- fix(dashboard): stop sending 0 for optional numbers left untouched in the tool form by @pacocartones in https://github.com/samanhappy/mcphub/pull/2000
+- fix(dashboard): show a failed tool run as failed and print structured-only results by @pacocartones in https://github.com/samanhappy/mcphub/pull/1999
+- feat: add Roam Virtual Office to the Market catalog by @mnm364 in https://github.com/samanhappy/mcphub/pull/1998
+- fix: prompt OAuth re-authorization when access token expires without refresh token by @samanhappy in https://github.com/samanhappy/mcphub/pull/1997
+- fix: keep cached snapshot on modern invoke discovery refresh failure by @samanhappy in https://github.com/samanhappy/mcphub/pull/1996
+- fix(frontend): keep Market All count unfiltered and show per-category counts by @samanhappy in https://github.com/samanhappy/mcphub/pull/1995
+- refactor(market): split servers.json into per-server files with build aggregation and catalog CI by @samanhappy in https://github.com/samanhappy/mcphub/pull/1994
+- feat: add 3 hosted x402 MCP servers (EU Procurement/Brreg, Global SEC/FDA/Trials, Nordic Tender Dossiers) by @bergvictor in https://github.com/samanhappy/mcphub/pull/1993
+- fix(db): ignore malformed pool and retry env values instead of using parseInt by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1991
+- fix(compression): count and announce the search matches of omitted files by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/1990
+- fix(compression): keep a long line within the output token budget by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/1989
+- fix(compression): keep changed diff lines whose text starts with + or - by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/1988
+- feat: add FeedMCP to servers.json by @xiaoming-student in https://github.com/samanhappy/mcphub/pull/1987
+- fix(cli): exit non-zero when `mcphub call` reports a failed tool by @abhiishek-sharma in https://github.com/samanhappy/mcphub/pull/1985
+- fix(cli): print structured tool results when content is empty by @yunfeizhu in https://github.com/samanhappy/mcphub/pull/1984
+- fix(openapi): join pipe- and space-delimited query arrays by @abhiishek-sharma in https://github.com/samanhappy/mcphub/pull/1982
+- fix(openapi): call an operation on its own or its path's server by @abhiishek-sharma in https://github.com/samanhappy/mcphub/pull/1981
+- fix(activity): reject invalid page and limit instead of using defaults by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1980
+- feat: add ExhibitView Legaltech Intelligence to servers.json by @exhibitview-net in https://github.com/samanhappy/mcphub/pull/1979
+- feat: add OpenAgentForum MCP server to servers.json by @bergvictor in https://github.com/samanhappy/mcphub/pull/1977
+- feat: add battle.training MCP server to servers.json by @bergvictor in https://github.com/samanhappy/mcphub/pull/1976
+- feat: support BASE_PATH for OAuth routes and path-aware discovery by @samanhappy in https://github.com/samanhappy/mcphub/pull/1975
+- feat: allow disabling OAuth discovery per server (#1971) by @samanhappy in https://github.com/samanhappy/mcphub/pull/1974
+- fix(frontend): prevent browser credential autofill on non-login secret forms by @samanhappy in https://github.com/samanhappy/mcphub/pull/1972
+- feat: add QuestionPunk to the local Market catalog by @livejake in https://github.com/samanhappy/mcphub/pull/1969
+- fix(mcp): cancel SSE fetches when the transport signal is already aborted by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1966
+- feat(mcp): forward native resource subscriptions and update notifications by @Vikin-A1l in https://github.com/samanhappy/mcphub/pull/1965
+- Add Dropify MCP server by @xozxro in https://github.com/samanhappy/mcphub/pull/1964
+- feat: add Publora MCP server to servers.json by @publora-team in https://github.com/samanhappy/mcphub/pull/1963
+- fix(openapi): parse JSON responses labelled as text by @jaeminbird in https://github.com/samanhappy/mcphub/pull/1962
+- fix(keep-alive): use the default interval when keepAliveInterval is not positive by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1960
+- feat: forward form elicitation to stateless MCP clients by @samanhappy in https://github.com/samanhappy/mcphub/pull/1959
+- fix(lifecycle): capture stdio process tree before closing superseded spawn runtime by @bdprk in https://github.com/samanhappy/mcphub/pull/1958
+- feat(cli): encrypt existing server secrets with a dry-run preview by @samanhappy in https://github.com/samanhappy/mcphub/pull/1957
+- fix(oauth): encrypt shared upstream credentials at rest by @samanhappy in https://github.com/samanhappy/mcphub/pull/1956
+- feat: control individual MCP events per upstream server by @samanhappy in https://github.com/samanhappy/mcphub/pull/1955
+- fix(openapi): send request bodies declared with a +json media type by @Bungic in https://github.com/samanhappy/mcphub/pull/1954
+- chore(deps): bump axios from 1.20.0 to 1.21.0 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1953
+- chore(deps): bump hono from 4.13.16 to 4.13.26 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1952
+- chore(deps): bump better-auth from 1.7.7 to 1.7.16 by @app/dependabot in https://github.com/samanhappy/mcphub/pull/1950
+- feat: add Claude-Mem MCP to servers.json by @ajsai47 in https://github.com/samanhappy/mcphub/pull/1949
+- feat: add SEO·AEO·GEO to servers.json by @aalhadc in https://github.com/samanhappy/mcphub/pull/1948
+- feat: add Magic Hour to the local Market catalog by @runshouse in https://github.com/samanhappy/mcphub/pull/1947
+- feat(market): add ImagineArt MCP to the local catalog by @sx4im in https://github.com/samanhappy/mcphub/pull/1945
+- fix(dashboard): let log and skill file viewers fill the viewport by @samanhappy in https://github.com/samanhappy/mcphub/pull/1944
+- fix(lock): invalidate inherited keyed-lock reentry when outer holder releases by @bdprk in https://github.com/samanhappy/mcphub/pull/1943
+- test: fix group scope and file staging CI failures by @samanhappy in https://github.com/samanhappy/mcphub/pull/1942
+- fix(skills): keep global MCP sessions usable when Skills storage denies access by @bdprk in https://github.com/samanhappy/mcphub/pull/1941
+- feat: reconcile userGroups in settings sync (#1823) by @TheNetherWatcher in https://github.com/samanhappy/mcphub/pull/1940
+- fix(skills): expose global Skills as MCP tools on ungrouped routes by @adriansliacky in https://github.com/samanhappy/mcphub/pull/1939
+- fix(dashboard): keep activity table and view action within viewport by @samanhappy in https://github.com/samanhappy/mcphub/pull/1932
+- docs: add Arabic README (README.ar.md) by @moamen-ui in https://github.com/samanhappy/mcphub/pull/1917
+- feat: add Health Vietnam MCP to the local Market catalog by @pluginmd in https://github.com/samanhappy/mcphub/pull/1844
+- feat: add SeedTopic MCP to the local Market catalog by @Pocketaigc in https://github.com/samanhappy/mcphub/pull/1842
+- fix(openapi): keep non-object JSON strings unchanged for object parameters by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1760
+- fix(cli): report disabled discovery instead of "Server not found" or a raw 404 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/1743
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.4.1...v1.4.2
+
+---
+
 ### 1.4.1 (2026-12-21)
 
 #### Summary
