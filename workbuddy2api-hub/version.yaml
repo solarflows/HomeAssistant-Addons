@@ -1,5 +1,5 @@
 # workbuddy2api-hub 版本检查配置
-version: "2.8.8"
+version: "2.8.9"
 source: github
 repo: niyouqianma/workbuddy2api-hub
 build_args:
@@ -9,5 +9,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: "22.0.0"
-  file_sha: "44dff4a3979c973c693fecf0dc6dba2be927fcd2"
+  file_sha: "2680a01505d1d99e2c7ad297da71705b9b891c5e"
   build_num: 0
