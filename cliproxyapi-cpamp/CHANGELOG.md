@@ -1,3 +1,33 @@
+### 8.1.39-1.14.14 (2026-12-27)
+
+#### Changelog
+
+- fix(auth): back off proportionally when proactive refreshes cannot extend token expiry (91168178b)
+- perf(translator): cache Antigravity stream tool-name maps once per stream (187a335d3)
+- fix(responses): close stale WS session and keep plugin prewarm local on HTTP fallback (cee201df9)
+- fix(responses): renumber sequence_number after filtering private stream events (edad474f6)
+- feat(management): return auth_id from v8 oauth status for claude, antigravity, and devin (cccfc44d1)
+- fix(codex): omit Connection: close on isolated HTTP/1.1 refresh transport (a1b052066)
+- fix(auth): prevent no-op refresh for Claude credentials without refresh tokens (987252cfc)
+- fix(translator): unlock registry before invoking token count callback (2d1c17cc6)
+- feat(translator): expose standard OpenAI Responses registry in builtin SDK package (c1748b220)
+- fix(claude): align cloaked request top-level key order with native Claude Code (18107b36f)
+- refactor(auth): centralize refresh eligibility in credential check (db67acdac)
+- feat(auth): allow plugin renewal of owned credentials (de55e21bd)
+- feat(sdk): add injectable model catalog source (c98cb68ac)
+- refactor(sdk): extract model catalog publication to sdk (8403b26bc)
+- refactor(antigravity): centralize account-track handling in sdk (86f3327eb)
+- fix(antigravity): allow account track on configured proxy (e87fbc62e)
+- fix(antigravity): fix onboarding track and alias grants (76f546d37)
+- Merge pull request #9371 from router-for-me/sdk (20412b44b)
+- fix(gemini): isolate server-side tool thought signatures from functionCall replay (3fd0027da)
+
+
+#### What's Changed
+* feat(sdk): expose shared auth refresh and model catalog rules by @hkfires in https://github.com/router-for-me/CLIProxyAPI/pull/9371
+
+---
+
 ### 8.1.38-1.14.14 (2026-12-25)
 
 #### Changelog
