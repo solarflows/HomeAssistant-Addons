@@ -1,3 +1,44 @@
+### 2.9.1 (2026-12-27)
+
+- **修复 `device_token_file` 的 1KB 上限导致完整 `v3:` 令牌被静默拒收（合入 PR #265，关闭 #264）**：官方 `native/turing-sdk` 生成的完整 `v3:` 设备令牌实测 **1054–1250 字节**，Python 与 Go 双内核上限统一从 `1024` 放宽到 **`4096` 字节**（读文件预留 64B 换行余量），并严格校验**单行可见 ASCII**（`0x21..0x7e`）。
+- **`X-Device-Token` 五层优先级、按号目录与双内核 5s 热读（Python + Go）**：
+  1. 按号 HTTP 推送（`PUT /settings/device-token/accounts/<uid>`）
+  2. `upstream.device_token_file`（单文件热读；或**按号目录** `<dir>/<uid>.txt` → `<dir>/<uid>`，**缺号严格不回退全局**防串号；OAuth 登录发起读 `default.txt`）
+  3. 全局 HTTP 推送（`PUT /settings/device-token`）
+  4. 账号凭据 JSON 中的 `deviceToken`
+  5. 全局静态 `upstream.device_token`（存在按号推送且无全局推送时，已知 `uid` 不回退本项）
+  - 缓存 TTL 从 `60s` 缩短为 **`5s`**；Go `deep_engine.go` 与 `deep_media.go` 在出站前按 `5s` 缓存动态刷新 `X-Device-Token`；`POST /settings/device-token/reload` 保持仅面板会话可调。
+- **双内核共享 HTTP 推送 API（免挂文件 / 跨机直推）**：新增 `GET / PUT / DELETE /settings/device-token` 及 `/settings/device-token/accounts/<uid>`（支持面板会话 `X-Panel-Token` 或 `Authorization: Bearer <api_key>`，请求体上限 16 KiB，`ttl_seconds` `0..86400`，最多 2048 个按号条目，删号自动清理）；推送状态原子写入账号目录下 `0600` 权限 `.wb-device-tokens.state`（已排除出备份导出，绝不写入 `settings.json`），状态查询仅返回脱敏摘要。
+- **外部供给脚本与文档升级**：新增零依赖 [`scripts/device-token/generate.cjs`](https://github.com/niyouqianma/workbuddy2api-hub/blob/main/scripts/device-token/generate.cjs)（支持 `--out` 原子写文件与 `--push` 直推 API，Windows 可直接通过 `ELECTRON_RUN_AS_NODE=1` 运行，仅输出长度不打印正文；不内置任何官方闭源二进制），并同步更新 [**docs/DEVICE-TOKEN.md**](https://github.com/niyouqianma/workbuddy2api-hub/blob/main/docs/DEVICE-TOKEN.md) 与看板「设备 Token 文件」脱敏状态展示。
+- **修复跨日测试红灯**：`tests/_test_checkin_state.py` 改用 `wb_time.strftime("%Y-%m-%d")` 替代硬编码日期。
+- **测试**：全套 412 个套件（309 Python + 103 JS）与 Go 全量测试全部通过。
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `WorkBuddy2API-windows-x64-v2.9.1.zip`
+  - Windows x64 整理版，解压后运行 WorkBuddy2API.exe，自带 Python 运行时。
+
+- `workbuddy2api-hub-v2.9.1.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - Windows x64 自带运行时，macOS / Linux 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.9.1-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.9.1-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.9.0 (2026-12-26)
 
 - **合入社区 PR #259、#260、#261、#263**：
