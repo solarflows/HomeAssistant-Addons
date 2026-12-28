@@ -1,3 +1,178 @@
+### 1.4.3 (2026-12-28)
+
+#### Summary
+
+MCPHub v1.4.3 introduces route servers that present compatible upstreams behind one tool surface and select a target with `X-MCP-Route`. It adds opt-in OAuth credential hashing and replay protection, resource-update event bridging, richer capability visibility across the dashboard and Market, declarative CIDR synchronization, Korean localization, and 13 new Market servers. The release also improves OpenAPI compliance, route parameter handling, imports, and CLI behavior.
+
+#### Features
+
+- Combine compatible upstreams into a route server, select a member per request with `X-MCP-Route`, and re-check compatibility from the dashboard. by @samanhappy in https://github.com/samanhappy/mcphub/pull/2014
+- Reconcile a [declarative upstream CIDR allowlist](https://docs.mcphub.app/configuration/database-configuration#declarative-upstream-cidr-allowlist) at startup with `MCPHUB_SETTINGS_SYNC_ALLOWED_CIDRS=true`. by @vitaliytv in https://github.com/samanhappy/mcphub/pull/1728
+- After upgrading every instance, opt in to [SHA-256 hashing of built-in OAuth client secrets and tokens](https://docs.mcphub.app/configuration/replicas#hash-oauth-credentials-after-an-upgrade) for credential storage. by @samanhappy in https://github.com/samanhappy/mcphub/pull/2018
+- Revoke the whole OAuth grant family when a refresh token or authorization code is replayed. by @samanhappy in https://github.com/samanhappy/mcphub/pull/2037
+- Show upstream App, Skills and Events capabilities on server cards, with read-only Skills and Events catalogs and App markers on tools. by @samanhappy in https://github.com/samanhappy/mcphub/pull/2019
+- Show capability badges in Market cards and detail pages, and filter hosted servers by MCP App, Skills or Events. by @samanhappy in https://github.com/samanhappy/mcphub/pull/2035
+- Bridge native resource subscriptions to an opt-in [`resource.updated` event](https://docs.mcphub.app/features/group-management#resource-change-notifications) for streaming and Webhook delivery. by @Vikin-A1l in https://github.com/samanhappy/mcphub/pull/2043
+- Prioritize connection fields in the server form and collapse optional metadata. by @samanhappy in https://github.com/samanhappy/mcphub/pull/2034
+- Add a Korean dashboard locale and Korean README. by @hicucu in https://github.com/samanhappy/mcphub/pull/2075
+- Add MartLLM to the local Market catalog. by @al-global-tech in https://github.com/samanhappy/mcphub/pull/2017
+- Add Depot to the Market catalog. by @garrett-serviss in https://github.com/samanhappy/mcphub/pull/2025
+- Add the ForAgent remote MCP server with OAuth 2.1 personal authorization. by @seankwon816 in https://github.com/samanhappy/mcphub/pull/2029
+- Add the hosted whichprogram MCP server to the Market. by @blogmojo in https://github.com/samanhappy/mcphub/pull/2045
+- Add Gradually AI Benchmarks to the Market. by @blogmojo in https://github.com/samanhappy/mcphub/pull/2050
+- Add the Chroma Audio remote MCP server to the Market. by @haidood in https://github.com/samanhappy/mcphub/pull/2052
+- Add Carbium to the Market catalog. by @itsmodsiw in https://github.com/samanhappy/mcphub/pull/2056
+- Add the AgentsChat MCP server to the Market. by @swswordholy-tech in https://github.com/samanhappy/mcphub/pull/2060
+- Add the hosted Warmr MCP server to the Market. by @krug-mikhail in https://github.com/samanhappy/mcphub/pull/2061
+- Add the hosted HaryAI MCP server to the Market. by @sunsiyuan in https://github.com/samanhappy/mcphub/pull/2064
+- Add the hosted NeurLead AI CRM and Neuro Home MCP servers to the Market. by @mybotbestagent-maker in https://github.com/samanhappy/mcphub/pull/2071
+- Add Studio Router to the Market catalog. by @r-sargento in https://github.com/samanhappy/mcphub/pull/2076
+
+#### Fixes
+
+- Complete route server support across runtime paths. by @samanhappy in https://github.com/samanhappy/mcphub/pull/2030
+- Close authorization and re-check gaps for route servers. by @samanhappy in https://github.com/samanhappy/mcphub/pull/2028
+- Preserve route servers in templates and support them in batch creation and JSON import. by @samanhappy in https://github.com/samanhappy/mcphub/pull/2036
+- Parse OAuth consent resource URLs using public installation URLs and routing rules. by @samanhappy in https://github.com/samanhappy/mcphub/pull/2024
+- Keep OAuth credential hashing opt-in for this release so existing replicas can upgrade and roll back before conversion. by @samanhappy in https://github.com/samanhappy/mcphub/pull/2026
+- Redeem upstream OAuth callbacks through a live guarded transport. by @samanhappy in https://github.com/samanhappy/mcphub/pull/2041
+- Serialize [OpenAPI query objects](https://docs.mcphub.app/api-reference/openapi#tool-execution) using their declared style. by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/2031
+- Export [tool schemas](https://docs.mcphub.app/api-reference/openapi#tool-conversion-logic) as valid OpenAPI 3.0. by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/2032
+- Stop double-decoding the server name in OpenAPI routes. by @bdprk in https://github.com/samanhappy/mcphub/pull/2047
+- Omit null header arguments from [OpenAPI tool calls](https://docs.mcphub.app/api-reference/openapi#tool-execution). by @kabiirmathur in https://github.com/samanhappy/mcphub/pull/2059
+- Stop double-decoding server route parameters. by @bdprk in https://github.com/samanhappy/mcphub/pull/2046
+- Stop double-decoding server names when getting prompts. by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2039
+- Keep group instructions, aliases and pinned tools in exported templates. by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/2020
+- Connect servers immediately after template import. by @samanhappy in https://github.com/samanhappy/mcphub/pull/2038
+- Accept documented server fields in dashboard JSON import. by @dholakashyap in https://github.com/samanhappy/mcphub/pull/2055
+- Fill CLI install placeholders and warn when a value is missing. by @pacocartones in https://github.com/samanhappy/mcphub/pull/2010
+- Reject `mcphub servers toggle` when both `--on` and `--off` are supplied. by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2022
+- Honor `--enabled` and `--disabled` when adding a server through the CLI. by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2070
+- Run full embedding resyncs independently of the user who triggered them. by @samanhappy in https://github.com/samanhappy/mcphub/pull/2033
+- Require decimal digits for the discovery `limit` query parameter. by @codedbyroy in https://github.com/samanhappy/mcphub/pull/2051
+- Preserve built-in prompt and resource IDs when update bodies include `id`. by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2062
+
+#### 摘要
+
+MCPHub v1.4.3 新增路由服务器，可将兼容的上游服务统一为一套工具接口，并通过 `X-MCP-Route` 选择目标。此版本还加入可选的 OAuth 凭据哈希与重放保护、资源更新事件桥接、控制台和市场的能力展示、声明式 CIDR 同步、韩语本地化，以及 13 个新的市场服务器，同时改进 OpenAPI 兼容性、路由参数处理、导入和 CLI 行为。
+
+#### 功能
+
+- 将兼容的上游服务组合为路由服务器，通过 `X-MCP-Route` 按请求选择成员，并可在控制台重新检查兼容性。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/2014
+- 设置 `MCPHUB_SETTINGS_SYNC_ALLOWED_CIDRS=true` 后，在启动时同步[声明式上游 CIDR 允许列表](https://docs.mcphub.app/zh/configuration/database-configuration#声明式上游-cidr-允许列表)。 by @vitaliytv in https://github.com/samanhappy/mcphub/pull/1728
+- 升级所有实例后，可选择将[内置 OAuth 客户端密钥和令牌以 SHA-256 哈希形式存储](https://docs.mcphub.app/zh/configuration/replicas#升级后启用-oauth-凭据哈希)。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/2018
+- 检测到刷新令牌或授权码重放时，撤销整个 OAuth 授权族。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/2037
+- 服务器卡片展示上游 App、Skills 和 Events 能力，提供只读 Skills 与 Events 目录，并为相关工具标记 App。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/2019
+- 市场卡片和详情页展示能力徽章，并支持按 MCP App、Skills 或 Events 筛选托管服务器。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/2035
+- 将原生资源订阅桥接为可选启用的 [`resource.updated` 事件](https://docs.mcphub.app/zh/features/group-management#资源变更通知)，支持流式和 Webhook 投递。 by @Vikin-A1l in https://github.com/samanhappy/mcphub/pull/2043
+- 服务器表单优先展示连接字段，并折叠可选元数据。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/2034
+- 新增韩语控制台语言及韩语 README。 by @hicucu in https://github.com/samanhappy/mcphub/pull/2075
+- 本地市场新增 MartLLM。 by @al-global-tech in https://github.com/samanhappy/mcphub/pull/2017
+- 市场新增 Depot。 by @garrett-serviss in https://github.com/samanhappy/mcphub/pull/2025
+- 市场新增支持 OAuth 2.1 个人授权的 ForAgent 远程 MCP 服务器。 by @seankwon816 in https://github.com/samanhappy/mcphub/pull/2029
+- 市场新增托管的 whichprogram MCP 服务器。 by @blogmojo in https://github.com/samanhappy/mcphub/pull/2045
+- 市场新增 Gradually AI Benchmarks。 by @blogmojo in https://github.com/samanhappy/mcphub/pull/2050
+- 市场新增 Chroma Audio 远程 MCP 服务器。 by @haidood in https://github.com/samanhappy/mcphub/pull/2052
+- 市场新增 Carbium。 by @itsmodsiw in https://github.com/samanhappy/mcphub/pull/2056
+- 市场新增 AgentsChat MCP 服务器。 by @swswordholy-tech in https://github.com/samanhappy/mcphub/pull/2060
+- 市场新增托管的 Warmr MCP 服务器。 by @krug-mikhail in https://github.com/samanhappy/mcphub/pull/2061
+- 市场新增托管的 HaryAI MCP 服务器。 by @sunsiyuan in https://github.com/samanhappy/mcphub/pull/2064
+- 市场新增托管的 NeurLead AI CRM 和 Neuro Home MCP 服务器。 by @mybotbestagent-maker in https://github.com/samanhappy/mcphub/pull/2071
+- 市场新增 Studio Router。 by @r-sargento in https://github.com/samanhappy/mcphub/pull/2076
+
+#### 修复
+
+- 补齐路由服务器在各运行路径中的支持。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/2030
+- 修复路由服务器授权和重新检查中的缺口。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/2028
+- 模板保留路由服务器配置，批量创建和 JSON 导入支持路由服务器。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/2036
+- 按公开安装地址和路由规则解析 OAuth 同意页的资源 URL。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/2024
+- 本版本继续默认关闭 OAuth 凭据哈希，便于现有副本在转换前完成升级和回滚。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/2026
+- 上游 OAuth 回调通过仍有效且受保护的传输完成兑换。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/2041
+- 按声明的样式序列化 [OpenAPI 查询对象](https://docs.mcphub.app/zh/api-reference/openapi#工具执行)。 by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/2031
+- 导出的[工具 schema](https://docs.mcphub.app/zh/api-reference/openapi#工具转换逻辑) 符合 OpenAPI 3.0。 by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/2032
+- OpenAPI 路由不再重复解码服务器名称。 by @bdprk in https://github.com/samanhappy/mcphub/pull/2047
+- [OpenAPI 工具调用](https://docs.mcphub.app/zh/api-reference/openapi#工具执行)不再发送值为 null 的请求头参数。 by @kabiirmathur in https://github.com/samanhappy/mcphub/pull/2059
+- 服务器路由参数不再被重复解码。 by @bdprk in https://github.com/samanhappy/mcphub/pull/2046
+- 获取提示词时不再重复解码服务器名称。 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2039
+- 导出的模板保留分组说明、别名和固定工具。 by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/2020
+- 模板导入后立即连接服务器。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/2038
+- 控制台 JSON 导入接受文档中列出的服务器字段。 by @dholakashyap in https://github.com/samanhappy/mcphub/pull/2055
+- CLI 安装时填充占位符，并在缺少值时发出警告。 by @pacocartones in https://github.com/samanhappy/mcphub/pull/2010
+- 同时提供 `--on` 和 `--off` 时，`mcphub servers toggle` 会拒绝执行。 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2022
+- CLI 添加服务器时遵循 `--enabled` 和 `--disabled`。 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2070
+- 完整嵌入重新同步独立于触发用户运行。 by @samanhappy in https://github.com/samanhappy/mcphub/pull/2033
+- 发现接口的 `limit` 查询参数仅接受十进制数字。 by @codedbyroy in https://github.com/samanhappy/mcphub/pull/2051
+- 更新请求体包含 `id` 时，保留内置提示词和资源的 ID。 by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2062
+
+#### New Contributors
+
+- @al-global-tech made their first contribution in #2017
+- @garrett-serviss made their first contribution in #2025
+- @seankwon816 made their first contribution in #2029
+- @itsmodsiw made their first contribution in #2056
+- @haidood made their first contribution in #2052
+- @blogmojo made their first contribution in #2050
+- @swswordholy-tech made their first contribution in #2060
+- @krug-mikhail made their first contribution in #2061
+- @sunsiyuan made their first contribution in #2064
+- @luxiaoyu070 made their first contribution in #2063
+- @mybotbestagent-maker made their first contribution in #2071
+- @r-sargento made their first contribution in #2076
+- @hicucu made their first contribution in #2075
+- @kabiirmathur made their first contribution in #2059
+- @dholakashyap made their first contribution in #2055
+
+#### References
+
+- fix: add .qoder to .gitignore by @samanhappy in https://github.com/samanhappy/mcphub/pull/2079
+- feat: add Studio Router to the Market catalog by @r-sargento in https://github.com/samanhappy/mcphub/pull/2076
+- feat(i18n): add Korean locale and README by @hicucu in https://github.com/samanhappy/mcphub/pull/2075
+- feat(market): add the hosted NeurLead AI CRM and Neuro Home MCP servers by @mybotbestagent-maker in https://github.com/samanhappy/mcphub/pull/2071
+- fix(cli): honor --enabled and --disabled when adding a server by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2070
+- feat(market): add the hosted HaryAI MCP server by @sunsiyuan in https://github.com/samanhappy/mcphub/pull/2064
+- docs: restore the Local Development link in the README by @luxiaoyu070 in https://github.com/samanhappy/mcphub/pull/2063
+- fix(builtin): keep prompt and resource ids when an update body includes id by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2062
+- feat(market): add the hosted Warmr MCP server by @krug-mikhail in https://github.com/samanhappy/mcphub/pull/2061
+- feat(market): add AgentsChat MCP server by @swswordholy-tech in https://github.com/samanhappy/mcphub/pull/2060
+- fix(openapi): leave out header arguments sent as null by @kabiirmathur in https://github.com/samanhappy/mcphub/pull/2059
+- feat: add Carbium to the Market catalog by @itsmodsiw in https://github.com/samanhappy/mcphub/pull/2056
+- fix(dashboard): accept documented server fields in JSON import by @dholakashyap in https://github.com/samanhappy/mcphub/pull/2055
+- feat(market): add Chroma Audio remote MCP server by @haidood in https://github.com/samanhappy/mcphub/pull/2052
+- fix(discovery): require decimal digits for limit query param by @codedbyroy in https://github.com/samanhappy/mcphub/pull/2051
+- feat(market): add Gradually AI Benchmarks by @blogmojo in https://github.com/samanhappy/mcphub/pull/2050
+- fix(controllers): stop double-decoding serverName route param in openApiController by @bdprk in https://github.com/samanhappy/mcphub/pull/2047
+- fix(controllers): stop double-decoding route params in serverController by @bdprk in https://github.com/samanhappy/mcphub/pull/2046
+- feat(market): add the hosted whichprogram MCP server by @blogmojo in https://github.com/samanhappy/mcphub/pull/2045
+- feat(events): bridge native resource updates to opt-in resource.updated event by @Vikin-A1l in https://github.com/samanhappy/mcphub/pull/2043
+- fix(oauth): redeem upstream callbacks with a live guarded transport by @samanhappy in https://github.com/samanhappy/mcphub/pull/2041
+- fix(prompts): stop decoding the server name a second time when getting a prompt by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2039
+- fix: connect servers after a template import by @samanhappy in https://github.com/samanhappy/mcphub/pull/2038
+- feat(oauth): revoke grant family on refresh-token reuse and code replay by @samanhappy in https://github.com/samanhappy/mcphub/pull/2037
+- fix: support route servers in templates, batch creation and JSON import (#1961) by @samanhappy in https://github.com/samanhappy/mcphub/pull/2036
+- feat(market): surface capability badges and filter in market by @samanhappy in https://github.com/samanhappy/mcphub/pull/2035
+- refactor(ui): prioritize connection fields and collapse optional server metadata by @samanhappy in https://github.com/samanhappy/mcphub/pull/2034
+- fix: run full embedding resyncs independently of the triggering user by @samanhappy in https://github.com/samanhappy/mcphub/pull/2033
+- fix(openapi): export tool schemas that are valid OpenAPI 3.0 by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/2032
+- fix(openapi): send query objects in the declared style by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/2031
+- fix: complete route server support across runtime paths (#1961) by @samanhappy in https://github.com/samanhappy/mcphub/pull/2030
+- Add ForAgent remote MCP server (OAuth 2.1 personal authorization) by @seankwon816 in https://github.com/samanhappy/mcphub/pull/2029
+- fix: close route server authorization and re-check gaps (#1961) by @samanhappy in https://github.com/samanhappy/mcphub/pull/2028
+- docs(agents): add upgrade compatibility principles by @samanhappy in https://github.com/samanhappy/mcphub/pull/2027
+- fix(oauth): make hashed credential storage opt-in for one release by @samanhappy in https://github.com/samanhappy/mcphub/pull/2026
+- feat: add Depot to the Market catalog by @garrett-serviss in https://github.com/samanhappy/mcphub/pull/2025
+- fix(oauth): align consent resource parsing with public URLs and routing by @samanhappy in https://github.com/samanhappy/mcphub/pull/2024
+- fix(cli): reject servers toggle when both --on and --off are set by @Manoj7ar in https://github.com/samanhappy/mcphub/pull/2022
+- fix(templates): keep group instructions, aliases and pinned tools in exported templates by @Ishaan3H in https://github.com/samanhappy/mcphub/pull/2020
+- feat(dashboard): surface upstream skills, events and app capabilities by @samanhappy in https://github.com/samanhappy/mcphub/pull/2019
+- feat(oauth): store OAuth tokens and client secrets hashed at rest by @samanhappy in https://github.com/samanhappy/mcphub/pull/2018
+- feat: add MartLLM to the local Market catalog by @al-global-tech in https://github.com/samanhappy/mcphub/pull/2017
+- feat: add route server type with X-MCP-Route header selection (#1961) by @samanhappy in https://github.com/samanhappy/mcphub/pull/2014
+- fix(cli): fill placeholders in install and warn about those without a value by @pacocartones in https://github.com/samanhappy/mcphub/pull/2010
+- feat: support declarative upstream CIDR allowlists by @vitaliytv in https://github.com/samanhappy/mcphub/pull/1728
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.4.2...v1.4.3
+
+---
+
 ### 1.4.2 (2026-12-25)
 
 #### Summary
