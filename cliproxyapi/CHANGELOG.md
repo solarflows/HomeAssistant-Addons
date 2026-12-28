@@ -1,3 +1,15 @@
+### 8.1.40 (2026-12-28)
+
+#### Changelog
+
+- fix(auth): align pool cooldown reset fields with earliest recovery (a0d7e29db)
+- fix(vertex): sanitize wrapped AI Studio thought signatures on Google Vertex hosts (4a4c4c70c)
+- fix(codex): normalize inline input_audio to audio_url for OpenAI API hosts (feeed5ea6)
+- fix(auth): preserve and expose credential last_refresh across lifecycle and restarts (9bde388a8)
+- fix(antigravity): preserve unescaped HTML characters in normalized systemInstruction (4c87b054c)
+
+---
+
 ### 8.1.39 (2026-12-27)
 
 #### Changelog
