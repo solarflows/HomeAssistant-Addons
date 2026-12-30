@@ -1,3 +1,41 @@
+### 2.1.0 (2026-12-30)
+
+#### Highlights
+
+TRAWL v2.1.0 adds session controls, smaller native API responses and new browser handlers.
+
+- Move the pointer in kept-page sessions with the new hover and mouse operations. SDK 1.1.0 exposes both methods.
+- Return HTML without a duplicate byte representation. Keep the existing binary default, or request raw bytes or base64 explicitly.
+- Keep Tier 2 cookies scoped to the final page URL and mark MCP page content as untrusted data.
+- Add optional WAV and FLAC conversion for custom speech-to-text services.
+- Download the managed browser add-on from its official upstream release while keeping the existing version and integrity pin (#376).
+- Run development, CI and container workloads on Bun 1.5.0.
+- Include upstream security fixes in node-forge, Hono and the desktop zbus dependencies. Remove the obsolete domutils 3 dependency and update the WAF classifier build to Go 1.27.5 and x/net 0.64.0.
+
+#### Major changes
+
+- cd5b50c: use the official uBlock Origin release asset for managed browser setup, avoiding the Mozilla download failure reported in #376.
+- 4becd89: add opt-in HTTP replay for proxy-bound sessions and FlareSolverr-compatible POST requests (#365).
+- 80f0127: keep unrelated sites' cookies out of Tier 2 responses (#375).
+- 1091239: add MCP trust markers and client guidance while preserving page content (#373).
+- 5f8a260: remove duplicate HTML response bodies and add the `responseBody` option (#357).
+- a6bc711: add hover and mouse operations to browser sessions and the SDK (#331).
+- 5143189: add optional audio format conversion with bounded processing and cancellation (#359).
+- 403ef4c: retain ordinary HTTP handling for content pages that load a sitewide reCAPTCHA script (#366).
+- 0d9364f, f4d1031: improve browser challenge handling and page-close error reporting (#343, #342).
+- f51d5db, 0c16693, 86a08f8, 3bef4ed, fbd38c0: add browser handlers and related resource cleanup (#335, #336, #337, #369, #360).
+- a042a8f: align development, CI and container toolchains on Bun 1.5.0 (#361).
+- d71df2f: document Valkey and KiviDB session-cache compatibility (#372).
+
+#### Compatibility
+
+- By default, `body` is omitted when `html` is non-empty. Read `html` for page content, or set `responseBody: "raw"` to keep the previous format. Default binary and FlareSolverr responses are unchanged.
+- SDK users need version 1.1.0 or newer for `responseBody: "base64"`. SDK 1.0.0 remains compatible with default responses.
+
+**Full changelog:** https://github.com/germondai/trawl/compare/v2.0.1...v2.1.0
+
+---
+
 ### 2.0.1 (2026-12-16)
 
 #### Highlights

@@ -1,5 +1,5 @@
 # trawl 版本检查配置
-version: "2.0.1"
+version: "2.1.0"
 source: github
 repo: germondai/trawl
 build_args:
@@ -9,5 +9,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: ""
-  file_sha: "e4a1fff70a4f3fe989974f8bac856308bf8d4938"
+  file_sha: "091f925685cd3762ca5683d72ca71ee795f5f615"
   build_num: 0
