@@ -1,5 +1,5 @@
 # alist-tvbox 版本检查配置
-version: "1.149.0"
+version: "1.150.0"
 source: github
 repo: power721/alist-tvbox
 build_args:
@@ -9,5 +9,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: "9.6.0"
-  file_sha: "4c9ba44aea771d8611f3f030cf7ce02842bdd46d"
+  file_sha: "51076e3731953793f9347e681c289a9f4a8a11c0"
   build_num: 0
