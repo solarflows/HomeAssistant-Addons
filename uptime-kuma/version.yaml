@@ -1,5 +1,5 @@
 # uptime-kuma 版本检查配置
-version: "2.5.13"
+version: "2.5.14"
 source: github
 repo: louislam/uptime-kuma
 build_args:
@@ -9,5 +9,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: "9.6.0"
-  file_sha: "b64a5676b4d9180e37ba309c19b0e9d2aa05c80c"
-  build_num: 1
+  file_sha: "51076e3731953793f9347e681c289a9f4a8a11c0"
+  build_num: 0

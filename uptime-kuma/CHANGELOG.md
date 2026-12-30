@@ -1,3 +1,14 @@
+### 2.5.14 (2026-12-30)
+
+### 🐞 Bug Fixes
+- #8366 fix(2.5.X): Backport upsert fix from #8030 
+
+### ⬆️ Security Fixes
+- #8421 #8364 #8343 #8309 chore: Update dependencies 
+- [Mainly for Rootless Docker user] Fix upstream issue - root escape (details: https://wakefield.co/research/glibc-local-privilege-escalation)
+
+---
+
 ### 2.5.13-build.1 (2026-12-17)
 
 rootfs 维护
