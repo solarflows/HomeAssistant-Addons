@@ -1,3 +1,123 @@
+### 1.4.4 (2026-12-30)
+
+#### Summary
+
+MCPHub v1.4.4 brings upstream Skills to group endpoints and lets clients track long-running tools through MCP Tasks. **Before upgrading**, check commands that must run only once per connection. [Automatic STDIO negotiation](https://docs.mcphub.app/configuration/mcp-settings#upstream-protocol-negotiation) now starts a temporary probe process before the session process, even for existing servers. Set `protocolNegotiation: "legacy"` on those commands to skip the probe.
+
+#### Features
+
+- See online servers and capability sources on group cards. Choose which [upstream Skills](https://docs.mcphub.app/features/skills#read-skills-from-an-upstream-server) each group serves and check which server provides each Skill. (by @samanhappy in [#2121](https://github.com/samanhappy/mcphub/pull/2121) · by @11113127 in [#2049](https://github.com/samanhappy/mcphub/pull/2049))
+- Use [MCP Tasks](https://docs.mcphub.app/api-reference/mcp-http#tasks) to track progress, supply requested input or cancel a task on supported shared STDIO and Streamable HTTP connections. Disable `startOnDemand` for STDIO Tasks. (by @samanhappy in [#2058](https://github.com/samanhappy/mcphub/pull/2058))
+- Set client instructions for `/mcp`, `/sse` and `/mcp/$smart`. When an existing group and server share a name, you can now give the group priority. (by @samanhappy in [#2087](https://github.com/samanhappy/mcphub/pull/2087) · by @samanhappy in [#2082](https://github.com/samanhappy/mcphub/pull/2082))
+- Fill in [resource templates](https://docs.mcphub.app/api-reference/servers#browse-upstream-resource-templates), preview the URI and read the resource directly from the dashboard. (by @Vikin-A1l in [#2044](https://github.com/samanhappy/mcphub/pull/2044))
+- Open a server’s logs from its card or filter the Logs page by upstream server. (by @techbelievers in [#1873](https://github.com/samanhappy/mcphub/pull/1873) · by @dholakashyap in [#2106](https://github.com/samanhappy/mcphub/pull/2106))
+- Check OAuth authorization separately from connection status. Optional authorization is available in the server menu. (by @tanbopiao in [#1812](https://github.com/samanhappy/mcphub/pull/1812) · by @samanhappy in [#2083](https://github.com/samanhappy/mcphub/pull/2083) · by @samanhappy in [#2120](https://github.com/samanhappy/mcphub/pull/2120))
+- [Restrict SSO sign-in to verified email domains](https://docs.mcphub.app/features/authentication#restrict-sign-in-to-email-domains) and protect the last eligible SSO administrator when password login is disabled. Configure a [custom OIDC email claim](https://docs.mcphub.app/features/authentication#better-auth-github-/-google-/-local-oidc) for accounts without `mail`. Domain restrictions still require a verified email. (by @thangnm93 in [#2080](https://github.com/samanhappy/mcphub/pull/2080) · by @samanhappy in [#2116](https://github.com/samanhappy/mcphub/pull/2116))
+- Rename [forwarded headers](https://docs.mcphub.app/configuration/mcp-settings#server-configuration-options) with `Source -> Target` entries in `passthroughHeaders`. (by @goul4rt in [#1872](https://github.com/samanhappy/mcphub/pull/1872))
+- Use the dashboard and README in Turkish. (by @meyiLNET in [#2112](https://github.com/samanhappy/mcphub/pull/2112))
+- Find Grades.com Reviews, Nano Currency (XNO), nene-video, BulkPublish, Zipline and SocialScrape in the Market. (by @mikemelen in [#2085](https://github.com/samanhappy/mcphub/pull/2085) · by @dhyabi2 in [#2084](https://github.com/samanhappy/mcphub/pull/2084) · by @tengbot in [#2095](https://github.com/samanhappy/mcphub/pull/2095) · by @azeemkafridi in [#2089](https://github.com/samanhappy/mcphub/pull/2089) · by @shmuelhizmi in [#2109](https://github.com/samanhappy/mcphub/pull/2109) · by @SocialScrape-Admin in [#2092](https://github.com/samanhappy/mcphub/pull/2092))
+
+#### Fixes
+
+- Avoid replaying SSE tool calls that may already have run or repeating calls that report a 401 in their result. (by @kabiirmathur in [#2067](https://github.com/samanhappy/mcphub/pull/2067) · by @TheViniAlmeida in [#2074](https://github.com/samanhappy/mcphub/pull/2074))
+- Restore system-key sessions when the first request after a restart is a GET. Distinguish insufficient bearer permissions from unknown tokens, and used OAuth callback links from superseded ones. (by @kabiirmathur in [#2114](https://github.com/samanhappy/mcphub/pull/2114) · by @samanhappy in [#2118](https://github.com/samanhappy/mcphub/pull/2118) · by @samanhappy in [#2093](https://github.com/samanhappy/mcphub/pull/2093))
+- Resolve relative OpenAPI server URLs from the spec location, match HTTP authentication schemes regardless of case and upload optional files as files. (by @socaseinpoint in [#2104](https://github.com/samanhappy/mcphub/pull/2104) · by @kabiirmathur in [#2105](https://github.com/samanhappy/mcphub/pull/2105) · by @socaseinpoint in [#2103](https://github.com/samanhappy/mcphub/pull/2103) · by @dholakashyap in [#2054](https://github.com/samanhappy/mcphub/pull/2054))
+- Preserve dots in tool parameter names and handle nullable `"null"` inputs and arrays of objects correctly. (by @pacocartones in [#2053](https://github.com/samanhappy/mcphub/pull/2053) · by @Zhangpingui in [#2110](https://github.com/samanhappy/mcphub/pull/2110))
+- Wake idle servers for `prompts/get`, apply short-name prompt settings consistently and validate every server in batch group updates. (by @kabiirmathur in [#2068](https://github.com/samanhappy/mcphub/pull/2068) · by @daTuzzo in [#2069](https://github.com/samanhappy/mcphub/pull/2069) · by @daTuzzo in [#2072](https://github.com/samanhappy/mcphub/pull/2072))
+- [Toggle a server](https://docs.mcphub.app/features/cli#servers) without flags and [export settings](https://docs.mcphub.app/features/cli#export) with `mcpServers` at the top level. (by @kresnapandu in [#2102](https://github.com/samanhappy/mcphub/pull/2102) · by @remote-controlled-man in [#2088](https://github.com/samanhappy/mcphub/pull/2088))
+- Respect pinned `npx` versions in older cache entries and use Stripe’s hosted MCP endpoint in the Market. (by @BalderSKY in [#2066](https://github.com/samanhappy/mcphub/pull/2066) · by @samanhappy in [#2100](https://github.com/samanhappy/mcphub/pull/2100))
+
+#### 摘要
+
+MCPHub v1.4.4 支持通过分组端点使用上游 Skills，客户端也可以通过 MCP Tasks 跟踪耗时较长的工具调用。**升级前请检查每次连接只能启动一次的命令。** [STDIO 自动协议协商](https://docs.mcphub.app/zh/configuration/mcp-settings#上游协议协商)默认会在会话进程启动前额外启动一个临时探测进程，已有服务器也会采用此行为。请为这类命令设置 `protocolNegotiation: "legacy"` 以跳过探测。
+
+#### 功能
+
+- 分组卡片展示服务器在线情况和各项能力的来源。可为每个分组选择要提供的[上游技能](https://docs.mcphub.app/zh/features/skills#读取上游服务器的技能)，并查看每项技能由哪台服务器提供。 (by @samanhappy in [#2121](https://github.com/samanhappy/mcphub/pull/2121) · by @11113127 in [#2049](https://github.com/samanhappy/mcphub/pull/2049))
+- 在支持的共享 STDIO 和 Streamable HTTP 连接上，可查询 [MCP 任务](https://docs.mcphub.app/zh/api-reference/mcp-http#tasks-任务透传)进度、补充输入或取消任务。使用 STDIO 任务时请关闭 `startOnDemand`。 (by @samanhappy in [#2058](https://github.com/samanhappy/mcphub/pull/2058))
+- 可为 `/mcp`、`/sse` 和 `/mcp/$smart` 统一配置客户端指令。已有分组与服务器同名时，可选择优先路由到分组。 (by @samanhappy in [#2087](https://github.com/samanhappy/mcphub/pull/2087) · by @samanhappy in [#2082](https://github.com/samanhappy/mcphub/pull/2082))
+- 在控制台填写[资源模板](https://docs.mcphub.app/zh/api-reference/servers#浏览上游资源模板)参数，预览生成的 URI 并直接读取资源。 (by @Vikin-A1l in [#2044](https://github.com/samanhappy/mcphub/pull/2044))
+- 可从服务器卡片直接查看该服务器的日志，也可在日志页按上游服务器筛选。 (by @techbelievers in [#1873](https://github.com/samanhappy/mcphub/pull/1873) · by @dholakashyap in [#2106](https://github.com/samanhappy/mcphub/pull/2106))
+- 分开展示 OAuth 授权状态和连接状态。可选的授权操作已移至服务器菜单。 (by @tanbopiao in [#1812](https://github.com/samanhappy/mcphub/pull/1812) · by @samanhappy in [#2083](https://github.com/samanhappy/mcphub/pull/2083) · by @samanhappy in [#2120](https://github.com/samanhappy/mcphub/pull/2120))
+- 可[按已验证的邮箱域名限制 SSO 登录](https://docs.mcphub.app/zh/features/authentication#按邮箱域名限制登录)。禁用密码登录后，系统会保护最后一位可通过 SSO 登录的管理员。没有 `mail` 的账号可使用[自定义 OIDC 邮箱声明](https://docs.mcphub.app/zh/features/authentication#better-auth（github-/-google-/-本地-oidc）)，启用域名限制后仍须验证邮箱。 (by @thangnm93 in [#2080](https://github.com/samanhappy/mcphub/pull/2080) · by @samanhappy in [#2116](https://github.com/samanhappy/mcphub/pull/2116))
+- 在 `passthroughHeaders` 中使用 `Source -> Target` 即可[重命名透传请求头](https://docs.mcphub.app/zh/configuration/mcp-settings#服务器配置选项)。 (by @goul4rt in [#1872](https://github.com/samanhappy/mcphub/pull/1872))
+- 补全控制台土耳其语翻译，并提供土耳其语 README。 (by @meyiLNET in [#2112](https://github.com/samanhappy/mcphub/pull/2112))
+- 市场新增 Grades.com Reviews、Nano Currency (XNO)、nene-video、BulkPublish、Zipline 和 SocialScrape。 (by @mikemelen in [#2085](https://github.com/samanhappy/mcphub/pull/2085) · by @dhyabi2 in [#2084](https://github.com/samanhappy/mcphub/pull/2084) · by @tengbot in [#2095](https://github.com/samanhappy/mcphub/pull/2095) · by @azeemkafridi in [#2089](https://github.com/samanhappy/mcphub/pull/2089) · by @shmuelhizmi in [#2109](https://github.com/samanhappy/mcphub/pull/2109) · by @SocialScrape-Admin in [#2092](https://github.com/samanhappy/mcphub/pull/2092))
+
+#### 修复
+
+- 避免重放可能已执行的 SSE 工具调用，也不会因工具结果中出现 401 而重复调用。 (by @kabiirmathur in [#2067](https://github.com/samanhappy/mcphub/pull/2067) · by @TheViniAlmeida in [#2074](https://github.com/samanhappy/mcphub/pull/2074))
+- 重启后首个请求为 GET 时可恢复系统密钥会话。区分 Bearer 令牌权限不足与令牌未匹配，并区分已使用和被新链接替代的 OAuth 回调链接。 (by @kabiirmathur in [#2114](https://github.com/samanhappy/mcphub/pull/2114) · by @samanhappy in [#2118](https://github.com/samanhappy/mcphub/pull/2118) · by @samanhappy in [#2093](https://github.com/samanhappy/mcphub/pull/2093))
+- 按 OpenAPI 规范文件的位置解析相对服务器地址，匹配 HTTP 认证方案时忽略大小写，并正确上传可选文件字段。 (by @socaseinpoint in [#2104](https://github.com/samanhappy/mcphub/pull/2104) · by @kabiirmathur in [#2105](https://github.com/samanhappy/mcphub/pull/2105) · by @socaseinpoint in [#2103](https://github.com/samanhappy/mcphub/pull/2103) · by @dholakashyap in [#2054](https://github.com/samanhappy/mcphub/pull/2054))
+- 保留工具参数名中的点号，正确处理可空参数中的 `"null"` 和对象数组。 (by @pacocartones in [#2053](https://github.com/samanhappy/mcphub/pull/2053) · by @Zhangpingui in [#2110](https://github.com/samanhappy/mcphub/pull/2110))
+- `prompts/get` 可唤醒休眠服务器，提示词列表和服务器信息均应用短名称配置。批量更新分组时逐项校验服务器。 (by @kabiirmathur in [#2068](https://github.com/samanhappy/mcphub/pull/2068) · by @daTuzzo in [#2069](https://github.com/samanhappy/mcphub/pull/2069) · by @daTuzzo in [#2072](https://github.com/samanhappy/mcphub/pull/2072))
+- CLI 不带开关参数时可[切换服务器状态](https://docs.mcphub.app/zh/features/cli#servers)，[导出的配置](https://docs.mcphub.app/zh/features/cli#export)将 `mcpServers` 放在顶层。 (by @kresnapandu in [#2102](https://github.com/samanhappy/mcphub/pull/2102) · by @remote-controlled-man in [#2088](https://github.com/samanhappy/mcphub/pull/2088))
+- 从旧缓存查找 `npx` 包时匹配指定版本，市场中的 Stripe 条目已指向官方托管的 MCP 端点。 (by @BalderSKY in [#2066](https://github.com/samanhappy/mcphub/pull/2066) · by @samanhappy in [#2100](https://github.com/samanhappy/mcphub/pull/2100))
+
+#### New Contributors
+
+- @TheViniAlmeida made their first contribution in #2074
+- @mikemelen made their first contribution in #2085
+- @BalderSKY made their first contribution in #2066
+- @daTuzzo made their first contribution in #2069
+- @dhyabi2 made their first contribution in #2084
+- @techbelievers made their first contribution in #1873
+- @tengbot made their first contribution in #2095
+- @azeemkafridi made their first contribution in #2089
+- @shmuelhizmi made their first contribution in #2109
+- @meyiLNET made their first contribution in #2112
+- @SocialScrape-Admin made their first contribution in #2092
+- @socaseinpoint made their first contribution in #2103
+- @kresnapandu made their first contribution in #2102
+- @Zhangpingui made their first contribution in #2110
+
+#### References
+
+- feat(groups): redesign GroupCard 4-layer MCP 2026 IA and fix GroupForm UX by @samanhappy in https://github.com/samanhappy/mcphub/pull/2121
+- fix(ui): move optional OAuth authorization to the server menu by @samanhappy in https://github.com/samanhappy/mcphub/pull/2120
+- fix(auth): distinguish bearer scope denials from unmatched tokens by @samanhappy in https://github.com/samanhappy/mcphub/pull/2118
+- docs(market): direct server submissions to pull requests by @samanhappy in https://github.com/samanhappy/mcphub/pull/2117
+- fix(auth): support a custom OIDC email claim for users without mail by @samanhappy in https://github.com/samanhappy/mcphub/pull/2116
+- fix(mcp): restore a system key session when a GET is first after a restart by @kabiirmathur in https://github.com/samanhappy/mcphub/pull/2114
+- feat(i18n): complete Turkish (tr) locale, add README.tr.md and locale test by @meyiLNET in https://github.com/samanhappy/mcphub/pull/2112
+- fix(params): handle nullable "null" values and object array items by @Zhangpingui in https://github.com/samanhappy/mcphub/pull/2110
+- feat(market): add the hosted Zipline MCP server by @shmuelhizmi in https://github.com/samanhappy/mcphub/pull/2109
+- feat(dashboard): link server cards to their filtered logs by @dholakashyap in https://github.com/samanhappy/mcphub/pull/2106
+- fix(openapi): resolve a relative server address against the spec's folder by @kabiirmathur in https://github.com/samanhappy/mcphub/pull/2105
+- fix(openapi): resolve relative server URLs against the spec location by @socaseinpoint in https://github.com/samanhappy/mcphub/pull/2104
+- fix(openapi): match HTTP security scheme names case-insensitively by @socaseinpoint in https://github.com/samanhappy/mcphub/pull/2103
+- fix(cli): flip the server state when servers toggle has no flag by @kresnapandu in https://github.com/samanhappy/mcphub/pull/2102
+- chore: simplify triage label taxonomy by @samanhappy in https://github.com/samanhappy/mcphub/pull/2101
+- fix(market): point Stripe entry to hosted MCP endpoint by @samanhappy in https://github.com/samanhappy/mcphub/pull/2100
+- feat(market): add nene-video MCP server by @tengbot in https://github.com/samanhappy/mcphub/pull/2095
+- fix(oauth): distinguish processed and replaced callback links by @samanhappy in https://github.com/samanhappy/mcphub/pull/2093
+- feat: add SocialScrape to the Market catalog by @SocialScrape-Admin in https://github.com/samanhappy/mcphub/pull/2092
+- feat(market): add the hosted BulkPublish MCP server by @azeemkafridi in https://github.com/samanhappy/mcphub/pull/2089
+- fix(cli): write the settings object when exporting hub configuration by @remote-controlled-man in https://github.com/samanhappy/mcphub/pull/2088
+- feat(mcp): add configurable instructions for unified endpoints by @samanhappy in https://github.com/samanhappy/mcphub/pull/2087
+- feat: add Grades.com Reviews to the Market catalog by @mikemelen in https://github.com/samanhappy/mcphub/pull/2085
+- feat(market): add the Nano Currency (XNO) MCP server by @dhyabi2 in https://github.com/samanhappy/mcphub/pull/2084
+- fix(oauth): refine authorization evidence and status badges by @samanhappy in https://github.com/samanhappy/mcphub/pull/2083
+- feat(routing): allow group preference for existing group and server name collisions by @samanhappy in https://github.com/samanhappy/mcphub/pull/2082
+- feat(auth): restrict SSO sign-in to allowed email domains and guard the password-login lock by @thangnm93 in https://github.com/samanhappy/mcphub/pull/2080
+- fix(mcp): stop repeating a tool call that reports a 401 in its result by @TheViniAlmeida in https://github.com/samanhappy/mcphub/pull/2074
+- fix(groups): validate all server entries in updateGroupServersBatch by @daTuzzo in https://github.com/samanhappy/mcphub/pull/2072
+- fix(prompts): resolve bare prompt config in list and servers info by @daTuzzo in https://github.com/samanhappy/mcphub/pull/2069
+- fix(mcp): wake sleeping on-demand servers for prompts/get by @kabiirmathur in https://github.com/samanhappy/mcphub/pull/2068
+- fix(mcp): stop replaying SSE tool calls that may have already run by @kabiirmathur in https://github.com/samanhappy/mcphub/pull/2067
+- fix: match pinned npx versions in legacy cache entries by @BalderSKY in https://github.com/samanhappy/mcphub/pull/2066
+- feat(mcp): negotiate modern STDIO and proxy MCP Tasks by @samanhappy in https://github.com/samanhappy/mcphub/pull/2058
+- fix(openapi): upload optional file fields as files, not text by @dholakashyap in https://github.com/samanhappy/mcphub/pull/2054
+- fix(dashboard): send tool parameters with a dot in the name by @pacocartones in https://github.com/samanhappy/mcphub/pull/2053
+- feat(skills): serve member servers' Skills on group routes by @11113127 in https://github.com/samanhappy/mcphub/pull/2049
+- feat: browse resource templates and read expanded URIs in the dashboard by @Vikin-A1l in https://github.com/samanhappy/mcphub/pull/2044
+- feat(logs): filter the dashboard Logs page by upstream server (#1869) by @techbelievers in https://github.com/samanhappy/mcphub/pull/1873
+- feat: support renaming passthrough headers with "Source -> Target" entries by @goul4rt in https://github.com/samanhappy/mcphub/pull/1872
+- feat(oauth): report authorizationState separately from connection status (#1801) by @tanbopiao in https://github.com/samanhappy/mcphub/pull/1812
+- Full changelog: https://github.com/samanhappy/mcphub/compare/v1.4.3...v1.4.4
+
+---
+
 ### 1.4.3 (2026-12-28)
 
 #### Summary
