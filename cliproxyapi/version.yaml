@@ -6,7 +6,7 @@ source: github
 repo: router-for-me/CLIProxyAPI
 build_args:
   CPA_VERSION: "${version}"
-  PANEL_VERSION: "2.0.0"
+  PANEL_VERSION: "2.0.1"
 dependencies:
   PANEL_VERSION:
     repo: seakee/CPA-Manager-Plus
@@ -16,5 +16,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: ""
-  file_sha: "fe75793f51e61d9b72b156df0f385c4865c8312e"
-  build_num: 0
+  file_sha: "51076e3731953793f9347e681c289a9f4a8a11c0"
+  build_num: 1
