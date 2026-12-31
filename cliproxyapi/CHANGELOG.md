@@ -1,3 +1,24 @@
+### 8.1.44 (2026-12-31)
+
+#### Changelog
+
+- fix(pluginhost): re-arbitrate static executor model priority on refresh (af50119cc)
+- fix(antigravity): add micro-retry and escalating backoff for transient 404 (49b2593c6)
+- fix(claude): prevent wrong continuity predecessor on identical replies and refusals (69efc46fa)
+- fix(gemini): validate compaction summary output before publishing usage (41681e2a5)
+- fix(executor): validate compaction summaries before publishing usage (ace29b6a0)
+- chore(codex): update client version to 0.180.0 (c56f8f375)
+- chore: remove redundant CLAUDE.md pointer to AGENTS.md (7579374b5)
+
+
+#### What's Changed
+* test: fix go vet copylocks on dev by @KennethWKZ in https://github.com/router-for-me/CLIProxyAPI/pull/7252
+
+#### New Contributors
+* @KennethWKZ made their first contribution in https://github.com/router-for-me/CLIProxyAPI/pull/7252
+
+---
+
 ### 8.1.43 (2026-12-31)
 
 #### Changelog
