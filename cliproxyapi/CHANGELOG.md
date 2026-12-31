@@ -1,3 +1,16 @@
+### 8.1.43 (2026-12-31)
+
+#### Changelog
+
+- feat(auth): share OAuth reauthorization logic through the SDK (afbee6fe3)
+- Merge pull request #9454 from router-for-me/auth (c4aacbfdb)
+
+
+#### What's Changed
+* feat(auth): share OAuth reauthorization logic through the SDK by @hkfires in https://github.com/router-for-me/CLIProxyAPI/pull/9454
+
+---
+
 ### 8.1.42 (2026-12-31)
 
 #### Changelog
