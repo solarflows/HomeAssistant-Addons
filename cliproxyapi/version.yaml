@@ -1,12 +1,12 @@
 # cliproxyapi 版本检查配置
 # 主版本跟踪: router-for-me/CLIProxyAPI releases (tag_prefix "v")
 # dependencies: 支持监控任意 N 个副仓库组件，自动更新 build_args
-version: "8.1.41"
+version: "8.1.42"
 source: github
 repo: router-for-me/CLIProxyAPI
 build_args:
   CPA_VERSION: "${version}"
-  PANEL_VERSION: "2.0.1"
+  PANEL_VERSION: "2.0.2"
 dependencies:
   PANEL_VERSION:
     repo: seakee/CPA-Manager-Plus
@@ -16,5 +16,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: ""
-  file_sha: "51076e3731953793f9347e681c289a9f4a8a11c0"
-  build_num: 1
+  file_sha: "350353de155d0710ff2068bf14511b6a4af04841"
+  build_num: 0
