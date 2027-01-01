@@ -1,3 +1,10 @@
+### 1.8.2-build.1 (2027-01-01)
+
+rootfs 维护
+- feat(baihu-panel): expose BAIHU_SECRET_KEY and advanced cold-boot options
+
+---
+
 ### 1.8.2 (2026-12-27)
 
 #### 更新日志 (v1.8.2)
