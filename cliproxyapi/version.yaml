@@ -6,7 +6,7 @@ source: github
 repo: router-for-me/CLIProxyAPI
 build_args:
   CPA_VERSION: "${version}"
-  PANEL_VERSION: "2.0.3"
+  PANEL_VERSION: "2.0.4"
 dependencies:
   PANEL_VERSION:
     repo: cpamp-hq/cpamp
@@ -16,5 +16,5 @@ changelog:
   mode: prepend
 tracking:
   base_tag: ""
-  file_sha: "1247c6538f8558fc4b40b392022b5c28a9d1b888"
-  build_num: 1
+  file_sha: "7bfcf8526d52717f2391d9c7622924846cc69777"
+  build_num: 0
