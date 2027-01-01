@@ -138,8 +138,7 @@ ha_backfill_option() {
 | 加载项 (Add-on) | 当前持久化真理源 | 准入 HA Options 暴露项 | 准入高级 Schema (折叠) | 坚决剔除项 (由 Web 或底层自治) |
 |---|---|---|---|---|
 | **`antigravity2api`** | `/config/.env` | `PROXY`, `API_KEYS` | 无 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` *(无头远程硬约束预置 admin/admin 并在 Web 改密)* |
-| **`cliproxyapi`** | `/config/config.yaml` | `PROXY_URL` | 无 | `MANAGEMENT_KEY` *(首启生成至 txt，面板接管)* |
-| **`cliproxyapi-cpamp`** | `/config/config.yaml` | `PROXY_URL` | 无 | `MANAGEMENT_KEY`, `CPAMP_ADMIN_KEY` |
+| **`cliproxyapi`** | `/config/config.yaml` | `PANEL_MODE`, `PROXY_URL` | 无 | `MANAGEMENT_KEY`, `CPAMP_ADMIN_KEY` |
 | **`qoder2api-hub`** | `/app/accounts/settings.json` | `API_KEY`, `HTTPS_PROXY` | `QD_CN_VPC_ENDPOINT`, `QD_SESSION_CACHE`, `QD_PROXY_DEFAULT_REALM`, `QD_ANTHROPIC_THINKING` | `PANEL_PASSWORD`, `TZ` |
 | **`workbuddy2api-hub`** | `/app/accounts/settings.json` | `API_KEY`, `HTTPS_PROXY` | `WB_ENABLE_ANTHROPIC_MESSAGES`, `WB_TLS_FINGERPRINT`, `WB_PROXY_DEFAULT_REALM` | `PANEL_PASSWORD`, `TZ` |
 | **`mcphub`** | `/app/data/` | `NPM_REGISTRY` | 无 | `ADMIN_PASSWORD` *(首启日志打印随机密码，面板改密)* |
@@ -152,4 +151,4 @@ ha_backfill_option() {
 | **`lucky`** | `/goodluck/lucky.conf` | **无** (`options: null`) | 无 | 纯自治典范 |
 | **`uptime-kuma`** | `/opt/uptime-kuma/data/kuma.db` | **无** (`options: null`) | 无 | 纯自治典范 |
 | **`qinglong`** | `/ql/data/` | **无** (`options: null`) | 无 | 纯自治典范 |
-| **`baihu-panel`** | `/app/data/data.db` | **无** (`options: {}`) | 无 | 纯自治典范 |
+| **`baihu-panel`** | `/app/data/baihu.db` | `BAIHU_SECRET_KEY` *(上游仅支持 env 注入)* | `BH_SECRET`, `BH_SERVER_URL_PREFIX`, `BH_COOKIE_NAME`, `BH_DB_*`, `BH_CACHE_*`, `BH_MEM_WATERMARK_RATE` | 无 |

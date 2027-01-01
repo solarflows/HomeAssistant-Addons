@@ -1,12 +1,20 @@
 ---
 configuration:
+  PANEL_MODE:
+    name: Panel Mode
+    description: >-
+      lite (default): lightweight single-file management.html only (:8317 + Ingress :8071),
+      no extra memory or database; full: additionally starts CPAMP v2 external control plane
+      (:18317) for request monitoring, usage/cost analytics, and quota checks.
+      Restart the add-on after changing.
   PROXY_URL:
     name: Proxy URL
     description: >-
       Optional HTTP/SOCKS5 proxy for upstream requests and panel downloads,
       e.g. http://127.0.0.1:7890. Essential for cold-boot in restricted networks.
 network:
-  8317/tcp: API / management panel port
+  8317/tcp: API / lightweight management panel port
+  18317/tcp: CPAMP v2 full management panel port (PANEL_MODE=full only)
   1455/tcp: Codex OAuth callback port (disabled by default)
   54545/tcp: Antigravity OAuth callback port (disabled by default)
   8085/tcp: OAuth callback port (disabled by default)

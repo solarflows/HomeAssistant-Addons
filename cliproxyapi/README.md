@@ -21,6 +21,7 @@
 | 端口 | 说明 |
 |---|---|
 | `8317/tcp` | API / 轻量管理面板（`/management.html`，必开） |
+| `18317/tcp` | CPAMP v2 完整管理面板（仅 `PANEL_MODE=full` 时启用） |
 | `1455/tcp` | Codex OAuth 回调（默认关闭，按需启用） |
 | `54545/tcp` | Antigravity OAuth 回调（默认关闭，按需启用） |
 | `8085/tcp` `51121/tcp` `11451/tcp` | OAuth 回调备用端口（默认关闭，按需启用） |
@@ -38,17 +39,10 @@
 
 | 配置项 | 默认值 | 说明 |
 |---|---|---|
+| `PANEL_MODE` | `"lite"` | `lite` 仅启用轻量面板（`:8317` + Ingress `:8071`）；`full` 额外启动 CPAMP v2 外接控制面（`:18317`，独立于 CPA 快速更新） |
 | `PROXY_URL` | `""`（不作为 env 导出） | 上游请求与面板下载代理；修改重启回写配置，清空交由面板管理 |
 
-## 与完整版（`cliproxyapi-cpamp`）的区别
-
-| | `cliproxyapi`（本版） | `cliproxyapi-cpamp`（完整版） |
-|---|---|---|
-| 网关 + 轻量面板（`:8317`） | ✅ | ✅ |
-| 完整管理面板（`:18317`） | ❌ | ✅（请求监控 / 用量 / 成本 / 配额） |
-| 额外依赖 | 无 | 内置独立 Manager Server + SQLite |
-
-> ⚠️ 两个版本默认占用相同端口（`8317`），请勿同时启用。
+> ℹ️ 原独立加载项 `cliproxyapi-cpamp` 已合并进本加载项，通过 `PANEL_MODE` 一键切换，无需再维护两份重复镜像。
 
 ## 数据目录
 
@@ -57,6 +51,8 @@
 | `/config/config.yaml` | 主配置文件（首启生成后由面板接管） | ✅ |
 | `/config/auths/` | OAuth 账号凭据（`app_config` 直挂） | ✅ |
 | `/config/management_key.txt` | 管理密钥明文副本 | ✅ |
+| `/config/cpamp/` | CPAMP v2 数据目录（`usage.sqlite` / `data.key`，仅 `PANEL_MODE=full`） | ✅ |
+| `/config/cpamp_admin_key.txt` | CPAMP v2 管理员密钥（仅 `PANEL_MODE=full`） | ✅ |
 | `/data/cliproxyapi/` | 日志、插件与面板静态缓存 | ❌ |
 
 详细说明与故障排查见 [DOCS.md](DOCS.md)。

@@ -1,0 +1,27 @@
+#!/usr/bin/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# CPAMP v2 Ingress 入口网关启动脚本 (S6 longrun, 仅 PANEL_MODE=full 启用)
+# ==============================================================================
+set -e
+
+PANEL_MODE=$(bashio::config 'PANEL_MODE' 'lite')
+[ "${PANEL_MODE}" = "null" ] || [ -z "${PANEL_MODE}" ] && PANEL_MODE="lite"
+
+if [ "${PANEL_MODE}" != "full" ]; then
+    bashio::log.info "PANEL_MODE=${PANEL_MODE}, skipping CPAMP v2 Ingress."
+    s6-svc -O . 2>/dev/null || true
+    exit 0
+fi
+
+bashio::log.info "Starting CPAMP v2 Ingress on 0.0.0.0:18317..."
+
+export CPAMP_INGRESS_ADDR="0.0.0.0:18317"
+export CPAMP_MANAGER_URL="http://127.0.0.1:18319"
+export CPAMP_GATEWAY_URL="http://127.0.0.1:1"
+export CPAMP_INGRESS_CONTROL_ADDR="127.0.0.1:18320"
+export CPAMP_INGRESS_CONTROL_TOKEN_FILE="/run/cpamp/ingress-control.token"
+export CPAMP_INGRESS_CONTROL_REQUIRE_TOKEN="1"
+export CPAMP_INGRESS_DISABLE_GATEWAY="1"
+
+exec /usr/local/bin/cpamp-ingress

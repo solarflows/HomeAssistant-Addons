@@ -177,7 +177,7 @@ management:
   allow-remote: true
   disable-control-panel: false
   # 管理面板 GitHub 仓库（CPAMP 轻量版，CPA 会按此自动更新面板）
-  panel-github-repository: "https://github.com/seakee/CPA-Manager-Plus"
+  panel-github-repository: "https://github.com/cpamp-hq/cpamp"
   # 远程管理 API base-url（TUI 客户端用，可留空）
 YAML
         printf '  secret-key: "%s"\n' "${MANAGEMENT_KEY_ESC}"
@@ -294,6 +294,42 @@ fi
 # 适配 Ingress 动态子路径（检测并修正前端获取相对 Base 路径，兼容直接端口直连）
 if [ -s "${DATA_DIR}/static/management.html" ]; then
     sed -i 's|ss=()=>{try{let{protocol:e,hostname:t,port:n}=window.location;return rs(`${e}//${t}${n?`:${n}`:``}`)}|ss=()=>{try{let{protocol:e,hostname:t,port:n,pathname:m}=window.location;let p=m.replace(/\\/management\\.html.*/i,``);return rs(`${e}//${t}${n?`:${n}`:``}${p}`)}|g' "${DATA_DIR}/static/management.html" 2>/dev/null || true
+fi
+
+################
+# CPAMP V2 MODE #
+################
+PANEL_MODE=$(bashio::config 'PANEL_MODE' 'lite')
+[ "${PANEL_MODE}" = "null" ] || [ -z "${PANEL_MODE}" ] && PANEL_MODE="lite"
+
+if [ "${PANEL_MODE}" = "full" ]; then
+    CPAMP_DATA_DIR="${CONFIG_DIR}/cpamp"
+    CPAMP_RUN_DIR="/run/cpamp"
+    mkdir -p "${CPAMP_DATA_DIR}" "${CPAMP_RUN_DIR}"
+    chmod 700 "${CPAMP_DATA_DIR}" "${CPAMP_RUN_DIR}"
+
+    # CPAMP 管理员密钥（首次启用时生成并持久化，不回填 HA Options）
+    ADMIN_KEY_FILE="${CONFIG_DIR}/cpamp_admin_key.txt"
+    if [ ! -s "${ADMIN_KEY_FILE}" ]; then
+        CPAMP_ADMIN_KEY="cpamp_$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+        printf '%s' "${CPAMP_ADMIN_KEY}" > "${ADMIN_KEY_FILE}"
+        chmod 600 "${ADMIN_KEY_FILE}"
+        bashio::log.warning "已生成 CPAMP v2 管理员密钥: ${CPAMP_ADMIN_KEY}"
+        bashio::log.warning "该密钥同时保存于 ${ADMIN_KEY_FILE}（完整面板 :18317 登录使用，请妥善保存）"
+    fi
+
+    # 内部 ingress-control 共享令牌（单次启动作用域，仅 cpamp 与 cpamp-ingress loopback 通信）
+    CONTROL_TOKEN_FILE="${CPAMP_RUN_DIR}/ingress-control.token"
+    if [ ! -s "${CONTROL_TOKEN_FILE}" ]; then
+        head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > "${CONTROL_TOKEN_FILE}"
+        chmod 600 "${CONTROL_TOKEN_FILE}"
+    fi
+
+    printf 'full\n' > "${CPAMP_RUN_DIR}/enabled"
+    bashio::log.info "PANEL_MODE=full: CPAMP v2 外接控制面已就绪（对外 :18317，数据目录 ${CPAMP_DATA_DIR}）"
+else
+    rm -f /run/cpamp/enabled
+    bashio::log.info "PANEL_MODE=${PANEL_MODE}: 仅启用轻量面板模式（:8317 + Ingress :8071）"
 fi
 
 bashio::log.info "CLIProxyAPI initialization completed"

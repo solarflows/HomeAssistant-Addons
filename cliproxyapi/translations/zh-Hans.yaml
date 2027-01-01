@@ -1,12 +1,19 @@
 ---
 configuration:
+  PANEL_MODE:
+    name: 管理面板模式
+    description: >-
+      lite（默认）：仅启动轻量单文件 management.html（:8317 + Ingress :8071），零额外内存与数据库；
+      full：额外启动 CPAMP v2 外接控制面（:18317），提供完整请求监控、用量/成本统计与配额巡检。
+      修改后重启加载项生效。
   PROXY_URL:
     name: 代理地址
     description: >-
       可选的上游请求与管理面板下载代理，如 http://127.0.0.1:7890。
       启动时写入 requests.proxy-url，国内受限网络冷启动拉取面板必备。
 network:
-  8317/tcp: API / 管理面板端口
+  8317/tcp: API / 轻量管理面板端口
+  18317/tcp: CPAMP v2 完整管理面板端口（仅 PANEL_MODE=full 时启用）
   1455/tcp: Codex OAuth 回调端口（默认关闭）
   54545/tcp: Antigravity OAuth 回调端口（默认关闭）
   8085/tcp: OAuth 回调端口（默认关闭）

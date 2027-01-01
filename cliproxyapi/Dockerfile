@@ -2,9 +2,11 @@
 # CLIProxyAPI HA Addon - debian-base + 上游 release 二进制
 #=============================================================================
 # 上游: https://github.com/router-for-me/CLIProxyAPI (MIT)
-# 管理面板: CPAMP 轻量版 single-file management.html
-#   - 构建时下载固定版本种子文件（离线首启可用）
-#   - 运行时由 CPA 的 panel-github-repository 机制自动更新
+# 管理面板: CPAMP v2（按 HA 选项 PANEL_MODE 切换）
+#   - lite: 仅轻量单文件 management.html（嵌入 CPA :8317，HAProxy Ingress :8071）
+#   - full: 额外启用 CPAMP v2 外接控制面（cpamp :18319 + cpamp-ingress :18317）
+#   - 仅从 cpamp-native-v2 提取控制面二进制，丢弃包内捆绑的旧版 cli-proxy-api，
+#     保证 CPA 核心始终独立快速跟随 router-for-me/CLIProxyAPI 最新版本
 #=============================================================================
 
 ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.3.0
@@ -29,7 +31,7 @@ RUN apt-get update \
 ARG PANEL_VERSION
 RUN test -n "${PANEL_VERSION}" || { echo "PANEL_VERSION is required"; exit 1; } \
     && mkdir -p /opt/cliproxyapi-seed \
-    && PANEL_URL="https://github.com/seakee/CPA-Manager-Plus/releases/download/v${PANEL_VERSION}/management.html" \
+    && PANEL_URL="https://github.com/cpamp-hq/cpamp/releases/download/v${PANEL_VERSION}/management.html" \
     && echo "Downloading CPAMP panel from: ${PANEL_URL}" \
     && ( \
         curl -fsSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" --connect-timeout 20 --max-time 180 --retry 5 --retry-delay 5 --retry-all-errors "${PANEL_URL}" -o /opt/cliproxyapi-seed/management.html \
@@ -38,6 +40,25 @@ RUN test -n "${PANEL_VERSION}" || { echo "PANEL_VERSION is required"; exit 1; } 
     ) \
     && test -s /opt/cliproxyapi-seed/management.html \
     && sed -i 's|ss=()=>{try{let{protocol:e,hostname:t,port:n}=window.location;return rs(`${e}//${t}${n?`:${n}`:``}`)}|ss=()=>{try{let{protocol:e,hostname:t,port:n,pathname:m}=window.location;let p=m.replace(/\\/management\\.html.*/i,``);return rs(`${e}//${t}${n?`:${n}`:``}${p}`)}|g' /opt/cliproxyapi-seed/management.html
+
+# ---- 层1.5: CPAMP v2 控制面二进制（仅 PANEL_VERSION 变更时重建此层）----
+# 从 cpamp-native-v2 完整原生包仅提取 cpamp + cpamp-ingress（不依赖内部热更槽位包 cpamp-slot），
+# 显式丢弃包内捆绑的 cli-proxy-api，确保网关核心始终由层2独立快速更新。
+RUN CPAMP_URL="https://github.com/cpamp-hq/cpamp/releases/download/v${PANEL_VERSION}/cpamp-native-v2_v${PANEL_VERSION}_linux_${TARGETARCH}.tar.gz" \
+    && echo "Downloading CPAMP v2 control-plane binaries from: ${CPAMP_URL}" \
+    && ( \
+        curl -fsSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" --connect-timeout 20 --max-time 180 --retry 5 --retry-delay 5 --retry-all-errors "${CPAMP_URL}" -o /tmp/cpamp.tar.gz \
+        || curl -fsSL -A "Mozilla/5.0" --connect-timeout 20 --max-time 180 --retry 3 --retry-delay 5 "https://ghfast.top/${CPAMP_URL}" -o /tmp/cpamp.tar.gz \
+        || curl -fsSL -A "Mozilla/5.0" --connect-timeout 20 --max-time 180 --retry 3 --retry-delay 5 "https://mirror.ghproxy.com/${CPAMP_URL}" -o /tmp/cpamp.tar.gz \
+    ) \
+    && mkdir -p /tmp/cpamp \
+    && tar -xzf /tmp/cpamp.tar.gz -C /tmp/cpamp --strip-components=1 \
+    && mv /tmp/cpamp/bin/cpamp /usr/local/bin/cpamp \
+    && mv /tmp/cpamp/bin/cpamp-ingress /usr/local/bin/cpamp-ingress \
+    && chmod +x /usr/local/bin/cpamp /usr/local/bin/cpamp-ingress \
+    && test -x /usr/local/bin/cpamp \
+    && test -x /usr/local/bin/cpamp-ingress \
+    && rm -rf /tmp/*
 
 # ---- 层2: CPA 二进制（CPA_VERSION 变更频繁，放最后：上游发版仅重建此层及之后）----
 # 默认 Linux 构建：支持动态插件，GLIBC 2.17 基线
@@ -72,12 +93,14 @@ ENV WRITABLE_PATH=/data/cliproxyapi
 # 管理面板缓存目录（持久化到 /data，跨 addon 更新保留）
 ENV MANAGEMENT_STATIC_PATH=/data/cliproxyapi/static
 
-# 端口 (8317=原生API/直连面板, 8071=Ingress轻量反代)
-EXPOSE 8317/tcp 8071/tcp
+# 端口 (8317=原生API/轻量面板, 18317=CPAMP v2完整面板[PANEL_MODE=full], 8071=Ingress轻量反代)
+EXPOSE 8317/tcp 18317/tcp 8071/tcp
 
-# Healthcheck（上游原生 /healthz 端点）
-HEALTHCHECK --interval=30s --start-period=30s --timeout=5s --retries=3 \
-    CMD curl -sfo /dev/null --noproxy '*' --max-time 5 "http://127.0.0.1:8317/healthz" || exit 1
+# Healthcheck（默认检查 CPA /healthz；PANEL_MODE=full 时串联检查 CPAMP /health）
+HEALTHCHECK --interval=30s --start-period=45s --timeout=5s --retries=3 \
+    CMD curl -sfo /dev/null --noproxy '*' --max-time 5 "http://127.0.0.1:8317/healthz" \
+        && { [ ! -f /run/cpamp/enabled ] || curl -sfo /dev/null --noproxy '*' --max-time 5 "http://127.0.0.1:18317/health"; } \
+        || exit 1
 
 # S6 overlay 接管启动
 # 启动脚本见 rootfs/etc/s6-overlay/s6-rc.d/cliproxyapi/run

@@ -20,7 +20,7 @@ applyTo: ["**/*.sh", "**/Dockerfile", "**/config.yaml", "**/version.yaml"]
 - **冷启动与看门狗窗口**：ARM 低功耗设备冷启动高负载服务（如 JVM 需 140s~200s）；Dockerfile `HEALTHCHECK` 必须按运行时阶梯配置 `start-period`（Go/Rust 二进制 30s，Node.js/Python 45~60s，重型无头浏览器/迁移 90~180s，JVM 300s），防止 Supervisor 看门狗提前误杀。
 - **健康检查全链路规约**：
   - **强制免疫代理**：必须使用 `curl -sfo /dev/null --noproxy '*' --max-time <timeout>`，严禁缺少 `--noproxy '*'`，杜绝宿主/容器全局代理环境变量（`HTTP_PROXY` / `no_proxy`）将 `127.0.0.1` 环回流量劫持至外部代理造成假死；
-  - **多服务解耦全覆盖**：拆分了网关与后端微服务的插件（如 `alist-tvbox` 包含 `atv-nginx:80` 与 `alist-tvbox:4567`，`cliproxyapi-cpamp` 包含 `8317` 与 `18317`），健康检查必须双轨串联（`curl ... && curl ...`），防止前端网关崩溃成为故障黑洞；
+  - **多服务解耦全覆盖**：拆分了网关与后端微服务的插件（如 `alist-tvbox` 包含 `atv-nginx:80` 与 `alist-tvbox:4567`，`cliproxyapi` 在 `PANEL_MODE=full` 时包含 `8317` 与 `18317`），健康检查必须双轨串联（`curl ... && curl ...`），防止前端网关崩溃成为故障黑洞；
   - **优先原生静默端点**：优先请求免鉴权轻量健康检查路由（如 `/health`, `/healthz`, `/api/v1/ping`），严禁请求需要渲染 SPA 或大体积静态资源的根路径。
 - **初始化与运行声明式依赖 (S6-rc v3 铁律)**：通过 `dependencies.d/legacy-cont-init` 显式保证 `cont-init.d/00-init.sh` 100% 退出 0 后 S6 才放行拉起 longrun 服务，严禁在 `run` 脚本中编写 `for` / `while` 自旋等待锁。
 
@@ -51,8 +51,7 @@ applyTo: ["**/*.sh", "**/Dockerfile", "**/config.yaml", "**/version.yaml"]
 | qinglong | `/ql/data` | `app_config -> /ql/data` 原生持久目录直挂，避免全量软链覆盖 |
 | qdtoday | `/usr/src/app/config` | `app_config -> /usr/src/app/config` 原生直挂，直通 `database.db` |
 | filebrowser-quantum | `/config` | `app_config -> /config` 原生直挂；浏览目录使用 `share -> /share` |
-| cliproxyapi | `/config` | `app_config -> /config` 原生直挂，存放 `config.yaml` 与 OAuth 凭据 |
-| cliproxyapi-cpamp | `/config` | `app_config -> /config` 原生直挂，存放代理配置与 `cpamp.db` |
+| cliproxyapi | `/config` | `app_config -> /config` 原生直挂，存放 `config.yaml`、OAuth 凭据及 `PANEL_MODE=full` 时的 `/config/cpamp/` |
 | mcphub | `/app/data` | `app_config -> /app/data` 原生直挂，存放 MCP 注册表与服务清单 |
 | alist-tvbox | `/config` | `app_config -> /config` 原生 `-Datv.data.dir` 直挂；`/index` 挂载私有卷 `/data/index` 避开备份 |
 | alist-tvbox-standalone | `/config` | `app_config -> /config` 纯 Java 原生 `-Datv.data.dir` 直挂，纯物理路径零软链 |

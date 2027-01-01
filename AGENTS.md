@@ -31,8 +31,7 @@ The repository has no single project-wide test command. The normal local verific
 | baihu-panel | engigu/baihu-panel | Go src build | 8052 | yes |
 | filebrowser-quantum | gtsteffaniak/filebrowser | binary download | 8080 | yes |
 | uptime-kuma | louislam/uptime-kuma | Node.js src build | 3001 | yes |
-| cliproxyapi | router-for-me/CLIProxyAPI | binary download (+CPAMP light panel) | 8317 | yes |
-| cliproxyapi-cpamp | same | binary download (+CPAMP manager server) | 8317, 18317 | yes |
+| cliproxyapi | router-for-me/CLIProxyAPI | binary download (`PANEL_MODE`: lite / full CPAMP v2) | 8317, 18317 | yes |
 | mcphub | samanhappy/mcphub | upstream image | 3000 | no |
 | trawl | germondai/trawl | upstream image | 8191, 8192 | no |
 | workbuddy2api-hub | niyouqianma/workbuddy2api-hub | Python + Go src build | 8788 | yes |
@@ -52,7 +51,6 @@ The repository has no single project-wide test command. The normal local verific
 | filebrowser-quantum | "v" + transform | v1.4.0-stable | 1.4.0-stable |
 | uptime-kuma | "v" | v2.4.0 | 2.4.0 |
 | cliproxyapi | "v" | v8.0.23 | 8.0.23 |
-| cliproxyapi-cpamp | "v" | v8.0.23 | 8.0.23-1.14.5 (suffix) |
 | mcphub | "v" | v1.1.2 | 1.1.2 |
 | trawl | "v" | v1.8.0 | 1.8.0 |
 | workbuddy2api-hub | "v" | v2.1.1 | 2.1.1 |
@@ -157,8 +155,7 @@ map:
 | **qinglong** | `/ql/data` | `app_config -> /ql/data` | Node.js + Python。上游 v2.10+ 标准持久目录（包含 `config`、`db`、`scripts`）。避免软链整卷替换 |
 | **qdtoday** | `/usr/src/app/config` | `app_config -> /usr/src/app/config` | Python + SQLite。存储 `database.db` 与签到配置。保留上游工作目录直接持久化 |
 | **filebrowser-quantum** | `/config` | `app_config -> /config`<br>`share -> /share` | Go 二进制。存储 `filebrowser.db` 与 `settings.json`；业务浏览挂载宿主 `/share` |
-| **cliproxyapi** | `/config` | `app_config -> /config` | Go 二进制。存储 `config.yaml`、OAuth 凭据及代理路由配置 |
-| **cliproxyapi-cpamp** | `/config` | `app_config -> /config` | Go + Node.js。存储 CLIProxy 规则与 CPAMP 管理器数据库 `cpamp.db` |
+| **cliproxyapi** | `/config` | `app_config -> /config` | Go 二进制。存储 `config.yaml`、OAuth 凭据；`PANEL_MODE=full` 时额外在 `/config/cpamp/` 存储 CPAMP v2 `usage.sqlite` 与 `data.key` |
 | **mcphub** | `/app/data` | `app_config -> /app/data` | 上游镜像。存储 MCP 服务器清单与服务配置，直通原生路径 |
 | **workbuddy2api-hub** | `/app/accounts` | `app_config -> /app/accounts` | 多阶段源码构建（Python + Go `wb-tls-bridge`）。账号与 `settings.json` 直挂；用量/目录/订阅桥通过 env 落于 `/data/`；`/app/updates` 软链 `/data/updates` 协同 `wb_update_external.py` |
 | **qoder2api-hub** | `/app/accounts` | `app_config -> /app/accounts` | 多阶段源码构建（Python + UMID glibc + Pillow）。账号/`machine_identity.json`/`scheduler/` 直挂；日志与用量通过 env 落于 `/data/{logs,usage}` |
