@@ -1,3 +1,10 @@
+### 8.2.0-build.1 (2027-01-01)
+
+Dockerfile + rootfs 维护
+- feat(cliproxyapi): add PANEL_MODE lite/full CPAMP v2 external control plane and update docs
+
+---
+
 ### 8.2.0 (2027-01-01)
 
 #### Changelog
