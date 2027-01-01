@@ -252,6 +252,9 @@ jobs:
           ADDON_DIR: ${{ steps.prep.outputs.addon_dir }}
           VERSION: ${{ steps.prep.outputs.version }}
           TAG: ${{ steps.prep.outputs.tag }}
+          REASON: ${{ steps.prep.outputs.reason }}
+          BASE_TYPE: ${{ steps.prep.outputs.base_type }}
+          BASE_TAG: ${{ steps.prep.outputs.base_tag }}
           UPDATED_DEPS: ${{ steps.prep.outputs.updated_deps }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -266,6 +269,24 @@ jobs:
             BUILD_ARGS=$(yq eval '.build_args // {}' -o=json "$VERSION_FILE" | jq -r \
               --arg v "$VERSION" --arg t "$TAG" --argjson deps "$UPDATED_DEPS" \
               'to_entries | map(.value = (if ($deps[.key] and $deps[.key].version) then $deps[.key].version else .value end)) | .[] | "\(.key)=\(.value | gsub("\\$\\{version\\}"; $v) | gsub("\\$\\{tag\\}"; $t))"')
+          fi
+
+          # 当 addon 声明跟踪 HA 底包（tracking.base_tag 非空）或本次由 base_updated 触发时，
+          # 将推导出的最新底包镜像真正传入 BUILD_FROM，避免静默回落到 Dockerfile 硬编码旧 tag。
+          # 若 version.yaml 已在 build_args 中显式指定 BUILD_FROM，则尊重显式配置不覆盖。
+          TRACKED_BASE_TAG=""
+          if [ -f "$VERSION_FILE" ]; then
+            TRACKED_BASE_TAG=$(yq eval '.tracking.base_tag // ""' "$VERSION_FILE")
+          fi
+          if [ -n "$BASE_TYPE" ] && [ -n "$BASE_TAG" ] && { { [ -n "$TRACKED_BASE_TAG" ] && [ "$TRACKED_BASE_TAG" != "null" ]; } || echo ",${REASON}," | grep -q ',base_updated,'; }; then
+            if ! printf '%s\n' "$BUILD_ARGS" | grep -q '^BUILD_FROM='; then
+              BUILD_FROM_ARG="BUILD_FROM=ghcr.io/hassio-addons/${BASE_TYPE}:${BASE_TAG}"
+              if [ -n "$BUILD_ARGS" ]; then
+                BUILD_ARGS=$(printf '%s\n%s' "$BUILD_ARGS" "$BUILD_FROM_ARG")
+              else
+                BUILD_ARGS="$BUILD_FROM_ARG"
+              fi
+            fi
           fi
 
           {
