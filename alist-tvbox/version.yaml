@@ -8,6 +8,6 @@ changelog:
   source: release_body
   mode: prepend
 tracking:
-  base_tag: "9.6.0"
-  file_sha: "350353de155d0710ff2068bf14511b6a4af04841"
-  build_num: 0
+  base_tag: "9.7.0"
+  file_sha: "7bfcf8526d52717f2391d9c7622924846cc69777"
+  build_num: 1
