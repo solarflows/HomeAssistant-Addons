@@ -26,7 +26,47 @@ if [ -f /run/migration_cleanup_pending ]; then
     ) >/dev/null 2>&1 &
 fi
 
+# 仅在用户显式配置且非空/非 null 时导出可选环境变量（严禁生成假密钥或打印敏感值）
+export_opt() {
+    local key="$1"
+    local val
+    val=$(bashio::config "${key}" '')
+    if [ -n "${val}" ] && [ "${val}" != "null" ]; then
+        export "${key}=${val}"
+    fi
+}
+
 export BH_DB_PATH=/app/data/baihu.db
+
+# 加密主密钥（上游仅支持环境变量注入，读取后会立即从进程环境 unset）
+SECRET_KEY=$(bashio::config 'BAIHU_SECRET_KEY' '')
+if [ -n "${SECRET_KEY}" ] && [ "${SECRET_KEY}" != "null" ]; then
+    export BAIHU_SECRET_KEY="${SECRET_KEY}"
+    bashio::log.info "BAIHU_SECRET_KEY 已配置，机密环境变量 AES-GCM 加密功能已启用"
+else
+    bashio::log.warning "未配置 BAIHU_SECRET_KEY：机密环境变量加密功能将不可用，如需使用请在加载项配置中填写并重启"
+fi
+unset SECRET_KEY
+
+# 可选高级冷启动参数（JWT 密钥 / 反代子路径 / Cookie / 外部数据库 / 内存回收）
+for opt_key in \
+    BH_SECRET \
+    BH_SERVER_URL_PREFIX \
+    BH_COOKIE_NAME \
+    BH_DB_TYPE \
+    BH_DB_HOST \
+    BH_DB_PORT \
+    BH_DB_USER \
+    BH_DB_PASSWORD \
+    BH_DB_NAME \
+    BH_DB_DSN \
+    BH_DB_TABLE_PREFIX \
+    BH_DB_SSL_MODE \
+    BH_CACHE_MAX_MB \
+    BH_MEM_WATERMARK_RATE \
+    BH_CACHE_TRIM_SPEC; do
+    export_opt "${opt_key}"
+done
 
 # mise 运行时环境 (指向 /data/mise 私有持久卷)
 export MISE_DATA_DIR=/data/mise

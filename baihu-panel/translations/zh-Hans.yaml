@@ -1,3 +1,70 @@
 ---
+configuration:
+  BAIHU_SECRET_KEY:
+    name: 机密变量加密主密钥 (BAIHU_SECRET_KEY)
+    description: >-
+      用于白虎面板「机密环境变量」的 AES-GCM 加密主密钥（上游仅支持通过环境变量注入，
+      无法在 Web 界面或 config.ini 中配置）。留空则无法加密保存机密变量；一旦启用请妥善备份，
+      更换密钥会导致已加密的机密变量无法解密。
+  BH_SECRET:
+    name: JWT 签名密钥 (BH_SECRET)
+    description: >-
+      可选。覆盖数据库中的 JWT 会话签名密钥；留空时由白虎面板首启自动生成并持久化在数据库中。
+  BH_SERVER_URL_PREFIX:
+    name: URL 前缀 (BH_SERVER_URL_PREFIX)
+    description: >-
+      可选。反向代理子路径前缀，如 /baihu；留空则无前缀。
+  BH_COOKIE_NAME:
+    name: 会话 Cookie 名称 (BH_COOKIE_NAME)
+    description: >-
+      可选。全局会话 Cookie 名称，上游默认为 BHToken。
+  BH_DB_TYPE:
+    name: 数据库类型 (BH_DB_TYPE)
+    description: >-
+      可选。sqlite（默认）、mysql 或 postgres。
+  BH_DB_HOST:
+    name: 数据库地址 (BH_DB_HOST)
+    description: >-
+      可选。仅 mysql/postgres 生效。
+  BH_DB_PORT:
+    name: 数据库端口 (BH_DB_PORT)
+    description: >-
+      可选。仅 mysql/postgres 生效（MySQL 3306 / PostgreSQL 5432）。
+  BH_DB_USER:
+    name: 数据库用户名 (BH_DB_USER)
+    description: >-
+      可选。仅 mysql/postgres 生效。
+  BH_DB_PASSWORD:
+    name: 数据库密码 (BH_DB_PASSWORD)
+    description: >-
+      可选。仅 mysql/postgres 生效。
+  BH_DB_NAME:
+    name: 数据库名称 (BH_DB_NAME)
+    description: >-
+      可选。仅 mysql/postgres 生效。
+  BH_DB_DSN:
+    name: 数据库 DSN (BH_DB_DSN)
+    description: >-
+      可选。仅 mysql/postgres 生效，优先级高于 host/port/user/password/dbname。
+  BH_DB_TABLE_PREFIX:
+    name: 数据库表前缀 (BH_DB_TABLE_PREFIX)
+    description: >-
+      可选。上游默认为 baihu_。
+  BH_DB_SSL_MODE:
+    name: 数据库 SSL 模式 (BH_DB_SSL_MODE)
+    description: >-
+      可选。postgres 支持 disable/require/verify-ca/verify-full；mysql 支持 true/skip-verify。
+  BH_CACHE_MAX_MB:
+    name: 内存缓存回收阈值 MB (BH_CACHE_MAX_MB)
+    description: >-
+      可选。覆盖 Web 界面中的缓存清理触发阈值（16~4096 MB，上游默认 60）。
+  BH_MEM_WATERMARK_RATE:
+    name: 内存警戒水位线 (BH_MEM_WATERMARK_RATE)
+    description: >-
+      可选。覆盖内存回收警戒水位线比例（如 0.80 或 80，范围 0.10~0.99）。
+  BH_CACHE_TRIM_SPEC:
+    name: 内存巡检周期 (BH_CACHE_TRIM_SPEC)
+    description: >-
+      可选。覆盖后台内存回收定时巡检 Cron 表达式（上游默认 @every 5m）。
 network:
   8052/tcp: 白虎面板 Web 管理界面

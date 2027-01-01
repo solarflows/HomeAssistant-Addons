@@ -1,3 +1,71 @@
 ---
+configuration:
+  BAIHU_SECRET_KEY:
+    name: Secret Encryption Key (BAIHU_SECRET_KEY)
+    description: >-
+      AES-GCM master key for encrypting secret environment variables. Upstream supports this
+      only via environment variable (not in Web UI or config.ini). Leave empty to disable secret
+      encryption. Back it up carefully once set; changing it breaks decryption of existing secrets.
+  BH_SECRET:
+    name: JWT Signing Secret (BH_SECRET)
+    description: >-
+      Optional override for the JWT signing secret stored in the database. When empty, Baihu Panel
+      auto-generates and persists one on first startup.
+  BH_SERVER_URL_PREFIX:
+    name: URL Prefix (BH_SERVER_URL_PREFIX)
+    description: >-
+      Optional subpath prefix for reverse proxy deployments (e.g. /baihu).
+  BH_COOKIE_NAME:
+    name: Session Cookie Name (BH_COOKIE_NAME)
+    description: >-
+      Optional global session cookie name (upstream default: BHToken).
+  BH_DB_TYPE:
+    name: Database Type (BH_DB_TYPE)
+    description: >-
+      Optional database backend: sqlite (default), mysql, or postgres.
+  BH_DB_HOST:
+    name: Database Host (BH_DB_HOST)
+    description: >-
+      Optional external database host (mysql/postgres only).
+  BH_DB_PORT:
+    name: Database Port (BH_DB_PORT)
+    description: >-
+      Optional external database port (MySQL 3306 / PostgreSQL 5432).
+  BH_DB_USER:
+    name: Database User (BH_DB_USER)
+    description: >-
+      Optional external database username (mysql/postgres only).
+  BH_DB_PASSWORD:
+    name: Database Password (BH_DB_PASSWORD)
+    description: >-
+      Optional external database password (mysql/postgres only).
+  BH_DB_NAME:
+    name: Database Name (BH_DB_NAME)
+    description: >-
+      Optional external database name (mysql/postgres only).
+  BH_DB_DSN:
+    name: Database DSN (BH_DB_DSN)
+    description: >-
+      Optional DSN for mysql/postgres (takes precedence over host/port/user/password/dbname).
+  BH_DB_TABLE_PREFIX:
+    name: Database Table Prefix (BH_DB_TABLE_PREFIX)
+    description: >-
+      Optional table prefix (upstream default: baihu_).
+  BH_DB_SSL_MODE:
+    name: Database SSL Mode (BH_DB_SSL_MODE)
+    description: >-
+      Optional SSL mode (postgres: disable/require/verify-ca/verify-full; mysql: true/skip-verify).
+  BH_CACHE_MAX_MB:
+    name: Memory Cache Trim Threshold MB (BH_CACHE_MAX_MB)
+    description: >-
+      Optional override for cache trim threshold in MB (16-4096, upstream default 60).
+  BH_MEM_WATERMARK_RATE:
+    name: Memory Watermark Rate (BH_MEM_WATERMARK_RATE)
+    description: >-
+      Optional override for memory trim watermark ratio (e.g. 0.80 or 80, range 0.10-0.99).
+  BH_CACHE_TRIM_SPEC:
+    name: Memory Trim Schedule (BH_CACHE_TRIM_SPEC)
+    description: >-
+      Optional override for background memory trim cron spec (upstream default: @every 5m).
 network:
   8052/tcp: Baihu Panel Web UI

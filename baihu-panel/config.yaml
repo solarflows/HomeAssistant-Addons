@@ -14,8 +14,27 @@ ports:
 ports_description:
   8052/tcp: 'Baihu Panel Web UI port'
 # 可选配置项：修改后保存并重启 addon 生效。
-options: {}
-schema: {}
+# BAIHU_SECRET_KEY 为上游仅支持环境变量注入的加密主密钥（Web 界面/config.ini 均无法设置）。
+# 其余低频冷启动项折叠于 schema 中，按需在 YAML 模式配置。
+options:
+  BAIHU_SECRET_KEY: ""
+schema:
+  BAIHU_SECRET_KEY: password?
+  BH_SECRET: password?
+  BH_SERVER_URL_PREFIX: str?
+  BH_COOKIE_NAME: str?
+  BH_DB_TYPE: list(sqlite|mysql|postgres)?
+  BH_DB_HOST: str?
+  BH_DB_PORT: port?
+  BH_DB_USER: str?
+  BH_DB_PASSWORD: password?
+  BH_DB_NAME: str?
+  BH_DB_DSN: str?
+  BH_DB_TABLE_PREFIX: str?
+  BH_DB_SSL_MODE: str?
+  BH_CACHE_MAX_MB: int(16,4096)?
+  BH_MEM_WATERMARK_RATE: str?
+  BH_CACHE_TRIM_SPEC: str?
 map:
   - type: app_config
     path: /app/data
