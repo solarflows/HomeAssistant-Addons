@@ -1,3 +1,10 @@
+### 8.2.0.1 (2027-01-02)
+
+CI 工作流维护
+- chore(cliproxyapi): update PANEL_VERSION 2.0.3 → 2.0.4
+
+---
+
 ### 8.2.0 (2027-01-01)
 
 主程序 (router-for-me/CLIProxyAPI) 保持 v8.2.0，本次为依赖组件更新：
