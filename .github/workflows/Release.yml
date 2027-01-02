@@ -64,6 +64,7 @@ jobs:
           MATRIX_UPDATED_DEPS: ${{ toJson(matrix.updated_deps) }}
           MATRIX_COMMIT_MSG: ${{ matrix.commit_msg }}
           REPO_OWNER: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ADDON="${MATRIX_ADDON}"
           REASON="${MATRIX_REASON:-version_changed}"
@@ -189,6 +190,7 @@ jobs:
           BASE_TAG=""
           if [ -n "$BASE_REPO" ]; then
             BASE_TAG=$(curl -fsSL \
+              -H "Authorization: Bearer $GH_TOKEN" \
               -H "Accept: application/vnd.github+json" \
               "https://api.github.com/repos/${BASE_REPO}/releases/latest" \
               | jq -r ".tag_name // \"${BASE_FALLBACK}\"" 2>/dev/null | sed 's/^[vV]//')
