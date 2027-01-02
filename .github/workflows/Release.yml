@@ -139,7 +139,14 @@ jobs:
           fi
 
           if [ "$BUILD_NUM" -gt 0 ]; then
-            BUILD_VERSION="${BUILD_VERSION}-build.${BUILD_NUM}"
+            # 纯数字/无预发布修饰符版本（如 1.8.2、20261206）用 .N 后缀：
+            # -build.N 会被 HA AwesomeVersion 判为 pre-release（1.8.2-build.N < 1.8.2）导致更新按钮置灰。
+            # 已含 '-' 修饰符的版本（如 2.1.1-stable）保留 -build.N（实测 2.1.1-stable-build.N > 2.1.1-stable，
+            # 而 2.1.1-stable.N 会被判为小于 2.1.1-stable）。
+            case "$BUILD_VERSION" in
+              *-*) BUILD_VERSION="${BUILD_VERSION}-build.${BUILD_NUM}" ;;
+              *)   BUILD_VERSION="${BUILD_VERSION}.${BUILD_NUM}" ;;
+            esac
           fi
 
           # ---- HA 兼容清洗（经验规则）----
@@ -360,7 +367,7 @@ jobs:
           fi
           TIMESTAMP=$(date -u +"%Y-%m-%d")
 
-          # 更新 config.yaml 版本号（使用 build_version，含 -build.N 后缀保证 HAOS 识别更新）
+          # 更新 config.yaml 版本号（使用 build_version，含 .N / -build.N 后缀保证 HAOS 识别更新）
           if [ "$IS_VERSION_CHANGE" = "true" ] || [ "$IS_FILE_TRIGGER" = "true" ] || [ "$REASON" = "base_updated" ] || [ "$REASON" = "force_rebuild" ]; then
             yq eval ".version = \"${BUILD_VERSION}\"" -i "${ADDON_DIR}/config.yaml"
             echo "Updated ${ADDON_DIR}/config.yaml to version ${BUILD_VERSION}"
