@@ -1,7 +1,7 @@
 ---
 name: CLIProxyAPI for HA
 slug: cliproxyapi
-version: "8.2.0.1"
+version: "8.2.1"
 image: ghcr.io/solarflows/cliproxyapi
 description: "多账号 AI CLI 网关：OpenAI/Gemini/Claude/Codex 兼容 API（支持 PANEL_MODE 切换 lite 轻量面板 / full CPAMP v2 完整面板）"
 url: https://github.com/router-for-me/CLIProxyAPI
