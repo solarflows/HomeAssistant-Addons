@@ -1,3 +1,38 @@
+### 2.9.8 (2027-01-02)
+
+- **`v2.7.9` 经典画像一键开关（`upstream.client_platform = "legacy_279"`，覆盖 CN 桌面端 + CN CLI，Python + Go + UI）**：保留新版全部功能同时将 CN 桌面端还原为 `5.11.3 / CLI 2.176.0`、将 CN `product=cli` 还原为 `CLI/2.168.2 / SDK 6.25.0`，统一走 `copilot.tencent.com`、省略 `extra_vars` / `X-Device-Token` / `X-Device-Token-Error`（桌面端同时省略 `cache_retention` 与 gzip，CLI 保留 `cache_retention: "long"` 与 gzip）；并修复 Linux `5.11.8` 模式下 `harnessVersion` 仍写成 `2.185.0` 的不一致（统一为 `2.176.0`）。
+- **CN 设备令牌严格门禁（`upstream.device_token_strict`，解决 #306，默认关闭）**：开启后若普通 CN 账号缺少 `X-Device-Token` 或推送令牌过期超过 300s，在出站前返回 HTTP `503` 且不冷却账号；自动豁免 `legacy_279`、`linux`、`intl`、企业号与静态 API Key。
+- **`/v1/models` 补充免费/倍率元数据 + 可选名称标倍率（解决 #310，Python + Go + UI）**：常驻返回 `is_free` / `isFree`、`price_factor` / `priceFactor`，并新增默认关闭的 `model_name_price_tag` 开关（开启后在 `name` 末尾追加 `(免费)` / `(×0.21)`）。
+- **账号校验能力 5 件套（整合 PR #304，Python + Go 续期对齐 + 面板）**：新增 `refreshExpiresAt` 跟踪与本地过期预检、`/v2/plugin/account(s)` 上游账号信息校验与 `POST /accounts/validate`、设备码登录 `/v2/plugin/device/auth/code`、Web 会话 Cookie（`wb_web_session.py`，0600 存储、排除备份），以及 `workbuddy-desktop.*.info` 备份导入；新增 `tests/_test_account_validation_extra.py` 与 Go `account_validation_test.go`。
+- **慢速模式新增可选子模式「一账号一会话」（`slow_mode.spread_sessions`，整合 PR #309，默认关闭）**：默认保持原有「单账号锁定排队等待」不变；开启后首选账号满载时将新会话分流至下一个空闲健康账号并保留会话亲和性，仅全部可用账号占满时才排队等待/报繁忙。
+- **测试**：全套 **435 个套件（324 Python + 111 JS）** 与 Go 4/4 包全量测试全部通过。
+
+<!-- release-download-block -->
+#### 下载说明
+
+- `WorkBuddy2API-windows-x64-v2.9.8.zip`
+  - Windows x64 整理版，解压后运行 WorkBuddy2API.exe，自带 Python 运行时。
+
+- `workbuddy2api-hub-v2.9.8.zip`
+  - 通用便携版（Python 源码 + 看板 + 启动脚本）
+  - Windows / macOS / Linux
+  - Windows x64 自带运行时，macOS / Linux 需要 Python 3.9+
+  - 内置 Windows amd64、macOS 与 Linux amd64 / arm64 的 Go/uTLS bridge
+  - 未设置 TLS 模式时默认 auto；桥不可用时自动回退 Python，无需安装 Go
+  - 解压后使用对应平台的启动脚本
+
+- `workbuddy2api_2.9.8-1_all.ipk`
+  - OpenWrt 的 opkg 系安装包
+  - 适用于对应受支持的旧版 OpenWrt 路线
+
+- `workbuddy2api-2.9.8-r1.apk`
+  - OpenWrt 25.x+ 的 apk-tools 安装包
+
+- `SHA256SUMS`
+  - Release 资产的 SHA-256 校验值
+
+---
+
 ### 2.9.7.2 (2027-01-02)
 
 CI 工作流维护
