@@ -1,3 +1,9 @@
+### 2.9.8.1 (2027-01-02)
+
+底包更新至 22.1.1，无功能变更
+
+---
+
 ### 2.9.8 (2027-01-02)
 
 - **`v2.7.9` 经典画像一键开关（`upstream.client_platform = "legacy_279"`，覆盖 CN 桌面端 + CN CLI，Python + Go + UI）**：保留新版全部功能同时将 CN 桌面端还原为 `5.11.3 / CLI 2.176.0`、将 CN `product=cli` 还原为 `CLI/2.168.2 / SDK 6.25.0`，统一走 `copilot.tencent.com`、省略 `extra_vars` / `X-Device-Token` / `X-Device-Token-Error`（桌面端同时省略 `cache_retention` 与 gzip，CLI 保留 `cache_retention: "long"` 与 gzip）；并修复 Linux `5.11.8` 模式下 `harnessVersion` 仍写成 `2.185.0` 的不一致（统一为 `2.176.0`）。
